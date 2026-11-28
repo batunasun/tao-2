@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Лебегийн хэмжээ – Анализ II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./8.html" rel="next">
+<link href="./6.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./7.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ II</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Оршил ба агуулга</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#зорилго-лебегийн-хэмжээ" id="toc-зорилго-лебегийн-хэмжээ" class="nav-link active" data-scroll-target="#зорилго-лебегийн-хэмжээ"><span class="header-section-number">8.1</span> Зорилго: Лебегийн хэмжээ</a></li>
+  <li><a href="#анхны-оролдлого-гадаад-хэмжээ" id="toc-анхны-оролдлого-гадаад-хэмжээ" class="nav-link" data-scroll-target="#анхны-оролдлого-гадаад-хэмжээ"><span class="header-section-number">8.2</span> Анхны оролдлого: гадаад хэмжээ</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#гадаад-хэмжээ-нь-нэмэгдэх-чанаргүй" id="toc-гадаад-хэмжээ-нь-нэмэгдэх-чанаргүй" class="nav-link" data-scroll-target="#гадаад-хэмжээ-нь-нэмэгдэх-чанаргүй"><span class="header-section-number">8.3</span> Гадаад хэмжээ нь нэмэгдэх чанаргүй</a></li>
+  <li><a href="#хэмжигдэх-олонлогууд" id="toc-хэмжигдэх-олонлогууд" class="nav-link" data-scroll-target="#хэмжигдэх-олонлогууд"><span class="header-section-number">8.4</span> Хэмжигдэх олонлогууд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#хэмжигдэх-функцүүд" id="toc-хэмжигдэх-функцүүд" class="nav-link" data-scroll-target="#хэмжигдэх-функцүүд"><span class="header-section-number">8.5</span> Хэмжигдэх функцүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Өмнөх бүлэгт бид олон хувьсагчийн тооцоолол дахь дифференциалчлалын тухай хэлэлцсэн. Одоо олон хувьсагчийн тооцоолол дахь интегралчлалын асуудлыг авч үзэх нь зүйн хэрэг. Бидний хариулахыг хүсэж буй ерөнхий асуулт нь: <span class="math inline">\(\mathbf{R}^n\)</span>-ийн зарим <span class="math inline">\(\Omega\)</span> дэд олонлог ба зарим бодит утгатай <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> функц өгөгдсөн үед <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(\Omega\)</span> дээр интегралчилж, ямар нэг <span class="math inline">\(\int_\Omega f\)</span> тоо гаргаж болох уу? (Комплекс утгатай эсвэл вектор утгатай функц зэрэг бусад төрлийн функцүүдийг ч авч үзэж болно, гэхдээ бодит утгатай функцийг хэрхэн интегралчлахыг мэдсэний дараа энэ нь тийм ч хэцүү биш болох нь харагдана; учир нь комплекс эсвэл вектор утгатай функцийг түүний бодит утгатай бүрэлдэхүүн хэсэг бүрийг тус тусад нь интегралчлах замаар интегралчилж болно.)</p>
+<p>Нэг хэмжээст бид <strong>Риманы интеграл</strong> <span class="math inline">\(\int_{[a,b]} f\)</span> гэсэн ойлголтыг аль хэдийн боловсруулсан (11-р бүлэгт); энэ нь <span class="math inline">\(\Omega\)</span> нь <span class="math inline">\([a,b]\)</span> завсар, <span class="math inline">\(f\)</span> нь Риман интегралчлагдах үед дээрх асуултад хариулдаг. Риман интегралчлагдах гэдэг нь яг юу гэсэн үг вэ гэдэг нь энд чухал биш, гэхдээ хэсэгчилсэн тасралтгүй функц бүр Риман интегралчлагдах, ялангуяа хэсэгчилсэн тогтмол функц бүр Риман интегралчлагдахыг тэмдэглэе. Гэхдээ бүх функц Риман интегралчлагддаггүй. Риманы интегралын энэ ойлголтыг дээд хэмжээс рүү өргөтгөх боломжтой боловч энэ нь чиглэл нэлээд хүчин чармайлт шаардаж, зөвхөн “Риман интегралчлагдах” функцүүдийг л интегралчилж чадна; эдгээр нь нэлээд хангалтгүй цөөн класс функц болох нь харагддаг. (Жишээлбэл, Риман интегралчлагдах функцүүдийн цэгэн хязгаар нь Риман интегралчлагдах албагүй; <span class="math inline">\(L^2\)</span> хязгаарын хувьд ч мөн адил, гэхдээ Риман интегралчлагдах функцүүдийн жигд хязгаар нь Риман интегралчлагдах хэвээр байдаг.)</p>
+<p>Иймд бид үнэхээр хангалттай интегралчлалын ойлголт, маш тасралтгүй бус функцүүдийг ч зохицуулж чадах ойлголтыг олж авахын тулд Риманы интегралаас цааш харах хэрэгтэй. Энэ нь <strong>Лебегийн интеграл</strong> гэсэн ойлголт руу хүргэдэг бөгөөд бид энэ болон дараагийн бүлгийг түүнийг байгуулахад зарцуулна. Лебегийн интеграл нь Риман интегралчлагдах бүх функц, мөн бусад олон функцийг багтаасан маш том класс функцийг зохицуулж чадна; үнэндээ математикт хүнд үнэхээр хэрэгтэй бараг бүх функцийг, ядаж Евклидийн огторгуй дээр ажиллаж, бүх зүйл абсолют интегралчлагдах үед интегралчилж чадна гэж хэлэхэд аюулгүй. (Сонголтын аксиомыг үзвэл Лебегийн интегралаар интегралчилж болохгүй зарим эмгэгтэй функцийг байгуулж болно, гэхдээ ийм функцүүд бодит амьдралын хэрэглээнд гардаггүй.)</p>
+<p>Дэлгэрэнгүй рүү шилжихийн өмнө бид албан бус хэлэлцүүлгээр эхэлнэ. <span class="math inline">\(\int_\Omega f\)</span> интегралыг хэрхэн тооцохыг ойлгохын тулд эхлээд илүү үндсэн асуултыг ойлгох ёстой: <span class="math inline">\(\Omega\)</span>-ийн <strong>урт/талбай/эзлэхүүн</strong>-ийг хэрхэн тооцох вэ? Энэ асуулт интегралчлалтай хэрхэн холбогддогийг харахын тулд хэрэв хүн <span class="math inline">\(\Omega\)</span> олонлог дээр 1 функцийг интегралчилбал <span class="math inline">\(\Omega\)</span>-ийн урт (хэрэв <span class="math inline">\(\Omega\)</span> нэг хэмжээст бол), талбай (хэрэв <span class="math inline">\(\Omega\)</span> хоёр хэмжээст бол), эсвэл эзлэхүүн (хэрэв <span class="math inline">\(\Omega\)</span> гурван хэмжээст бол) гарах ёстойг ажигла. Хэмжээсээс хамаарч тохиолдлуудад хуваахаас зайлсхийхийн тулд бид <span class="math inline">\(\Omega\)</span>-ийн <strong>хэмжээ</strong> гэж ажиллаж буй <span class="math inline">\(\mathbf{R}^n\)</span> Евклидийн огторгуйгаас хамаарч <span class="math inline">\(\Omega\)</span>-ийн урт, талбай, эзлэхүүн (эсвэл гиперэзлэхүүн гэх мэт)-ийг хэлнэ.</p>
+<p>Хамгийн тохиромжтойд бид <span class="math inline">\(\mathbf{R}^n\)</span>-ийн <strong>дэд олонлог бүрд</strong> <span class="math inline">\(m(\Omega)\)</span> гэсэн сөрөг бус тоог, ө.х. <span class="math inline">\(\Omega\)</span>-ийн хэмжээг (урт, талбай, эзлэхүүн гэх мэт) харгалзуулахыг хүснэ. Бид <span class="math inline">\(m(\Omega)\)</span> нь тэг байх боломжыг (жишээлбэл, <span class="math inline">\(\Omega\)</span> нь зөвхөн нэг цэг эсвэл хоосон олонлог бол) эсвэл <span class="math inline">\(m(\Omega)\)</span> нь төгсгөлгүй байх боломжыг (жишээлбэл, <span class="math inline">\(\Omega\)</span> нь бүхэл <span class="math inline">\(\mathbf{R}^n\)</span> бол) зөвшөөрнө. Энэ хэмжээ тодорхой боломжийн шинж чанаруудыг хангах ёстой; жишээлбэл, нэгж куб <span class="math inline">\((0,1)^n := \{(x_1,\ldots,x_n) : 0 &lt; x_i &lt; 1\}\)</span>-ийн хэмжээ 1-тэй тэнцүү байх ёстой, <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> огтлолцохгүй үед <span class="math inline">\(m(A\cup B) = m(A)+m(B)\)</span> байх ёстой (мөн <span class="math inline">\(A_n\)</span> огтлолцохгүй үед <span class="math inline">\(m(\bigcup_{n=1}^\infty A_n) = \sum_{n=1}^\infty m(A_n)\)</span>), <span class="math inline">\(A \subseteq B\)</span> үед <span class="math inline">\(m(A) \le m(B)\)</span> байх ёстой, мөн дурын <span class="math inline">\(x \in \mathbf{R}^n\)</span>-ийн хувьд <span class="math inline">\(m(x+A) = m(A)\)</span> байх ёстой (ө.х. <span class="math inline">\(A\)</span>-ийг <span class="math inline">\(x\)</span> вектороор шилжүүлэхэд хэмжээ ижил байх ёстой).</p>
+<p>Гайхалтай нь ийм хэмжээ <strong>оршин байхгүй</strong>; <span class="math inline">\(\mathbf{R}^n\)</span>-ийн <strong>дэд олонлог бүрд</strong> дээрх шинж чанаруудыг хангах сөрөг бус тоог харгалзуулж чадахгүй. Энэ нь нэлээд гайхмаар баримт бөгөөд хүний эзлэхүүний зөн совингийн эсрэг юм; бид үүнийг дараа нь энэ тэмдэглэлд батлах болно. (Зөн совингийн энэ бүтэлгүйтлийн бүр ч драматик жишээ нь <strong>Банаха–Тарскийн парадокс</strong> бөгөөд <span class="math inline">\(\mathbf{R}^3\)</span> дахь нэгж бөмбөгийг таван хэсэгт хувааж, дараа нь эдгээр таван хэсгийг шилжүүлэх, эргүүлэх замаар дахин нэгтгэж, хоёр бүрэн, огтлолцохгүй нэгж бөмбөг үүсгэдэг; энэ нь эзлэхүүний хадгалагдах тухай аливаа ойлголтыг зөрчиж байна. Гэхдээ бид энэ парадоксыг энд хэлэлцэхгүй.)</p>
+<p>Эдгээр парадоксуудын утга нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн <strong>дэд олонлог бүрд</strong> хэмжээ харгалзуулах боломжийн аргыг олох боломжгүй гэсэн үг. Гэхдээ бид зөвхөн <span class="math inline">\(\mathbf{R}^n\)</span>-ийн тодорхой класс олонлогуудыг, ө.х. <strong>хэмжигдэх олонлогууд</strong>-ыг хэмжих замаар байдлыг аварч чадна. Эдгээр нь бид <span class="math inline">\(m(\Omega)\)</span> хэмжээг тодорхойлох цорын ганц <span class="math inline">\(\Omega\)</span> олонлогууд бөгөөд хүн анхаарлаа хэмжигдэх олонлогуудад хязгаарламагц дээрх бүх шинж чанарууд сэргээгддэг. Цаашилбал, бодит амьдралд тааралддаг бараг бүх олонлог хэмжигдэх болно (жишээлбэл, бүх нээлттэй ба битүү олонлог хэмжигдэх), тиймээс энэ нь анализ хийхэд хангалттай сайн болох нь харагдаж байна.</p>
+<section id="зорилго-лебегийн-хэмжээ" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="зорилго-лебегийн-хэмжээ"><span class="header-section-number">8.1</span> Зорилго: Лебегийн хэмжээ</h2>
+<p><span class="math inline">\(\mathbf{R}^n\)</span> нь Евклидийн огторгуй байг. Энэ бүлгийн зорилго нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн тусгай төрлийн дэд олонлог болох <strong>хэмжигдэх олонлог</strong> гэсэн ойлголтыг тодорхойлох бөгөөд хэмжигдэх <span class="math inline">\(\Omega \subseteq \mathbf{R}^n\)</span> олонлог бүрийн хувьд <strong>Лебегийн хэмжээ</strong> <span class="math inline">\(m(\Omega)\)</span>-ийг <span class="math inline">\([0,\infty]\)</span>-д байх тодорхой тоо гэж тодорхойлно. Хэмжигдэх олонлогийн ойлголт дараах шинж чанаруудыг хангана:</p>
+<ul>
+<li><strong>(i)</strong> (Борелийн шинж чанар) <span class="math inline">\(\mathbf{R}^n\)</span> дэх нээлттэй олонлог бүр хэмжигдэх, битүү олонлог бүр ч мөн адил.</li>
+<li><strong>(ii)</strong> (Нөхөлтийн шинж чанар) Хэрэв <span class="math inline">\(\Omega\)</span> хэмжигдэх бол <span class="math inline">\(\mathbf{R}^n\setminus\Omega\)</span> ч мөн хэмжигдэнэ.</li>
+<li><strong>(iii)</strong> (Булийн алгебрын шинж чанар) Хэрэв <span class="math inline">\((\Omega_j)_{j\in J}\)</span> нь хэмжигдэх олонлогуудын дурын төгсгөлөг цуглуулга бол (<span class="math inline">\(J\)</span> төгсгөлөг) <span class="math inline">\(\bigcup_{j\in J}\Omega_j\)</span> нэгдэл ба <span class="math inline">\(\bigcap_{j\in J}\Omega_j\)</span> огтлолцол ч мөн хэмжигдэнэ.</li>
+<li><strong>(iv)</strong> (<span class="math inline">\(\sigma\)</span>-алгебрын шинж чанар) Хэрэв <span class="math inline">\((\Omega_j)_{j\in J}\)</span> нь хэмжигдэх олонлогуудын дурын тооллогдох цуглуулга бол (<span class="math inline">\(J\)</span> тооллогдох) <span class="math inline">\(\bigcup_{j\in J}\Omega_j\)</span> ба <span class="math inline">\(\bigcap_{j\in J}\Omega_j\)</span> ч мөн хэмжигдэнэ.</li>
+</ul>
+<p>Эдгээр шинж чанаруудын зарим нь илүүдэлтэй гэдгийг анхаар; жишээлбэл (iv) нь (iii)-ыг импликацилагна, мөн бүх нээлттэй олонлог хэмжигдэх гэдгийг мэдсэний дараа (ii) нь бүх битүү олонлог хэмжигдэхийг импликацилагна. (i)-(iv) шинж чанарууд нь хүний санаа зовдог бараг бүх олонлог хэмжигдэхийг баталгаажуулна; гэхдээ оршилд дурдсанчлан хэмжигдэхгүй олонлогууд ч байдаг.</p>
+<p>Хэмжигдэх <span class="math inline">\(\Omega\)</span> олонлог бүрд бид <span class="math inline">\(\Omega\)</span>-ийн <strong>Лебегийн хэмжээ</strong> <span class="math inline">\(m(\Omega)\)</span>-ийг харгалзуулах ба энэ нь дараах шинж чанаруудыг хангана:</p>
+<ul>
+<li><strong>(v)</strong> (Хоосон олонлог) Хоосон олонлог <span class="math inline">\(\varnothing\)</span> нь <span class="math inline">\(m(\varnothing) = 0\)</span> хэмжээтэй.</li>
+<li><strong>(vi)</strong> (Эерэг байдал) Хэмжигдэх <span class="math inline">\(\Omega\)</span> бүрийн хувьд <span class="math inline">\(0 \le m(\Omega) \le +\infty\)</span>.</li>
+<li><strong>(vii)</strong> (Монотон байдал) Хэрэв <span class="math inline">\(A \subseteq B\)</span> ба <span class="math inline">\(A,B\)</span> хоёулаа хэмжигдэх бол <span class="math inline">\(m(A) \le m(B)\)</span>.</li>
+<li><strong>(viii)</strong> (Төгсгөлөг дэд нэмэгдэх чанар) Хэрэв <span class="math inline">\((A_j)_{j\in J}\)</span> нь хэмжигдэх олонлогуудын төгсгөлөг цуглуулга бол <span class="math inline">\(m(\bigcup_{j\in J}A_j) \le \sum_{j\in J}m(A_j)\)</span>.</li>
+<li><strong>(ix)</strong> (Төгсгөлөг нэмэгдэх чанар) Хэрэв <span class="math inline">\((A_j)_{j\in J}\)</span> нь <strong>огтлолцохгүй</strong> хэмжигдэх олонлогуудын төгсгөлөг цуглуулга бол <span class="math inline">\(m(\bigcup_{j\in J}A_j) = \sum_{j\in J}m(A_j)\)</span>.</li>
+<li><strong>(x)</strong> (Тооллогдох дэд нэмэгдэх чанар) Хэрэв <span class="math inline">\((A_j)_{j\in J}\)</span> нь хэмжигдэх олонлогуудын тооллогдох цуглуулга бол <span class="math inline">\(m(\bigcup_{j\in J}A_j) \le \sum_{j\in J}m(A_j)\)</span>.</li>
+<li><strong>(xi)</strong> (Тооллогдох нэмэгдэх чанар) Хэрэв <span class="math inline">\((A_j)_{j\in J}\)</span> нь <strong>огтлолцохгүй</strong> хэмжигдэх олонлогуудын тооллогдох цуглуулга бол <span class="math inline">\(m(\bigcup_{j\in J}A_j) = \sum_{j\in J}m(A_j)\)</span>.</li>
+<li><strong>(xii)</strong> (Хэвийн байдал) <span class="math inline">\([0,1]^n = \{(x_1,\ldots,x_n) \in \mathbf{R}^n : 0 \le x_j \le 1 \text{ бүх } 1 \le j \le n\text{-ийн хувьд}\}\)</span> нэгж куб нь <span class="math inline">\(m([0,1]^n) = 1\)</span> хэмжээтэй.</li>
+<li><strong>(xiii)</strong> (Шилжүүлэлтийн инвариант байдал) Хэрэв <span class="math inline">\(\Omega\)</span> нь хэмжигдэх олонлог, <span class="math inline">\(x \in \mathbf{R}^n\)</span> бол <span class="math inline">\(x+\Omega := \{x+y : y \in \Omega\}\)</span> ч мөн хэмжигдэх ба <span class="math inline">\(m(x+\Omega) = m(\Omega)\)</span>.</li>
+</ul>
+<p>Дахин хэлэхэд, эдгээр шинж чанаруудын олонх нь илүүдэлтэй; жишээлбэл тооллогдох нэмэгдэх чанарыг ашиглан төгсгөлөг нэмэгдэх чанарыг гаргаж болох ба энэ нь эргээд (эерэг байдлын шинж чанартай хавсран) монотон байдлыг гаргахад ашиглагдана. Мөн нэмэгдэх шинж чанаруудаас дэд нэмэгдэх шинж чанаруудыг гаргаж болно. <span class="math inline">\(m(\Omega)\)</span> нь <span class="math inline">\(+\infty\)</span> байж болохыг анхаар; ялангуяа дээрх шинж чанаруудын зарим нийлбэр ч мөн <span class="math inline">\(+\infty\)</span>-тэй тэнцэж болно. Энэ бүлэгт бид сөрөг бус <span class="math inline">\(a_j\)</span> хэмжигдэхүүнүүдийн <span class="math inline">\(\sum_{j\in J}a_j\)</span> хязгааргүй нийлбэрийг, хэрэв нийлбэр абсолют нийлэхгүй бол <span class="math inline">\(+\infty\)</span>-тэй тэнцүү гэж үзэх конвенц баримтална. (Бүх зүйл сөрөг бус тул бид <span class="math inline">\(-\infty++\infty\)</span> зэрэг тодорхойгүй хэлбэртэй огт тулгарахгүй.)</p>
+<p>Энэ бүлгийн зорилгыг ингэж томьёолж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 7.1.1 (Лебегийн хэмжээний оршин байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Хэмжигдэх олонлог</strong> гэсэн ойлголт, мөн хэмжигдэх <span class="math inline">\(\Omega \subseteq \mathbf{R}^n\)</span> дэд олонлог бүрд (i)-(xiii) шинж чанаруудыг бүгдийг нь хангах <span class="math inline">\(m(\Omega)\)</span> тоог харгалзуулах арга оршин байна.</p>
+</div>
+</div>
+<p>Лебегийн хэмжээ нь бараг цорын ганц болох нь харагдаж байна; (i)-(xiii) аксиомуудыг хангах хэмжигдэх байдал ба хэмжээний өөр ойлголт нь бидний өгөх байгуулалттай ихэвчлэн давхцана. Гэхдээ дээрх аксиомуудын зөвхөн заримыг хангах өөр хэмжээнүүд ч байдаг; мөн <span class="math inline">\(\mathbf{R}^n\)</span> Евклидийн огторгуйгаас өөр муж дээрх хэмжээний ойлголтыг сонирхож болно. Энэ нь өөрөө бүтэн сэдэв болох <strong>хэмжээний онол</strong> руу хүргэдэг бөгөөд үүнийг энд авч үзэхгүй; гэхдээ хэмжээний ойлголт нь орчин үеийн магадлалын онолд, мөн анализын нарийн ширийн хэсгүүдэд (жишээлбэл, тархалтын онолд) маш чухал гэдгийг тэмдэглэе.</p>
+</section>
+<section id="анхны-оролдлого-гадаад-хэмжээ" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="анхны-оролдлого-гадаад-хэмжээ"><span class="header-section-number">8.2</span> Анхны оролдлого: гадаад хэмжээ</h2>
+<p>Лебегийн хэмжээг байгуулахаас өмнө бид олонлогийн хэмжээг олох нэлээд энгийн аргыг хэлэлцье: олонлогийг хайрцагуудаар бүрхэж, дараа нь хайрцаг бүрийн эзлэхүүнийг нэмнэ. Энэ арга бараг л ажиллах бөгөөд <strong>гадаад хэмжээ</strong> гэгдэх ойлголтыг өгнө; үүнийг ямар ч олонлогт хэрэглэж болох ба (v)-(xiii) шинж чанаруудын (ix), (xi) нэмэгдэх чанарыг эс тооцвол бүгдийг хангана. Дараа нь нэмэгдэх шинж чанарыг сэргээхийн тулд гадаад хэмжээг бага зэрэг өөрчлөх шаардлагатай болно.</p>
+<p>Бид нээлттэй хайрцгийн ойлголтоос эхэлнэ.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 7.2.1 (Нээлттэй хайрцаг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf{R}^n\)</span> дэх <strong>нээлттэй хайрцаг</strong> (эсвэл товчхон <strong>хайрцаг</strong>) <span class="math inline">\(B\)</span> гэдэг нь <span class="math display">\[B = \prod_{i=1}^{n}(a_i,b_i) := \{(x_1,\ldots,x_n) \in \mathbf{R}^n : x_i \in (a_i,b_i) \text{ бүх } 1 \le i \le n\text{-ийн хувьд}\}\]</span> хэлбэрийн дурын олонлог бөгөөд <span class="math inline">\(b_i \ge a_i\)</span> нь бодит тоонууд. Энэ хайрцгийн <strong>эзлэхүүн</strong> <span class="math inline">\(\operatorname{vol}(B)\)</span>-ийг <span class="math display">\[\operatorname{vol}(B) := \prod_{i=1}^{n}(b_i-a_i) = (b_1-a_1)(b_2-a_2)\cdots(b_n-a_n)\]</span> тоогоор тодорхойлно.</p>
+</div>
+</div>
+<p>Жишээлбэл, <span class="math inline">\((0,1)^n\)</span> нэгж куб нь хайрцаг бөгөөд эзлэхүүн нь 1. Нэг хэмжээст <span class="math inline">\(n=1\)</span> үед хайрцаг нь нээлттэй завсартай ижил. Ерөнхий хэмжээст нээлттэй хайрцаг үнэхээр нээлттэй олонлог гэдгийг амархан шалгаж болно. Хэрэв зарим <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(b_i = a_i\)</span> бол хайрцаг хоосон болж, эзлэхүүн нь 0 болох боловч бид үүнийг хайрцаг гэж үзсээр байна (нэлээд тэнэг хайрцаг боловч). Заримдаа бид <span class="math inline">\(n\)</span> хэмжээст эзлэхүүнтэй ажиллаж байгааг онцлохын тулд <span class="math inline">\(\operatorname{vol}(B)\)</span>-ийн оронд <span class="math inline">\(\operatorname{vol}_n(B)\)</span> гэж бичнэ; жишээлбэл нэг хэмжээст <span class="math inline">\(B\)</span> хайрцгийн хувьд <span class="math inline">\(\operatorname{vol}_1(B)\)</span> нь урт, хоёр хэмжээст <span class="math inline">\(B\)</span> хайрцгийн хувьд <span class="math inline">\(\operatorname{vol}_2(B)\)</span> нь талбай гэх мэт.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 7.2.2.</strong> Мэдээж бид <span class="math inline">\(B\)</span> хайрцгийн <span class="math inline">\(m(B)\)</span> хэмжээ нь тухайн хайрцгийн <span class="math inline">\(\operatorname{vol}(B)\)</span> эзлэхүүнтэй ижил байна гэж хүлээж байна. Энэ нь үнэндээ (i)-(xiii) аксиомуудын зайлшгүй үр дагавар юм (Дасгал 7.2.5-ыг үзнэ үү).</p>
+</blockquote>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 7.2.3 (Хайрцагаар бүрхэх)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega \subseteq \mathbf{R}^n\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог байг. <span class="math inline">\(B_j\)</span> хайрцгуудын <span class="math inline">\((B_j)_{j\in J}\)</span> цуглуулга нь <span class="math inline">\(\Omega \subseteq \bigcup_{j\in J} B_j\)</span> бол <span class="math inline">\(\Omega\)</span>-ийг <strong>бүрхнэ</strong> гэнэ.</p>
+</div>
+</div>
+<p><span class="math inline">\(\Omega \subseteq \mathbf{R}^n\)</span>-ийг хайрцгуудын төгсгөлөг эсвэл тооллогдох <span class="math inline">\((B_j)_{j\in J}\)</span> цуглуулгаар бүрхэж болно гэж үзье. Хэрэв бид <span class="math inline">\(\Omega\)</span> хэмжигдэх байхыг, мөн (vii), (viii), (x) монотон ба дэд нэмэгдэх шинж чанаруудыг хангах хэмжээтэй байхыг, мөн хайрцаг <span class="math inline">\(j\)</span> бүрийн хувьд <span class="math inline">\(m(B_j) = \operatorname{vol}(B_j)\)</span> байхыг хүсвэл бидэнд заавал <span class="math display">\[m(\Omega) \le m\left(\bigcup_{j\in J} B_j\right) \le \sum_{j\in J}m(B_j) = \sum_{j\in J}\operatorname{vol}(B_j)\]</span> байх ёстой. Иймд бид <span class="math display">\[m(\Omega) \le \inf\left\{\sum_{j\in J}\operatorname{vol}(B_j) : (B_j)_{j\in J} \text{ нь } \Omega\text{-ийг бүрхнэ}; J \text{ хамгийн ихдээ тооллогдох}\right\}\]</span> гэж дүгнэнэ. Үүнээс санаа авч бид дараахь зүйлийг тодорхойлно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 7.2.4 (Гадаад хэмжээ)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь олонлог байг. <span class="math inline">\(\Omega\)</span>-ийн <strong>гадаад хэмжээ</strong> <span class="math inline">\(m^*(\Omega)\)</span>-ийг <span class="math display">\[m^*(\Omega) := \inf\left\{\sum_{j\in J}\operatorname{vol}(B_j) : (B_j)_{j\in J} \text{ нь } \Omega\text{-ийг бүрхнэ}; J \text{ хамгийн ихдээ тооллогдох}\right\}\]</span> хэмжигдэхүүнээр тодорхойлно.</p>
+</div>
+</div>
+<p><span class="math inline">\(\sum_{j=1}^\infty \operatorname{vol}(B_j)\)</span> нь сөрөг бус тул бүх <span class="math inline">\(\Omega\)</span>-ийн хувьд <span class="math inline">\(m^*(\Omega) \ge 0\)</span> гэдгийг мэднэ. Гэхдээ <span class="math inline">\(m^*(\Omega)\)</span> нь <span class="math inline">\(+\infty\)</span>-тэй тэнцэж болно. Бид тооллогдох тооны хайрцгийг ашиглахыг зөвшөөрч байгаа тул <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог бүр дор хаяж нэг тооллогдох хайрцгийн бүрхүүлтэй байна; үнэндээ <span class="math inline">\(\mathbf{R}^n\)</span> өөрөө <span class="math inline">\((0,1)^n\)</span> нэгж кубийн тооллогдох олон шилжүүлэлтээр бүрхэгдэж болно (яаж?). Бид <span class="math inline">\(n\)</span> хэмжээст гадаад хэмжээг ашиглаж байгааг онцлохын тулд заримдаа <span class="math inline">\(m^*(\Omega)\)</span>-ийн оронд <span class="math inline">\(m_n^*(\Omega)\)</span> гэж бичнэ.</p>
+<p>Гадаад хэмжээг зөвхөн хэмжигдэх олонлогуудад бус, <strong>дурын</strong> олонлогт тодорхойлж болохыг анхаар, учир нь бид дурын хоосон бус олонлогийн инфимумыг авч болно. Энэ нь хэмжээний хүссэн шинж чанаруудын хэдийг хангана:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.2.5 (Гадаад хэмжээний шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Гадаад хэмжээ дараах зургаан шинж чанартай:</p>
+<ul>
+<li><strong>(v)</strong> (Хоосон олонлог) Хоосон олонлог <span class="math inline">\(\varnothing\)</span> нь <span class="math inline">\(m^*(\varnothing) = 0\)</span> гадаад хэмжээтэй.</li>
+<li><strong>(vi)</strong> (Эерэг байдал) Хэмжигдэх <span class="math inline">\(\Omega\)</span> бүрийн хувьд <span class="math inline">\(0 \le m^*(\Omega) \le +\infty\)</span>.</li>
+<li><strong>(vii)</strong> (Монотон байдал) Хэрэв <span class="math inline">\(A \subseteq B \subseteq \mathbf{R}^n\)</span> бол <span class="math inline">\(m^*(A) \le m^*(B)\)</span>.</li>
+<li><strong>(viii)</strong> (Төгсгөлөг дэд нэмэгдэх чанар) Хэрэв <span class="math inline">\((A_j)_{j\in J}\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлогуудын төгсгөлөг цуглуулга бол <span class="math inline">\(m^*(\bigcup_{j\in J}A_j) \le \sum_{j\in J}m^*(A_j)\)</span>.</li>
+<li><strong>(x)</strong> (Тооллогдох дэд нэмэгдэх чанар) Хэрэв <span class="math inline">\((A_j)_{j\in J}\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлогуудын тооллогдох цуглуулга бол <span class="math inline">\(m^*(\bigcup_{j\in J}A_j) \le \sum_{j\in J}m^*(A_j)\)</span>.</li>
+<li><strong>(xiii)</strong> (Шилжүүлэлтийн инвариант байдал) Хэрэв <span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(x \in \mathbf{R}^n\)</span> бол <span class="math inline">\(m^*(x+\Omega) = m^*(\Omega)\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Хаалттай хайрцгийн гадаад хэмжээ ч мөн бидний хүлээж байгаа зүйл юм:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 7.2.6 (Хаалттай хайрцгийн гадаад хэмжээ)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын хаалттай <span class="math display">\[B = \prod_{i=1}^{n}[a_i,b_i] := \{(x_1,\ldots,x_n) \in \mathbf{R}^n : x_i \in [a_i,b_i] \text{ бүх } 1 \le i \le n\text{-ийн хувьд}\}\]</span> хайрцгийн хувьд <span class="math display">\[m^*(B) = \prod_{i=1}^{n}(b_i-a_i)\]</span> биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Хаалттай <span class="math inline">\(B = \prod_{i=1}^n[a_i,b_i]\)</span> хайрцгийг дурын <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд <span class="math inline">\(\prod_{i=1}^n(a_i-\varepsilon,b_i+\varepsilon)\)</span> нээлттэй хайрцгаар бүрхэж болох нь тодорхой. Иймд <span class="math display">\[m^*(B) \le \operatorname{vol}\left(\prod_{i=1}^{n}(a_i-\varepsilon,b_i+\varepsilon)\right) = \prod_{i=1}^{n}(b_i-a_i+2\varepsilon)\]</span> бүх <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд. <span class="math inline">\(\varepsilon \to 0\)</span> үед хязгаар авбал <span class="math display">\[m^*(B) \le \prod_{i=1}^{n}(b_i-a_i)\]</span> гарна.</p>
+<p>Баталгааг дуусгахын тулд <span class="math display">\[m^*(B) \ge \prod_{i=1}^{n}(b_i-a_i)\]</span> гэдгийг харуулах хэрэгтэй. <span class="math inline">\(m^*(B)\)</span>-ийн тодорхойлолтоор <span class="math inline">\(B\)</span>-ийн төгсгөлөг эсвэл тооллогдох <span class="math inline">\((B_j)_{j\in J}\)</span> бүрхүүл бүрийн хувьд <span class="math display">\[\sum_{j\in J}\operatorname{vol}(B_j) \ge \prod_{i=1}^{n}(b_i-a_i)\]</span> гэдгийг харуулахад хангалттай.</p>
+<p><span class="math inline">\(B\)</span> нь битүү ба зааглагдсан тул компакт (Гейне–Борелийн теорем, Теорем 1.5.7), ялангуяа нээлттэй бүрхүүл бүр төгсгөлөг дэд бүрхүүлтэй (Теорем 1.5.8). Иймд дээрх тэнцэтгэлгүй байдлыг тооллогдох бүрхүүлийн хувьд батлахад төгсгөлөг бүрхүүлийн хувьд батлахад хангалттай (учир нь <span class="math inline">\((B_j)_{j\in J}\)</span>-ийн төгсгөлөг <span class="math inline">\((B_j)_{j\in J'}\)</span> дэд бүрхүүл бол <span class="math inline">\(\sum_{j\in J}\operatorname{vol}(B_j) \ge \sum_{j\in J'}\operatorname{vol}(B_j)\)</span>).</p>
+<p>Товчхон хэлбэл, бидний зорилго нь <span class="math inline">\(B^{(j)}\)</span> нь <span class="math inline">\(\prod_{i=1}^n[a_i,b_i]\)</span>-ийн төгсгөлөг бүрхүүл байх бүрд <span class="math display">\[\sum_{j\in J}\operatorname{vol}(B^{(j)}) \ge \prod_{i=1}^{n}(b_i-a_i) \tag{7.1}\]</span> гэдгийг батлах юм; бид <span class="math inline">\(B_j\)</span> доод индексийг <span class="math inline">\(B^{(j)}\)</span> дээд индексээр сольсон, учир нь доод индексийг бүрэлдэхүүн хэсгүүдийг тэмдэглэхэд ашиглах шаардлагатай болно.</p>
+<p>(7.1)-ийг батлахын тулд бид <span class="math inline">\(n\)</span> хэмжээст индукц хийнэ. Эхлээд <span class="math inline">\(n=1\)</span> суурь тохиолдлыг авч үзье. Энд <span class="math inline">\(B\)</span> нь <span class="math inline">\(B = [a,b]\)</span> хаалттай завсар, хайрцаг <span class="math inline">\(B^{(j)}\)</span> бүр нь <span class="math inline">\(B^{(j)} = (a_j,b_j)\)</span> нээлттэй завсар. Бид <span class="math display">\[\sum_{j\in J}(b_j-a_j) \ge (b-a)\]</span> гэдгийг харуулах ёстой. Үүнийг хийхийн тулд бид Риманы интегралыг ашиглана. <span class="math inline">\(j \in J\)</span> бүрийн хувьд <span class="math inline">\(f^{(j)} : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(x \in (a_j,b_j)\)</span> үед <span class="math inline">\(f^{(j)}(x) = 1\)</span>, бусад үед <span class="math inline">\(f^{(j)}(x) = 0\)</span> байх функц байг. Тэгвэл <span class="math inline">\(f^{(j)}\)</span> нь Риман интегралчлагдах (учир нь хэсэгчилсэн тогтмол ба компакт дэмжлэгтэй) ба <span class="math display">\[\int_{-\infty}^{\infty} f^{(j)} = b_j-a_j.\]</span> Үүнийг бүх <span class="math inline">\(j \in J\)</span> дээр нэмж, интеграл ба төгсгөлөг нийлбэрийн дарааллыг сольвол <span class="math display">\[\int_{-\infty}^{\infty}\sum_{j\in J} f^{(j)} = \sum_{j\in J}(b_j-a_j).\]</span> Гэхдээ <span class="math inline">\((a_j,b_j)\)</span> завсрууд <span class="math inline">\([a,b]\)</span>-ийг бүрхэж байгаа тул бүх <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(\sum_{j\in J} f^{(j)}(x) \ge 1\)</span> (яагаад?). Бусад <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(\sum_{j\in J} f^{(j)}(x) \ge 0\)</span>. Иймд <span class="math display">\[\int_{-\infty}^{\infty}\sum_{j\in J} f^{(j)} \ge \int_{[a,b]} 1 = b-a\]</span> ба энэ тэнцэтгэлгүй байдлыг өмнөх тэгшитгэлтэй нэгтгэвэл мэдэгдэл гарна. Энэ нь (7.1)-ийг <span class="math inline">\(n=1\)</span> үед батална.</p>
+<p>Одоо <span class="math inline">\(n &gt; 1\)</span> ба (7.1)-ийг <span class="math inline">\(n-1\)</span> хэмжээст аль хэдийн баталсан гэж индукцаар үзье. Бид өмнөхтэй ижил төстэй үндэслэл ашиглана. <span class="math inline">\(B^{(j)}\)</span> хайрцаг бүр одоо <span class="math display">\[B^{(j)} = \prod_{i=1}^{n}(a_i^{(j)},b_i^{(j)})\]</span> хэлбэртэй. Үүнийг <span class="math display">\[B^{(j)} = A^{(j)}\times(a_n^{(j)},b_n^{(j)})\]</span> гэж бичиж болно; энд <span class="math inline">\(A^{(j)}\)</span> нь <span class="math inline">\(A^{(j)} := \prod_{i=1}^{n-1}(a_i^{(j)},b_i^{(j)})\)</span> гэсэн <span class="math inline">\(n-1\)</span> хэмжээст хайрцаг. Мөн <span class="math display">\[\operatorname{vol}(B^{(j)}) = \operatorname{vol}_{n-1}(A^{(j)})(b_n^{(j)}-a_n^{(j)})\]</span> байх ба энд <span class="math inline">\(n-1\)</span> хэмжээст эзлэхүүнийг хэлж байгааг онцлохын тулд <span class="math inline">\(\operatorname{vol}_{n-1}\)</span> гэж доод индекс бичсэн. Үүнтэй адилаар <span class="math display">\[B = A\times[a_n,b_n]\]</span> гэж бичнэ; энд <span class="math inline">\(A := \prod_{i=1}^{n-1}[a_i,b_i]\)</span>, мөн <span class="math display">\[\operatorname{vol}(B) = \operatorname{vol}_{n-1}(A)(b_n-a_n).\]</span></p>
+<p><span class="math inline">\(j \in J\)</span> бүрийн хувьд <span class="math inline">\(f^{(j)}\)</span> нь бүх <span class="math inline">\(x_n \in (a_n^{(j)},b_n^{(j)})\)</span> үед <span class="math inline">\(f^{(j)}(x_n) = \operatorname{vol}_{n-1}(A^{(j)})\)</span>, бусад <span class="math inline">\(x_n\)</span> үед <span class="math inline">\(f^{(j)}(x_n) = 0\)</span> байх функц байг. Тэгвэл <span class="math inline">\(f^{(j)}\)</span> нь Риман интегралчлагдах ба <span class="math display">\[\int_{-\infty}^{\infty} f^{(j)} = \operatorname{vol}_{n-1}(A^{(j)})(b_n^{(j)}-a_n^{(j)}) = \operatorname{vol}(B^{(j)}),\]</span> улмаар <span class="math display">\[\sum_{j\in J}\operatorname{vol}(B^{(j)}) = \int_{-\infty}^{\infty}\sum_{j\in J} f^{(j)}.\]</span> Одоо <span class="math inline">\(x_n \in [a_n,b_n]\)</span> ба <span class="math inline">\((x_1,\ldots,x_{n-1}) \in A\)</span> байг. Тэгвэл <span class="math inline">\((x_1,\ldots,x_n)\)</span> нь <span class="math inline">\(B\)</span>-д орно, улмаар <span class="math inline">\(B^{(j)}\)</span>-ийн аль нэгэнд орно. Мэдээж <span class="math inline">\(x_n \in (a_n^{(j)},b_n^{(j)})\)</span> ба <span class="math inline">\((x_1,\ldots,x_{n-1}) \in A^{(j)}\)</span>. Ялангуяа <span class="math inline">\(x_n \in [a_n,b_n]\)</span> бүрийн хувьд <span class="math display">\[\{A^{(j)} : j \in J; x_n \in (a_n^{(j)},b_n^{(j)})\}\]</span> олонлог нь <span class="math inline">\(A\)</span>-ийг бүрхэх <span class="math inline">\(n-1\)</span> хэмжээст хайрцгуудын цуглуулга болно. <span class="math inline">\(n-1\)</span> хэмжээст индукцийн таамаглалыг (7.1)-д хэрэглэвэл <span class="math display">\[\sum_{j\in J: x_n\in(a_n^{(j)},b_n^{(j)})}\operatorname{vol}_{n-1}(A^{(j)}) \ge \operatorname{vol}_{n-1}(A),\]</span> өөрөөр хэлбэл <span class="math display">\[\sum_{j\in J} f^{(j)}(x_n) \ge \operatorname{vol}_{n-1}(A)\]</span> гарна. Үүнийг <span class="math inline">\([a_n,b_n]\)</span> дээр интегралчвал <span class="math display">\[\int_{[a_n,b_n]}\sum_{j\in J} f^{(j)} \ge \operatorname{vol}_{n-1}(A)(b_n-a_n) = \operatorname{vol}(B),\]</span> ялангуяа <span class="math display">\[\int_{-\infty}^{\infty}\sum_{j\in J} f^{(j)} \ge \operatorname{vol}_{n-1}(A)(b_n-a_n) = \operatorname{vol}(B)\]</span> болно, учир нь <span class="math inline">\(\sum_{j\in J} f^{(j)}\)</span> үргэлж сөрөг бус. Үүнийг <span class="math inline">\(\int_{-\infty}^\infty \sum_{j\in J} f^{(j)}\)</span>-ийн өмнөх ижилтгэлтэй нэгтгэвэл (7.1) гарч, индукц дуусна. <span class="math inline">\(\square\)</span></p>
+<p>Хаалттай хайрцгийн хэмжээг олсны дараа нээлттэй хайрцгийн харгалзах үр дүн амархан:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 7.2.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын нээлттэй <span class="math display">\[B = \prod_{i=1}^{n}(a_i,b_i) := \{(x_1,\ldots,x_n) \in \mathbf{R}^n : x_i \in (a_i,b_i) \text{ бүх } 1 \le i \le n\text{-ийн хувьд}\}\]</span> хайрцгийн хувьд <span class="math display">\[m^*(B) = \prod_{i=1}^{n}(b_i-a_i).\]</span> Ялангуяа гадаад хэмжээ (xii) хэвийн байдлын шинж чанарыг хангана.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(b_i &gt; a_i\)</span> гэж үзэж болно, учир нь <span class="math inline">\(b_i = a_i\)</span> бол энэ нь Лемм 7.2.5(v)-өөс гарна. Одоо <span class="math display">\[\prod_{i=1}^{n}[a_i+\varepsilon,b_i-\varepsilon] \subseteq \prod_{i=1}^{n}(a_i,b_i) \subseteq \prod_{i=1}^{n}[a_i,b_i]\]</span> гэдгийг ажигла; энэ нь бүх <span class="math inline">\(i\)</span>-ийн хувьд <span class="math inline">\(b_i-\varepsilon &gt; a_i+\varepsilon\)</span> байхаар <span class="math inline">\(\varepsilon\)</span> хангалттай бага байх бүх <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд. Өгүүлбэр 7.2.6 ба Лемм 7.2.5(vii)-г хэрэглэвэл <span class="math display">\[\prod_{i=1}^{n}(b_i-a_i-2\varepsilon) \le m^*\left(\prod_{i=1}^{n}(a_i,b_i)\right) \le \prod_{i=1}^{n}(b_i-a_i).\]</span> <span class="math inline">\(\varepsilon \to 0\)</span> үед хязгаар авч, шахалтын шалгуурыг (Мөрдөлгөө 6.4.14) ашиглавал үр дүн гарна. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бодит шулуун <span class="math inline">\(\mathbf{R}\)</span> дээрх гадаад хэмжээний зарим жишээг тооцъё.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 7.2.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf{R}\)</span>-ийн нэг хэмжээст хэмжээг тооцъё. Бүх <span class="math inline">\(R &gt; 0\)</span>-ийн хувьд <span class="math inline">\((-R,R) \subseteq \mathbf{R}\)</span> тул Мөрдөлгөө 7.2.7-оор <span class="math display">\[m^*(\mathbf{R}) \ge m^*((-R,R)) = 2R.\]</span> <span class="math inline">\(R \to +\infty\)</span> үед хязгаар авбал <span class="math inline">\(m^*(\mathbf{R}) = +\infty\)</span> гарна.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 7.2.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Одоо <span class="math inline">\(\mathbf{Q}\)</span>-ийн нэг хэмжээст хэмжээг тооцъё. Өгүүлбэр 7.2.6-аас рационал <span class="math inline">\(q\)</span> бүрийн хувьд <span class="math inline">\(\{q\}\)</span> цэгийн гадаад хэмжээ <span class="math inline">\(m^*(\{q\}) = 0\)</span> гэдгийг харна. <span class="math inline">\(\mathbf{Q}\)</span> нь эдгээр рационал <span class="math inline">\(q\)</span> цэгүүдийн нэгдэл <span class="math inline">\(\mathbf{Q} = \bigcup_{q\in\mathbf{Q}}\{q\}\)</span> ба <span class="math inline">\(\mathbf{Q}\)</span> нь тооллогдох тул <span class="math display">\[m^*(\mathbf{Q}) \le \sum_{q\in\mathbf{Q}}m^*(\{q\}) = \sum_{q\in\mathbf{Q}}0 = 0,\]</span> улмаар <span class="math inline">\(m^*(\mathbf{Q})\)</span> нь 0-тэй тэнцүү байх ёстой. Үнэндээ ижил үндэслэлээр тооллогдох олонлог бүр тэг хэмжээтэй байна. (Энэ нь дашрамд хэлэхэд бодит тоонууд тооллогдохгүй гэдгийн өөр нэг баталгаа болно; Мөрдөлгөө 8.3.4.)</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 7.2.10.</strong> <span class="math inline">\(m^*(\mathbf{Q}) = 0\)</span> гэдгийн нэг үр дагавар нь дурын <span class="math inline">\(\varepsilon &gt; 0\)</span> өгөгдвөл <span class="math inline">\(\mathbf{Q}\)</span> рационал тоонуудыг нийт урт нь <span class="math inline">\(\varepsilon\)</span>-өөс бага байх тооллогдох тооны завсраар бүрхэж болно. Энэ баримт нэлээд зөн совингийн эсрэг; <span class="math inline">\(\mathbf{Q}\)</span>-ийг богино завсруудаар бүрхэх илүү тодорхой аргыг олж чадах уу?</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 7.2.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Одоо иррационал тоонууд <span class="math inline">\(\mathbf{R}\setminus\mathbf{Q}\)</span>-ийн нэг хэмжээст хэмжээг тооцъё. Төгсгөлөг дэд нэмэгдэх чанараас <span class="math display">\[m^*(\mathbf{R}) \le m^*(\mathbf{R}\setminus\mathbf{Q})+m^*(\mathbf{Q}).\]</span> <span class="math inline">\(\mathbf{Q}\)</span> нь 0 гадаад хэмжээтэй, <span class="math inline">\(m^*(\mathbf{R})\)</span> нь <span class="math inline">\(+\infty\)</span> гадаад хэмжээтэй тул иррационал тоонууд <span class="math inline">\(\mathbf{R}\setminus\mathbf{Q}\)</span> нь <span class="math inline">\(+\infty\)</span> гадаад хэмжээтэй болно. Үүнтэй адил үндэслэлээр <span class="math inline">\([0,1]\setminus\mathbf{Q}\)</span>, ө.х. <span class="math inline">\([0,1]\)</span> дэх иррационал тоонууд 1 хэмжээтэй (яагаад?).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 7.2.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Өгүүлбэр 7.2.6-аар <span class="math inline">\(\mathbf{R}\)</span> дахь <span class="math inline">\([0,1]\)</span> нэгж завсар нь нэг хэмжээст гадаад хэмжээ 1-тэй, харин <span class="math inline">\(\mathbf{R}^2\)</span> дахь <span class="math inline">\(\{(x,0) : 0 \le x \le 1\}\)</span> нэгж завсар нь хоёр хэмжээст гадаад хэмжээ 0-тэй. Иймд нэг хэмжээст гадаад хэмжээ ба хоёр хэмжээст гадаад хэмжээ нэлээд ялгаатай. Дээрх тэмдэглэлүүд ба тооллогдох дэд нэмэгдэх чанараас <span class="math inline">\(\mathbf{R}^2\)</span>-ийн бүхэл <span class="math inline">\(x\)</span>-тэнхлэг нь хоёр хэмжээст гадаад хэмжээ 0-тэй байх боловч <span class="math inline">\(\mathbf{R}\)</span> нь хязгааргүй нэг хэмжээст хэмжээтэй гэдгийг анхаар.</p>
+</div>
+</div>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 7.2.1.</strong> Лемм 7.2.5-ыг батал. (Зөвлөмж: инфимумын тодорхойлолтыг ашиглах ба магадгүй <span class="math inline">\(\varepsilon\)</span> параметр оруулах хэрэгтэй. Зарим гадаад хэмжээнүүд <span class="math inline">\(+\infty\)</span>-тэй тэнцүү байх тохиолдлуудыг тусад нь авч үзэх шаардлагатай байж магадгүй. (viii)-ыг (x) ба (v)-өөс гаргаж болно. (x)-ийн хувьд <span class="math inline">\(J = \{j_1,j_2,j_3,\ldots\}\)</span> гэж индекс олонлогийг бичиж, <span class="math inline">\(A_j\)</span> бүрийн хувьд нийт эзлэхүүн нь <span class="math inline">\(m^*(A_j)+\varepsilon/2^j\)</span>-ээс ихгүй байх хайрцгийн бүрхүүл сонго.)</li>
+<li><strong>Дасгал 7.2.2.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(B\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span>-ийн дэд олонлог байг. Декартын үржвэр <span class="math inline">\(\{(a,b) : a \in A, b \in B\}\)</span> нь <span class="math inline">\(\mathbf{R}^{n+m}\)</span>-ийн дэд олонлог гэдгийг анхаар. <span class="math inline">\(m^*_{n+m}(A\times B) \le m^*_n(A)m^*_m(B)\)</span> гэдгийг харуул. Энд <span class="math inline">\(0 &lt; c \le +\infty\)</span> бол <span class="math inline">\(c\times+\infty = +\infty\times c = +\infty\)</span>, <span class="math inline">\(c=0\)</span> бол 0 гэсэн конвенц баримтална. (Үнэндээ <span class="math inline">\(m^*_{n+m}(A\times B) = m^*_n(A)m^*_m(B)\)</span> нь үнэн боловч үүнийг батлах нь хамаагүй хэцүү.)</li>
+<li><strong>Дасгал 7.2.3.</strong> 7.2.3–7.2.5-д бид <span class="math inline">\(\mathbf{R}^n\)</span> нь Евклидийн огторгуй, мөн <span class="math inline">\(\mathbf{R}^n\)</span> дэх хэмжигдэх олонлогийн ойлголт (Лебегийн хэмжигдэх олонлогийн ойлголттой давхцаж болох эсвэл давхцахгүй) ба (i)-(xiii) аксиомуудыг хангах хэмжээний ойлголт (Лебегийн хэмжээтэй давхцаж болох эсвэл давхцахгүй) байна гэж үзнэ. (а) Хэрэв <span class="math inline">\(A_1 \subseteq A_2 \subseteq A_3 \ldots\)</span> нь хэмжигдэх олонлогуудын өсөх дараалал (<span class="math inline">\(j\)</span> эерэг бүхэл бүрийн хувьд <span class="math inline">\(A_j \subseteq A_{j+1}\)</span>) бол <span class="math inline">\(m(\bigcup_{j=1}^\infty A_j) = \lim_{j\to\infty}m(A_j)\)</span> гэдгийг харуул. (б) Хэрэв <span class="math inline">\(A_1 \supseteq A_2 \supseteq A_3 \ldots\)</span> нь хэмжигдэх олонлогуудын буурах дараалал (<span class="math inline">\(j\)</span> эерэг бүхэл бүрийн хувьд <span class="math inline">\(A_j \supseteq A_{j+1}\)</span>), <span class="math inline">\(m(A_1) &lt; +\infty\)</span> бол <span class="math inline">\(m(\bigcap_{j=1}^\infty A_j) = \lim_{j\to\infty}m(A_j)\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 7.2.4.</strong> Дурын эерэг бүхэл <span class="math inline">\(q &gt; 1\)</span>-ийн хувьд нээлттэй хайрцаг <span class="math display">\[(0,1/q)^n := \{(x_1,\ldots,x_n) \in \mathbf{R}^n : 0 &lt; x_j &lt; 1/q \text{ бүх } 1 \le j \le n\text{-ийн хувьд}\}\]</span> ба хаалттай хайрцаг <span class="math display">\[[0,1/q]^n := \{(x_1,\ldots,x_n) \in \mathbf{R}^n : 0 \le x_j \le 1/q \text{ бүх } 1 \le j \le n\text{-ийн хувьд}\}\]</span> хоёулаа <span class="math inline">\(q^{-n}\)</span> хэмжээтэй болохыг харуул. (Зөвлөмж: эхлээд <span class="math inline">\(q \ge 1\)</span> бүрийн хувьд <span class="math inline">\((0,1)^n\)</span>-ийг <span class="math inline">\((0,1/q)^n\)</span>-ийн зарим шилжүүлэлтээр бүрхэж <span class="math inline">\(m((0,1/q)^n) \le q^{-n}\)</span> гэдгийг харуул. Үүнтэй адил үндэслэлээр <span class="math inline">\(m([0,1/q]^n) \ge q^{-n}\)</span> гэдгийг харуул. Дараа нь <span class="math inline">\([0,1/q]^n\)</span>-ийн зааг хэсгийг маш жижиг хайрцгуудаар бүрхэж, дурын <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд <span class="math inline">\(m([0,1/q]^n\setminus(0,1/q)^n) \le \varepsilon\)</span> гэдгийг харуул.)</li>
+<li><strong>Дасгал 7.2.5.</strong> Дурын <span class="math inline">\(B\)</span> хайрцгийн хувьд <span class="math inline">\(m(B) = \operatorname{vol}(B)\)</span> гэдгийг харуул. (Зөвлөмж: эхлээд координат <span class="math inline">\(a_j,b_j\)</span> нь рационал байх тохиолдолд Дасгал 7.2.4-ийг ашиглан батал. Дараа нь ямар нэг хязгаар авах замаар (магадгүй Q1-ийг ашиглан) координатууд бодит байх ерөнхий тохиолдлыг гарга.)</li>
+<li><strong>Дасгал 7.2.6.</strong> Лемм 7.2.5 ба Өгүүлбэр 7.2.6-г ашиглан бодит тоонууд тооллогдохгүй гэдгийн өөр нэг баталгаа гарга (ө.х. Analysis I-ийн Мөрдөлгөө 8.3.4-ийг дахин батал).</li>
+</ul>
+</section>
+</section>
+<section id="гадаад-хэмжээ-нь-нэмэгдэх-чанаргүй" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="гадаад-хэмжээ-нь-нэмэгдэх-чанаргүй"><span class="header-section-number">8.3</span> Гадаад хэмжээ нь нэмэгдэх чанаргүй</h2>
+<p>Лемм 7.2.5-ын дагуу одоо бидэнд (ix), (xi) нэмэгдэх шинж чанаруудыг шалгахад л хангалттай байх шиг санагдаж байна; тэгвэл бидэнд ашиглах боломжтой хэмжээ бүрэн бий болно. Харамсалтай нь эдгээр шинж чанарууд гадаад хэмжээний хувьд бүтэлгүйтдэг, тэр ч байтугай нэг хэмжээст ч.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 7.3.1 (Тооллогдох нэмэгдэх чанарын бүтэлгүйтэл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf{R}\)</span>-ийн огтлолцохгүй дэд олонлогуудын <span class="math inline">\(({A_j})_{j\in J}\)</span> тооллогдох цуглуулга оршин байх ба <span class="math display">\[m^*\left(\bigcup_{j\in J} A_j\right) \ne \sum_{j\in J} m^*(A_j).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бидэнд зарим тэмдэглэгээ хэрэгтэй. <span class="math inline">\(\mathbf{Q}\)</span> нь рационал тоонууд, <span class="math inline">\(\mathbf{R}\)</span> нь бодит тоонууд байг. <span class="math inline">\(A \subseteq \mathbf{R}\)</span> олонлогийг, хэрэв энэ нь ямар нэг бодит <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(A = x+\mathbf{Q}\)</span> хэлбэртэй бол <span class="math inline">\(\mathbf{Q}\)</span>-ийн <strong>косет</strong> гэнэ. Жишээлбэл, <span class="math inline">\(\sqrt{2}+\mathbf{Q}\)</span> нь <span class="math inline">\(\mathbf{Q}\)</span>-ийн косет, <span class="math inline">\(\mathbf{Q}\)</span> өөрөө ч мөн адил, учир нь <span class="math inline">\(\mathbf{Q} = 0+\mathbf{Q}\)</span>. Косет <span class="math inline">\(A\)</span> нь <span class="math inline">\(x\)</span>-ийн хэд хэдэн утгатай харгалзаж болохыг анхаар; жишээлбэл <span class="math inline">\(2+\mathbf{Q}\)</span> нь <span class="math inline">\(0+\mathbf{Q}\)</span>-тэй яг ижил косет. Мөн хоёр косет хэсэгчлэн огтлолцох боломжгүйг ажигла; хэрэв <span class="math inline">\(x+\mathbf{Q}\)</span> нь <span class="math inline">\(y+\mathbf{Q}\)</span>-тэй ядаж нэг <span class="math inline">\(z\)</span> цэг дээр огтлолцвол <span class="math inline">\(x-y\)</span> нь рационал байх ёстой (яагаад? <span class="math inline">\(x-y = (x-z)-(y-z)\)</span> ижилтгэлийг ашигла), улмаар <span class="math inline">\(x+\mathbf{Q}\)</span> ба <span class="math inline">\(y+\mathbf{Q}\)</span> тэнцүү байх ёстой (яагаад?). Иймд дурын хоёр косет нь нэг юмуу огтлолцохгүй.</p>
+<p><span class="math inline">\(\mathbf{Q}\)</span>-ийн косет <span class="math inline">\(A\)</span> бүр <span class="math inline">\([0,1]\)</span>-тэй хоосон бус огтлолцолтой болохыг ажигла. Үнэндээ хэрэв <span class="math inline">\(A\)</span> нь косет бол ямар нэг бодит <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(A = x+\mathbf{Q}\)</span>. Хэрэв бид <span class="math inline">\([-x,1-x]\)</span>-ээс рационал <span class="math inline">\(q\)</span>-г сонговол <span class="math inline">\(x+q \in [0,1]\)</span>, улмаар <span class="math inline">\(A\cap[0,1]\)</span> нь <span class="math inline">\(x+q\)</span>-г агуулна.</p>
+<p><span class="math inline">\(\mathbf{R}/\mathbf{Q}\)</span> нь <span class="math inline">\(\mathbf{Q}\)</span>-ийн бүх косетуудын олонлог байг; энэ нь элементүүд нь өөрсдөө (бодит тоонуудын) олонлогууд болох олонлог гэдгийг анхаар. <span class="math inline">\(\mathbf{R}/\mathbf{Q}\)</span> дахь косет <span class="math inline">\(A\)</span> бүрийн хувьд <span class="math inline">\(A\cap[0,1]\)</span>-ээс <span class="math inline">\(x_A\)</span> элементийг сонгоё. (Энэ нь хязгааргүй олон сонголт хийхийг шаарддаг тул сонголтын аксиом шаардана; 8.4-р хэсгийг үзнэ үү.) <span class="math inline">\(E\)</span> нь эдгээр бүх <span class="math inline">\(x_A\)</span>-ийн олонлог байг, ө.х. <span class="math inline">\(E := \{x_A : A \in \mathbf{R}/\mathbf{Q}\}\)</span>. <span class="math inline">\(E \subseteq [0,1]\)</span> гэдгийг бүтээцээр анхаар.</p>
+<p>Одоо <span class="math display">\[X = \bigcup_{q\in\mathbf{Q}\cap[-1,1]}(q+E)\]</span> олонлогийг авч үзье. Энэ олонлог нь <span class="math inline">\([-1,2]\)</span>-д агуулагдах нь тодорхой (<span class="math inline">\(q \in [-1,1]\)</span>, <span class="math inline">\(x \in E \subseteq [0,1]\)</span> үед <span class="math inline">\(q+x \in [-1,2]\)</span>). Энэ олонлог <span class="math inline">\([0,1]\)</span> завсрыг агуулж байна гэж бид баталж байна. Үнэндээ дурын <span class="math inline">\(y \in [0,1]\)</span>-ийн хувьд <span class="math inline">\(y\)</span> нь заавал ямар нэг косет <span class="math inline">\(A\)</span>-д орно (жишээлбэл, энэ нь <span class="math inline">\(y+\mathbf{Q}\)</span> косетод орно). Гэхдээ <span class="math inline">\(x_A\)</span> ч мөн ижил косетод орно, улмаар <span class="math inline">\(y-x_A\)</span> нь ямар нэг рационал <span class="math inline">\(q\)</span>-тэй тэнцүү. <span class="math inline">\(y\)</span> ба <span class="math inline">\(x_A\)</span> хоёулаа <span class="math inline">\([0,1]\)</span>-д орших тул <span class="math inline">\(q\)</span> нь <span class="math inline">\([-1,1]\)</span>-д орно. <span class="math inline">\(y = q+x_A\)</span> тул <span class="math inline">\(y \in q+E\)</span>, улмаар <span class="math inline">\(y \in X\)</span>; энэ нь хүссэн үр дүн.</p>
+<p><span class="math inline">\(q \in \mathbf{Q}\)</span>-ийн хувьд <span class="math inline">\(q+E\)</span> шилжүүлэлтүүд бүгд огтлолцохгүйг анхаар. Учир нь хэрэв <span class="math inline">\(q + E\)</span> нь <span class="math inline">\(q' + E\)</span>-тэй огтлолцох ялгаатай <span class="math inline">\(q,q' \in \mathbf{Q}\)</span> байсан бол <span class="math inline">\(q+x_A = q'+x_{A'}\)</span> байх <span class="math inline">\(A,A' \in \mathbf{R}/\mathbf{Q}\)</span> оршин байх байсан. Гэхдээ <span class="math inline">\(A = x_A+\mathbf{Q} = x_{A'}+\mathbf{Q} = A'\)</span>, улмаар <span class="math inline">\(x_A = x_{A'}\)</span> болж, <span class="math inline">\(q = q'\)</span> гэсэн таамаглалтай зөрчилдөнө.</p>
+<p>Бид <span class="math display">\[m^*(X) \ne \sum_{q\in\mathbf{Q}\cap[-1,1]} m^*(q+E)\]</span> гэж баталж байгаа бөгөөд энэ нь мэдэгдлийг батлах болно. Яагаад үнэн болохыг харахын тулд <span class="math inline">\([0,1] \subseteq X \subseteq [-1,2]\)</span> тул монотон байдал ба Өгүүлбэр 7.2.6-аар <span class="math inline">\(1 \le m^*(X) \le 3\)</span> гэдгийг ажигла.</p>
+<p>Баруун гар талын хувьд шилжүүлэлтийн инвариант байдлаас <span class="math display">\[\sum_{q\in\mathbf{Q}\cap[-1,1]} m^*(q+E) = \sum_{q\in\mathbf{Q}\cap[-1,1]} m^*(E)\]</span> гэдгийг ажигла. <span class="math inline">\(\mathbf{Q}\cap[-1,1]\)</span> олонлог нь тооллогдох хязгааргүй (яагаад?). Иймд баруун гар тал нь <span class="math inline">\(m^*(E) = 0\)</span> бол 0, <span class="math inline">\(m^*(E) &gt; 0\)</span> бол <span class="math inline">\(+\infty\)</span>. Аль ч тохиолдолд энэ нь 1 ба 3-ын хооронд байж чадахгүй тул мэдэгдэл биелнэ. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 7.3.2.</strong> Дээрх баталгаа сонголтын аксиомыг ашигласан. Энэ нь зайлшгүй шаардлагатай болох нь харагдаж байна; математик логикийн зарим дэвшилтэт аргыг ашиглан хэрэв сонголтын аксиомыг үзэхгүй бол гадаад хэмжээ тооллогдох нэмэгдэх чанартай байх математик загвар байгуулж болно гэдгийг баталж болно.</p>
+</blockquote>
+<p>Дээрх үндэслэлийг боловсронгуй болгож, <span class="math inline">\(m^*\)</span> нь <strong>төгсгөлөг</strong> нэмэгдэх чанаргүй гэдгийг ч харуулж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 7.3.3 (Төгсгөлөг нэмэгдэх чанарын бүтэлгүйтэл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathbf{R}\)</span>-ийн огтлолцохгүй дэд олонлогуудын <span class="math inline">\(({A_j})_{j\in J}\)</span> төгсгөлөг цуглуулга оршин байх ба <span class="math display">\[m^*\left(\bigcup_{j\in J} A_j\right) \ne \sum_{j\in J} m^*(A_j).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Үүнийг шууд бус үндэслэлээр хийнэ. Зөрчилд хүргэхийн тулд <span class="math inline">\(m^*\)</span> нь төгсгөлөг нэмэгдэх чанартай гэж үзье. <span class="math inline">\(E\)</span> ба <span class="math inline">\(X\)</span> нь Өгүүлбэр 7.3.1-д оруулсан олонлогууд байг. Тооллогдох дэд нэмэгдэх чанар ба шилжүүлэлтийн инвариант байдлаас <span class="math display">\[m^*(X) \le \sum_{q\in\mathbf{Q}\cap[-1,1]} m^*(q+E) = \sum_{q\in\mathbf{Q}\cap[-1,1]} m^*(E).\]</span> <span class="math inline">\(1 \le m^*(X) \le 3\)</span> гэдгийг мэддэг тул <span class="math inline">\(m^*(E) \ne 0\)</span> байх ёстой; эс бөгөөс <span class="math inline">\(m^*(X) \le 0\)</span> болж зөрчилдөнө.</p>
+<p><span class="math inline">\(m^*(E) \ne 0\)</span> тул <span class="math inline">\(m^*(E) &gt; 1/n\)</span> байх төгсгөлөг эерэг бүхэл <span class="math inline">\(n &gt; 0\)</span> оршин байна. Одоо <span class="math inline">\(J\)</span> нь <span class="math inline">\(\mathbf{Q}\cap[-1,1]\)</span>-ийн <span class="math inline">\(3n\)</span> элементтэй төгсгөлөг дэд олонлог байг. Хэрэв <span class="math inline">\(m^*\)</span> төгсгөлөг нэмэгдэх чанартай байсан бол <span class="math display">\[m^*\left(\bigcup_{q\in J} q+E\right) = \sum_{q\in J} m^*(q+E) = \sum_{q\in J} m^*(E) &gt; 3n\cdot\frac{1}{n} = 3.\]</span> Гэхдээ <span class="math inline">\(\bigcup_{q\in J} q+E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог бөгөөд <span class="math inline">\(X\)</span> нь хамгийн ихдээ 3 гадаад хэмжээтэй. Энэ нь монотон байдалтай зөрчилдөнө. Иймд <span class="math inline">\(m^*\)</span> төгсгөлөг нэмэгдэх чанартай байж чадахгүй. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 7.3.4.</strong> Энд байгаа жишээнүүд <strong>Банаха–Тарскийн парадокс</strong>-той холбоотой; энэ нь (сонголтын аксиомыг ашиглан) <span class="math inline">\(\mathbf{R}^3\)</span> дахь нэгж бөмбөгийг төгсгөлөг тооны хэсэгт хувааж, эргүүлэх, шилжүүлэх замаар дахин нэгтгэж, <strong>хоёр</strong> бүрэн нэгж бөмбөг үүсгэж болохыг харуулдаг! Мэдээж энэ хуваалт хэмжигдэхгүй олонлогуудыг агуулна. Энэ парадокс нь бүлгийн онолын зарим хэсгийг шаарддаг тул бид үүнийг энд танилцуулахгүй; энэ нь энэ номын хүрээнээс гадуур.</p>
+</blockquote>
+</section>
+<section id="хэмжигдэх-олонлогууд" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="хэмжигдэх-олонлогууд"><span class="header-section-number">8.4</span> Хэмжигдэх олонлогууд</h2>
+<p>Өмнөх хэсэгт бид зарим олонлогууд гадаад хэмжээний хувьд муу авирладаг, ялангуяа тэдгээрийг ашиглан төгсгөлөг эсвэл тооллогдох нэмэгдэх чанарыг зөрчиж болдгийг харсан. Гэхдээ эдгээр олонлогууд нэлээд эмгэгтэй, сонголтын аксиомыг ашиглан байгуулсан, нэлээд хиймэл харагддаг байсан. Хүн тэдгээрийг хасаад, төгсгөлөг ба тооллогдох нэмэгдэх чанарыг ямар нэг байдлаар сэргээж чадна гэж найдаж болно. Азаар Константин Каратеодори (1873–1950)-гийн ухаалаг тодорхойлолтын ачаар үүнийг хийж болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 7.4.1 (Лебегийн хэмжигдэх байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог байг. Хэрэв <span class="math inline">\(\mathbf{R}^n\)</span>-ийн <strong>дэд олонлог <span class="math inline">\(A\)</span> бүрийн</strong> хувьд <span class="math display">\[m^*(A) = m^*(A\cap E)+m^*(A\setminus E)\]</span> ижилтгэл биелвэл бид <span class="math inline">\(E\)</span>-ийг <strong>Лебегийн хэмжигдэх</strong>, эсвэл товчхон <strong>хэмжигдэх</strong> гэнэ. Хэрэв <span class="math inline">\(E\)</span> хэмжигдэх бол <span class="math inline">\(E\)</span>-ийн <strong>Лебегийн хэмжээ</strong>-г <span class="math inline">\(m(E) = m^*(E)\)</span> гэж тодорхойлно; хэрэв <span class="math inline">\(E\)</span> хэмжигдэхгүй бол <span class="math inline">\(m(E)\)</span>-ийг тодорхойлогдоогүй орхино.</p>
+</div>
+</div>
+<p>Өөрөөр хэлбэл, <span class="math inline">\(E\)</span> хэмжигдэх гэдэг нь хэрэв бид <span class="math inline">\(E\)</span> олонлогийг ашиглан дурын <span class="math inline">\(A\)</span> олонлогийг хоёр хэсэгт хуваавал нэмэгдэх чанар хадгалагдана гэсэн үг. Мэдээж хэрэв <span class="math inline">\(m^*\)</span> төгсгөлөг нэмэгдэх чанартай байсан бол олонлог <span class="math inline">\(E\)</span> бүр хэмжигдэх байсан; гэхдээ Өгүүлбэр 7.3.3-аас олонлог бүр төгсгөлөг нэмэгдэх чанартай байдаггүйг мэднэ. Хэмжигдэх олонлогуудыг төгсгөлөг нэмэгдэх чанар ажилладаг олонлогууд гэж бодож болно. Бид заримдаа <span class="math inline">\(n\)</span> хэмжээст Лебегийн хэмжээг ашиглаж байгааг онцлохын тулд <span class="math inline">\(m(E)\)</span>-ийг <span class="math inline">\(m_n(E)\)</span> гэж доод индексээр бичнэ.</p>
+<p>Дээрх тодорхойлолттой ажиллах нь нэлээд хэцүү бөгөөд практикт хүн олонлогийг хэмжигдэх эсэхийг энэ тодорхойлолтоос шууд шалгадаггүй. Харин оронд нь бид энэ тодорхойлолтыг ашиглан хэмжигдэх олонлогийн янз бүрийн хэрэгтэй шинж чанаруудыг (Лемм 7.4.2–7.4.11) батлах ба дараа нь эдгээр леммийн шинж чанаруудад бараг бүрэн тулгуурлаж, дээрх тодорхойлолт руу дахин хандах шаардлагагүй болно.</p>
+<p>Бид олон олонлог үнэхээр хэмжигдэх гэдгийг харуулж эхэлнэ. Хоосон <span class="math inline">\(E = \varnothing\)</span> ба бүхэл <span class="math inline">\(E = \mathbf{R}^n\)</span> олонлог хэмжигдэх нь тодорхой (яагаад?). Хэмжигдэх олонлогийн өөр нэг жишээ:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.4.2 (Хагас огторгуй хэмжигдэнэ)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[\{(x_1,\ldots,x_n) \in \mathbf{R}^n : x_n &gt; 0\}\]</span> <strong>хагас огторгуй</strong> хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.4.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 7.4.3.</strong> Ижил төстэй үндэслэлээр <span class="math inline">\(\{(x_1,\ldots,x_n) \in \mathbf{R}^n : x_j &gt; 0\}\)</span> эсвэл <span class="math inline">\(\{(x_1,\ldots,x_n) \in \mathbf{R}^n : x_j &lt; 0\}\)</span> хэлбэрийн, зарим <span class="math inline">\(1 \le j \le n\)</span>-ийн хувьд хагас огторгуй ч хэмжигдэхийг харуулна.</p>
+</blockquote>
+<p>Одоо хэмжигдэх олонлогийн өөр хэд хэдэн шинж чанарыг авч үзье.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.4.4 (Хэмжигдэх олонлогийн шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>(а)</strong> Хэрэв <span class="math inline">\(E\)</span> хэмжигдэх бол <span class="math inline">\(\mathbf{R}^n\setminus E\)</span> ч мөн хэмжигдэнэ.</li>
+<li><strong>(б)</strong> (Шилжүүлэлтийн инвариант байдал) Хэрэв <span class="math inline">\(E\)</span> хэмжигдэх, <span class="math inline">\(x \in \mathbf{R}^n\)</span> бол <span class="math inline">\(x+E\)</span> ч мөн хэмжигдэх ба <span class="math inline">\(m(x+E) = m(E)\)</span>.</li>
+<li><strong>(в)</strong> Хэрэв <span class="math inline">\(E_1\)</span> ба <span class="math inline">\(E_2\)</span> хэмжигдэх бол <span class="math inline">\(E_1\cap E_2\)</span> ба <span class="math inline">\(E_1\cup E_2\)</span> ч мөн хэмжигдэнэ.</li>
+<li><strong>(г)</strong> (Булийн алгебрын шинж чанар) Хэрэв <span class="math inline">\(E_1,E_2,\ldots,E_N\)</span> хэмжигдэх бол <span class="math inline">\(\bigcup_{j=1}^N E_j\)</span> ба <span class="math inline">\(\bigcap_{j=1}^N E_j\)</span> ч мөн хэмжигдэнэ.</li>
+<li><strong>(д)</strong> Нээлттэй хайрцаг бүр, хаалттай хайрцаг бүр хэмжигдэнэ.</li>
+<li><strong>(е)</strong> Гадаад хэмжээ нь тэг (ө.х. <span class="math inline">\(m^*(E) = 0\)</span>) олонлог <span class="math inline">\(E\)</span> бүр хэмжигдэнэ.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.4.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Лемм 7.4.4-өөс бид хэмжигдэх олонлогийн хүсэлтийн жагсаалтын (ii), (iii), (xiii) шинж чанаруудыг баталсан бөгөөд (i) рүү тэмүүлж байна. Мөн бид төгсгөлөг нэмэгдэх чанартай (жагсаалтын (ix) шинж чанар):</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.4.5 (Төгсгөлөг нэмэгдэх чанар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\((E_j)_{j\in J}\)</span> нь <strong>огтлолцохгүй</strong> хэмжигдэх олонлогуудын төгсгөлөг цуглуулга бол дурын <span class="math inline">\(A\)</span> олонлогийн (заавал хэмжигдэх албагүй) хувьд <span class="math display">\[m^*\left(A\cap\bigcup_{j\in J} E_j\right) = \sum_{j\in J} m^*(A\cap E_j).\]</span> Цаашилбал, <span class="math inline">\(m\left(\bigcup_{j\in J} E_j\right) = \sum_{j\in J} m(E_j)\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.4.6-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 7.4.6.</strong> Лемм 7.4.5 ба Өгүүлбэр 7.3.3-ыг нэгтгэвэл хэмжигдэхгүй олонлогууд оршин байна гэсэн үг; Дасгал 7.4.5-ыг үзнэ үү.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 7.4.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(A \subseteq B\)</span> нь хоёр хэмжигдэх олонлог бол <span class="math inline">\(B\setminus A\)</span> ч мөн хэмжигдэх ба <span class="math display">\[m(B\setminus A)+m(A) = m(B).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.4.7-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид тооллогдох нэмэгдэх чанарыг харуулна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.4.8 (Тооллогдох нэмэгдэх чанар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\((E_j)_{j\in J}\)</span> нь <strong>огтлолцохгүй</strong> хэмжигдэх олонлогуудын тооллогдох цуглуулга бол <span class="math inline">\(\bigcup_{j\in J} E_j\)</span> хэмжигдэх ба <span class="math display">\[m\left(\bigcup_{j\in J} E_j\right) = \sum_{j\in J} m(E_j).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(E := \bigcup_{j\in J} E_j\)</span> гэж үзье. Бидний эхний зорилго <span class="math inline">\(E\)</span> хэмжигдэхийг харуулах юм. Иймд <span class="math inline">\(A\)</span> нь дурын олонлог (заавал хэмжигдэх албагүй) байг; бид <span class="math display">\[m^*(A) = m^*(A\cap E)+m^*(A\setminus E)\]</span> гэдгийг харуулах хэрэгтэй. <span class="math inline">\(J\)</span> тооллогдох тул <span class="math inline">\(J = \{j_1,j_2,j_3,\ldots\}\)</span> гэж бичиж болно. Мөн <span class="math display">\[A\cap E = \bigcup_{k=1}^{\infty}(A\cap E_{j_k})\]</span> (яагаад?) тул тооллогдох дэд нэмэгдэх чанараар <span class="math display">\[m^*(A\cap E) \le \sum_{k=1}^{\infty} m^*(A\cap E_{j_k}).\]</span> Үүнийг <span class="math display">\[m^*(A\cap E) \le \sup_{N\ge 1}\sum_{k=1}^{N} m^*(A\cap E_{j_k})\]</span> гэж дахин бичье. <span class="math inline">\(F_N := \bigcup_{k=1}^N E_{j_k}\)</span> олонлог байг. <span class="math inline">\(A\cap E_{j_k}\)</span> олонлогууд бүгд огтлолцохгүй ба тэдгээрийн нэгдэл нь <span class="math inline">\(A\cap F_N\)</span> тул Лемм 7.4.5-аас <span class="math display">\[\sum_{k=1}^{N} m^*(A\cap E_{j_k}) = m^*(A\cap F_N)\]</span> улмаар <span class="math display">\[m^*(A\cap E) \le \sup_{N\ge 1} m^*(A\cap F_N).\]</span> Одоо <span class="math inline">\(A\setminus E\)</span>-ийг авч үзье. <span class="math inline">\(F_N \subseteq E\)</span> (яагаад?) тул <span class="math inline">\(A\setminus E \subseteq A\setminus F_N\)</span> (яагаад?). Монотон байдлаар <span class="math display">\[m^*(A\setminus E) \le m^*(A\setminus F_N)\]</span> бүх <span class="math inline">\(N\)</span>-ийн хувьд. Ялангуяа <span class="math display">\[
+\begin{aligned}
+m^*(A\cap E)+m^*(A\setminus E) &amp;\le \sup_{N\ge 1}(m^*(A\cap F_N)+m^*(A\setminus E)) \\
+&amp;\le \sup_{N\ge 1}(m^*(A\cap F_N)+m^*(A\setminus F_N)).
+\end{aligned}
+\]</span> Гэхдээ Лемм 7.4.4(г)-ээс <span class="math inline">\(F_N\)</span> хэмжигдэхийг мэднэ, улмаар <span class="math display">\[m^*(A\cap F_N)+m^*(A\setminus F_N) = m^*(A).\]</span> Үүнийг нэгтгэвэл <span class="math display">\[m^*(A\cap E)+m^*(A\setminus E) \le m^*(A).\]</span> Харин төгсгөлөг дэд нэмэгдэх чанараас <span class="math display">\[m^*(A\cap E)+m^*(A\setminus E) \ge m^*(A)\]</span> байх тул мэдэгдэл биелнэ. Энэ нь <span class="math inline">\(E\)</span> хэмжигдэхийг харуулна.</p>
+<p>Леммийг дуусгахын тулд <span class="math inline">\(m(E)\)</span> нь <span class="math inline">\(\sum_{j\in J} m(E_j)\)</span>-тэй тэнцүү гэдгийг харуулах хэрэгтэй. Эхлээд тооллогдох дэд нэмэгдэх чанараас <span class="math display">\[m(E) \le \sum_{j\in J} m(E_j) = \sum_{k=1}^{\infty} m(E_{j_k}).\]</span> Нөгөө талаас, төгсгөлөг нэмэгдэх чанар ба монотон байдлаас <span class="math display">\[m(E) \ge m(F_N) = \sum_{k=1}^{N} m(E_{j_k}).\]</span> <span class="math inline">\(N \to \infty\)</span> үед хязгаар авбал <span class="math display">\[m(E) \ge \sum_{k=1}^{\infty} m(E_{j_k})\]</span> улмаар <span class="math display">\[m(E) = \sum_{k=1}^{\infty} m(E_{j_k}) = \sum_{j\in J} m(E_j)\]</span> болно; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Энэ нь хүсэлтийн жагсаалтын (xi) шинж чанарыг батална. Дараа нь бид тооллогдох нэгдэл ба огтлолцлыг авч үзнэ.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.4.9 (<span class="math inline">\(\sigma\)</span>-алгебрын шинж чанар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\((\Omega_j)_{j\in J}\)</span> нь хэмжигдэх олонлогуудын дурын тооллогдох цуглуулга бол (<span class="math inline">\(J\)</span> тооллогдох) <span class="math inline">\(\bigcup_{j\in J}\Omega_j\)</span> нэгдэл ба <span class="math inline">\(\bigcap_{j\in J}\Omega_j\)</span> огтлолцол ч мөн хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.4.8-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Хүсэлтийн жагсаалтад шалгах үлдсэн эцсийн шинж чанар нь (i) юм. Эхлээд бидэнд бэлтгэл лемм хэрэгтэй.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.4.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Нээлттэй олонлог бүрийг нээлттэй хайрцгуудын тооллогдох эсвэл төгсгөлөг нэгдэл хэлбэрээр бичиж болно.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд зарим тэмдэглэгээ хэрэгтэй. Хэрэв <span class="math inline">\(B = \prod_{i=1}^n(a_i,b_i)\)</span> хайрцгийн бүх <span class="math inline">\(a_i,b_i\)</span> бүрэлдэхүүн хэсгүүд рационал тоо бол <span class="math inline">\(B\)</span>-г <strong>рационал</strong> гэж нэрлэе. Рационал хайрцгууд зөвхөн тооллогдох тооны байдаг (учир нь рационал хайрцгийг <span class="math inline">\(2n\)</span> рационал тоогоор тодорхойлдог тул <span class="math inline">\(\mathbf{Q}^{2n}\)</span>-тэй ижил чадалтай. <span class="math inline">\(\mathbf{Q}\)</span> нь тооллогдох ба ямар ч төгсгөлөг тооны тооллогдох олонлогийн декартын үржвэр тооллогдох; Мөрдөлгөө 8.1.14, 8.1.15-ыг үзнэ үү).</p>
+<p>Бид дараах мэдэгдлийг гаргаж байна: дурын нээлттэй <span class="math inline">\(B(x,r)\)</span> бөмбөлөг өгөгдвөл <span class="math inline">\(B(x,r)\)</span>-д агуулагдах ба <span class="math inline">\(x\)</span>-ийг агуулах рационал <span class="math inline">\(B\)</span> хайрцаг оршин байна. Энэ мэдэгдлийг батлахын тулд <span class="math inline">\(x = (x_1,\ldots,x_n)\)</span> гэж бичье. <span class="math inline">\(1 \le i \le n\)</span> бүрийн хувьд <span class="math inline">\(a_i,b_i\)</span> нь <span class="math display">\[x_i-\frac{r}{n} &lt; a_i &lt; x_i &lt; b_i &lt; x_i+\frac{r}{n}\]</span> байх рационал тоонууд байг. Тэгвэл <span class="math inline">\(\prod_{i=1}^n(a_i,b_i)\)</span> хайрцаг рационал бөгөөд <span class="math inline">\(x\)</span>-ийг агуулна. Пифагорын теорем (эсвэл гурвалжны тэнцэтгэлгүй байдал)-ыг ашигласан энгийн тооцоогоор энэ хайрцаг <span class="math inline">\(B(x,r)\)</span>-д агуулагдахыг ч харуулна; үүнийг уншигчид үлдээв.</p>
+<p>Одоо <span class="math inline">\(E\)</span> нь нээлттэй олонлог, <span class="math inline">\(\Sigma\)</span> нь <span class="math inline">\(E\)</span>-д агуулагдах бүх рационал <span class="math inline">\(B\)</span> хайрцгуудын олонлог байг. Эдгээр бүх хайрцгийн <span class="math inline">\(\bigcup_{B\in\Sigma} B\)</span> нэгдлийг авч үзье. Энэ нэгдэл <span class="math inline">\(E\)</span>-д агуулагдах нь тодорхой, учир нь <span class="math inline">\(\Sigma\)</span> дахь хайрцаг бүр бүтээцээр <span class="math inline">\(E\)</span>-д агуулагдана. Нөгөө талаас, <span class="math inline">\(E\)</span> нээлттэй тул <span class="math inline">\(x \in E\)</span> бүрийн хувьд <span class="math inline">\(E\)</span>-д агуулагдах <span class="math inline">\(B(x,r)\)</span> бөмбөлөг оршин байх ба өмнөх мэдэгдлээр энэ бөмбөлөг <span class="math inline">\(x\)</span>-ийг агуулах рационал хайрцаг агуулна. Ялангуяа <span class="math inline">\(x\)</span> нь <span class="math inline">\(\bigcup_{B\in\Sigma} B\)</span>-д агуулагдана. Иймд <span class="math display">\[E = \bigcup_{B\in\Sigma} B\]</span> болно; <span class="math inline">\(\Sigma\)</span> нь бүх рационал хайрцгуудын олонлогийн дэд олонлог тул тооллогдох эсвэл төгсгөлөг гэдгийг анхаар. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.4.11 (Борелийн шинж чанар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Нээлттэй олонлог бүр, битүү олонлог бүр Лебегийн хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Нээлттэй олонлогийн хувьд үүнийг хийхэд хангалттай, учир нь битүү олонлогийн мэдэгдэл Лемм 7.4.4(а)-аас (ө.х. (ii) шинж чанар) гарна. <span class="math inline">\(E\)</span> нь нээлттэй олонлог байг. Лемм 7.4.10-аар <span class="math inline">\(E\)</span> нь хайрцгуудын тооллогдох нэгдэл. Хайрцаг бүр хэмжигдэх ба хэмжигдэх олонлогуудын тооллогдох нэгдэл хэмжигдэхийг бид аль хэдийн мэддэг тул мэдэгдэл гарна. <span class="math inline">\(\square\)</span></p>
+<p>Лебегийн хэмжээний байгуулалт ба түүний үндсэн шинж чанарууд одоо бүрэн боллоо. Одоо бид Лебегийн интегралыг байгуулах дараагийн алхам болох интегралчилж болох функцүүдийн классыг тайлбарлах руу шилжинэ.</p>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 7.4.1.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дахь нээлттэй завсар бол <span class="math inline">\(m^*(A) = m^*(A\cap(0,\infty))+m^*(A\setminus(0,\infty))\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 7.4.2.</strong> <span class="math inline">\(A\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span> дахь нээлттэй хайрцаг, <span class="math inline">\(E\)</span> нь <span class="math inline">\(E := \{(x_1,\ldots,x_n) \in \mathbf{R}^n : x_n &gt; 0\}\)</span> хагас огторгуй байг. <span class="math inline">\(m^*(A) = m^*(A\cap E)+m^*(A\setminus E)\)</span> гэдгийг харуул. (Зөвлөмж: Дасгал 7.4.1-ийг ашигла.)</li>
+<li><strong>Дасгал 7.4.3.</strong> Лемм 7.4.2-ыг батал. (Зөвлөмж: Дасгал 7.4.2-ыг ашигла.)</li>
+<li><strong>Дасгал 7.4.4.</strong> Лемм 7.4.4-ийг батал. (Зөвлөмж: (в)-ийн хувьд эхлээд <span class="math display">\[m^*(A) = m^*(A\cap E_1\cap E_2)+m^*(A\cap E_1\setminus E_2)+m^*(A\cap E_2\setminus E_1)+m^*(A\setminus(E_1\cup E_2))\]</span> гэдгийг батал. Венн диаграм тусалж болно. Мөн төгсгөлөг дэд нэмэгдэх чанарыг ашиглах шаардлагатай байж магадгүй. (в)-ийг ашиглан (г)-ийг батал, (б), (д) болон Лемм 7.4.2-ын янз бүрийн хувилбаруудыг ашиглан (е)-ийг батал.)</li>
+<li><strong>Дасгал 7.4.5.</strong> Өгүүлбэр 7.3.1 ба 7.3.3-ын баталгаанд ашигласан <span class="math inline">\(E\)</span> олонлог хэмжигдэхгүй гэдгийг харуул.</li>
+<li><strong>Дасгал 7.4.6.</strong> Лемм 7.4.5-ыг батал.</li>
+<li><strong>Дасгал 7.4.7.</strong> Лемм 7.4.5-ыг ашиглан Мөрдөлгөө 7.4.7-г батал.</li>
+<li><strong>Дасгал 7.4.8.</strong> Лемм 7.4.9-ийг батал. (Зөвлөмж: тооллогдох нэгдлийн бодлогын хувьд <span class="math inline">\(J = \{j_1,j_2,\ldots\}\)</span> гэж бичээд <span class="math inline">\(F_N := \bigcup_{k=1}^N \Omega_{j_k}\)</span>, <span class="math inline">\(E_N := F_N\setminus F_{N-1}\)</span> гэж бич; <span class="math inline">\(F_0\)</span> нь хоосон олонлог гэж үзнэ. Дараа нь Лемм 7.4.8-ыг хэрэглэ. Тооллогдох огтлолцлын бодлогын хувьд саяхан хийсэн зүйл ба Лемм 7.4.4(а)-ыг ашигла.)</li>
+<li><strong>Дасгал 7.4.9.</strong> <span class="math inline">\(A \subseteq \mathbf{R}^2\)</span> нь <span class="math inline">\(A := [0,1]^2\setminus\mathbf{Q}^2\)</span> олонлог байг; ө.х. <span class="math inline">\(A\)</span> нь <span class="math inline">\([0,1]^2\)</span> дэх <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span> хоёулаа рационал биш <span class="math inline">\((x,y)\)</span> цэгүүдээс тогтоно. <span class="math inline">\(A\)</span> хэмжигдэх ба <span class="math inline">\(m(A) = 1\)</span>, гэхдээ <span class="math inline">\(A\)</span> дотоод цэггүй гэдгийг харуул. (Зөвлөмж: энэ бодлогыг эх зарчмаас бодохын оронд гадаад хэмжээ ба хэмжээний шинж чанаруудыг, тэр дундаа дээрх дасгалуудынхийг ашиглах нь хялбар.)</li>
+<li><strong>Дасгал 7.4.10.</strong> <span class="math inline">\(A \subseteq B \subseteq \mathbf{R}^n\)</span> байг. Хэрэв <span class="math inline">\(B\)</span> нь Лебегийн хэмжигдэх ба хэмжээ нь тэг бол <span class="math inline">\(A\)</span> ч мөн Лебегийн хэмжигдэх ба хэмжээ нь тэг гэдгийг харуул.</li>
+</ul>
+</section>
+</section>
+<section id="хэмжигдэх-функцүүд" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="хэмжигдэх-функцүүд"><span class="header-section-number">8.5</span> Хэмжигдэх функцүүд</h2>
+<p>Риманы интегралын онолд бид зөвхөн тодорхой класс функцийг, ө.х. Риман интегралчлагдах функцүүдийг л интегралчилж чаддаг. Одоо бид хамаагүй өргөн класс функцийг, ө.х. <strong>хэмжигдэх функцүүд</strong>-ийг интегралчилж чадна. Илүү нарийн хэлбэл, бид зөвхөн абсолют интегралчлагдах хэмжигдэх функцүүдийг л интегралчилж чадна; гэхдээ үүний тухай дараа.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 7.5.1 (Хэмжигдэх функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}^m\)</span> нь функц байг. Хэрэв нээлттэй <span class="math inline">\(V \subseteq \mathbf{R}^m\)</span> бүрийн хувьд <span class="math inline">\(f^{-1}(V)\)</span> хэмжигдэх бол <span class="math inline">\(f\)</span> функцийг <strong>хэмжигдэх</strong> гэнэ.</p>
+</div>
+</div>
+<p>Өмнө нь хэлэлцсэнчлэн бодит амьдралд тааралддаг ихэнх олонлог хэмжигдэх тул бодит амьдралд тааралддаг ихэнх функц ч мөн хэмжигдэх гэдгийг мэдэх нь зүйн хэрэг. Жишээлбэл, тасралтгүй функцүүд автоматаар хэмжигдэнэ:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.5.2 (Тасралтгүй функцүүд хэмжигдэнэ)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}^m\)</span> нь тасралтгүй функц байг. Тэгвэл <span class="math inline">\(f\)</span> ч мөн хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(V\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span>-ийн дурын нээлттэй дэд олонлог байг. <span class="math inline">\(f\)</span> тасралтгүй тул <span class="math inline">\(f^{-1}(V)\)</span> нь <span class="math inline">\(\Omega\)</span>-ийн хувьд нээлттэй (Теорем 2.1.5(в)-ыг үзнэ үү), ө.х. ямар нэг нээлттэй <span class="math inline">\(W \subseteq \mathbf{R}^n\)</span>-ийн хувьд <span class="math inline">\(f^{-1}(V) = W\cap\Omega\)</span> (Өгүүлбэр 1.3.4(а)-ыг үзнэ үү). <span class="math inline">\(W\)</span> нээлттэй тул хэмжигдэх; <span class="math inline">\(\Omega\)</span> хэмжигдэх тул <span class="math inline">\(W\cap\Omega\)</span> ч мөн хэмжигдэнэ. <span class="math inline">\(\square\)</span></p>
+<p>Лемм 7.4.10-ын ачаар функц хэмжигдэх эсэхийг шалгах хялбар шалгуур бий:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.5.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}^m\)</span> нь функц байг. Тэгвэл <span class="math inline">\(f\)</span> хэмжигдэх нь нээлттэй хайрцаг <span class="math inline">\(B\)</span> бүрийн хувьд <span class="math inline">\(f^{-1}(B)\)</span> хэмжигдэхтэй зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.5.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 7.5.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}^m\)</span> нь функц байг. <span class="math inline">\(f = (f_1,\ldots,f_m)\)</span> гэж үзье; энд <span class="math inline">\(f_j : \Omega \to \mathbf{R}\)</span> нь <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(j\)</span>-р координат. Тэгвэл <span class="math inline">\(f\)</span> хэмжигдэх нь бүх <span class="math inline">\(f_j\)</span> тус тусдаа хэмжигдэхтэй зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.5.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Харамсалтай нь хоёр хэмжигдэх функцийн композици автоматаар хэмжигдэх нь үнэн биш; гэхдээ бид дараагийн хамгийн сайн зүйлийг хийж чадна: хэмжигдэх функцэд тасралтгүй функцийг хэрэглэвэл хэмжигдэх функц гарна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.5.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(W\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span>-ийн нээлттэй дэд олонлог байг. Хэрэв <span class="math inline">\(f : \Omega \to W\)</span> хэмжигдэх ба <span class="math inline">\(g : W \to \mathbf{R}^p\)</span> тасралтгүй бол <span class="math inline">\(g \circ f : \Omega \to \mathbf{R}^p\)</span> хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.5.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ нь шууд мөрдөлгөөтэй:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 7.5.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог байг. Хэрэв <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь хэмжигдэх функц бол <span class="math inline">\(|f|\)</span>, <span class="math inline">\(\max(f,0)\)</span>, <span class="math inline">\(\min(f,0)\)</span> ч мөн хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Лемм 7.5.5-ыг <span class="math inline">\(g(x) := |x|\)</span>, <span class="math inline">\(g(x) := \max(x,0)\)</span>, <span class="math inline">\(g(x) := \min(x,0)\)</span> функцүүдэд хэрэглэ. <span class="math inline">\(\square\)</span></p>
+<p>Бага зэрэг шууд бус мөрдөлгөө:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 7.5.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог байг. Хэрэв <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \Omega \to \mathbf{R}\)</span> нь хэмжигдэх функцүүд бол <span class="math inline">\(f+g\)</span>, <span class="math inline">\(f-g\)</span>, <span class="math inline">\(fg\)</span>, <span class="math inline">\(\max(f,g)\)</span>, <span class="math inline">\(\min(f,g)\)</span> ч мөн хэмжигдэнэ. Хэрэв бүх <span class="math inline">\(x \in \Omega\)</span>-ийн хувьд <span class="math inline">\(g(x) \ne 0\)</span> бол <span class="math inline">\(f/g\)</span> ч мөн хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(f+g\)</span>-ийг авч үзье. Үүнийг <span class="math inline">\(k \circ h\)</span> гэж бичиж болно; энд <span class="math inline">\(h : \Omega \to \mathbf{R}^2\)</span> нь <span class="math inline">\(h(x) = (f(x),g(x))\)</span> функц, <span class="math inline">\(k : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\(k(a,b) := a+b\)</span> функц. <span class="math inline">\(f,g\)</span> хэмжигдэх тул Мөрдөлгөө 7.5.4-ээр <span class="math inline">\(h\)</span> ч мөн хэмжигдэнэ. <span class="math inline">\(k\)</span> тасралтгүй тул Лемм 7.5.5-аас <span class="math inline">\(k \circ h\)</span> хэмжигдэхыг харна; энэ нь хүссэн үр дүн. Бусад тохиолдлуудад ижил төстэй үндэслэл ажиллана; <span class="math inline">\(f/g\)</span>-ийн тохиолдолд зөвхөн <span class="math inline">\(a/b\)</span> буулгалт тасралтгүй ба сайн тодорхойлогдсон байхын тулд <span class="math inline">\(\mathbf{R}^2\)</span> огторгуйг <span class="math inline">\(\{(a,b) \in \mathbf{R}^2 : b \ne 0\}\)</span>-ээр солих шаардлагатай. <span class="math inline">\(\square\)</span></p>
+<p>Хэмжигдэх функцүүдийн өөр нэг тодорхойлолтыг дараахь байдлаар өгнө.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.5.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь функц байг. Тэгвэл <span class="math inline">\(f\)</span> хэмжигдэх нь бодит <span class="math inline">\(a\)</span> бүрийн хувьд <span class="math inline">\(f^{-1}((a,\infty))\)</span> хэмжигдэхтэй зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 7.5.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ леммээс санаа авч бид хэмжигдэх функцийн ойлголтыг өргөтгөсөн бодит тооны систем <span class="math inline">\(\mathbf{R}^* := \mathbf{R}\cup\{+\infty\}\cup\{-\infty\}\)</span> руу өргөтгөнө:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 7.5.9 (Өргөтгөсөн бодит тоонд утга авах хэмжигдэх функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог байг. <span class="math inline">\(f : \Omega \to \mathbf{R}^*\)</span> функцийг, хэрэв бодит <span class="math inline">\(a\)</span> бүрийн хувьд <span class="math inline">\(f^{-1}((a,+\infty])\)</span> хэмжигдэх бол <strong>хэмжигдэх</strong> гэнэ.</p>
+</div>
+</div>
+<p>Лемм 7.5.8 нь өргөтгөсөн бодит тоо <span class="math inline">\(\mathbf{R}^*\)</span>-д утга авдаг функцийн хэмжигдэх байдал нь зөвхөн бодит тоо <span class="math inline">\(\mathbf{R}\)</span>-д утга авдаг функцийн хэмжигдэх байдалтай нийцэж байгааг баталгаажуулна.</p>
+<p>Хэмжигдэх байдал нь хязгаартай сайн харилцдаг:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 7.5.10 (Хэмжигдэх функцүүдийн хязгаар хэмжигдэнэ)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог байг. Эерэг бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f_n : \Omega \to \mathbf{R}^*\)</span> нь хэмжигдэх функц байг. Тэгвэл <span class="math inline">\(\sup_{n\ge 1} f_n\)</span>, <span class="math inline">\(\inf_{n\ge 1} f_n\)</span>, <span class="math inline">\(\limsup_{n\to\infty} f_n\)</span>, <span class="math inline">\(\liminf_{n\to\infty} f_n\)</span> функцүүд ч мөн хэмжигдэнэ. Ялангуяа хэрэв <span class="math inline">\(f_n\)</span> нь өөр <span class="math inline">\(f : \Omega \to \mathbf{R}^*\)</span> функц руу цэгэн байдлаар нийлдэг бол <span class="math inline">\(f\)</span> ч мөн хэмжигдэнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд <span class="math inline">\(\sup_{n\ge 1} f_n\)</span>-ийн мэдэгдлийг баталъя. Энэ функцийг <span class="math inline">\(g\)</span> гэж нэрлэе. <span class="math inline">\(a\)</span> бүрийн хувьд <span class="math inline">\(g^{-1}((a,+\infty])\)</span> хэмжигдэхийг харуулах ёстой. Гэхдээ супремумын тодорхойлолтоос <span class="math display">\[g^{-1}((a,+\infty]) = \bigcup_{n\ge 1} f_n^{-1}((a,+\infty])\]</span> (яагаад?), мөн хэмжигдэх олонлогуудын тооллогдох нэгдэл дахин хэмжигдэх тул мэдэгдэл биелнэ.</p>
+<p>Ижил төстэй үндэслэл <span class="math inline">\(\inf_{n\ge 1} f_n\)</span>-ийн хувьд ажиллана. <span class="math inline">\(\limsup\)</span> ба <span class="math inline">\(\liminf\)</span>-ийн мэдэгдэл дараах ижилтгэлүүдээс гарна: <span class="math display">\[\limsup_{n\to\infty} f_n = \inf_{N\ge 1}\sup_{n\ge N} f_n\]</span> ба <span class="math display">\[\liminf_{n\to\infty} f_n = \sup_{N\ge 1}\inf_{n\ge N} f_n\]</span> (Тодорхойлолт 6.4.6-г үзнэ үү). <span class="math inline">\(\square\)</span></p>
+<p>Харж байгаачлан хэмжигдэх функцэд хийх бараг бүх үйлдэл дахин хэмжигдэх функц үүсгэдэг. Энэ нь математикт хүний харьцах бараг бүх функц яагаад хэмжигддэг шалтгаан юм. (Үнэндээ хэмжигдэхгүй функцийг байгуулах цорын ганц арга бол сонголтын аксиомыг ашиглах зэрэг хиймэл аргууд юм.)</p>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 7.5.1.</strong> Лемм 7.5.3-ыг батал. (Зөвлөмж: Лемм 7.4.10 ба <span class="math inline">\(\sigma\)</span>-алгебрын шинж чанарыг ашигла.)</li>
+<li><strong>Дасгал 7.5.2.</strong> Лемм 7.5.3-ыг ашиглан Мөрдөлгөө 7.5.4-ийг гарга.</li>
+<li><strong>Дасгал 7.5.3.</strong> Лемм 7.5.5-ыг батал.</li>
+<li><strong>Дасгал 7.5.4.</strong> Лемм 7.5.8-ыг батал. (Зөвлөмж: Лемм 7.5.3-ыг ашигла. Бэлтгэл алхам болгон хэрэв бүх <span class="math inline">\(a\)</span>-ийн хувьд <span class="math inline">\(f^{-1}((a,\infty))\)</span> хэмжигдэх бол бүх <span class="math inline">\(a\)</span>-ийн хувьд <span class="math inline">\(f^{-1}([a,\infty))\)</span> ч мөн хэмжигдэхийг харуулах шаардлагатай байж магадгүй.)</li>
+<li><strong>Дасгал 7.5.5.</strong> <span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}\)</span> нь Лебегийн хэмжигдэх функц, <span class="math inline">\(g : \mathbf{R}^n \to \mathbf{R}\)</span> нь <span class="math inline">\(f\)</span>-тэй тэг хэмжээтэй олонлогийн гадна давхцах функц байг; ө.х. бүх <span class="math inline">\(x \in \mathbf{R}^n\setminus A\)</span>-ийн хувьд <span class="math inline">\(f(x) = g(x)\)</span> байх тэг хэмжээтэй <span class="math inline">\(A \subseteq \mathbf{R}^n\)</span> олонлог оршин байна. <span class="math inline">\(g\)</span> ч мөн Лебегийн хэмжигдэх гэдгийг харуул. (Зөвлөмж: Дасгал 7.4.10-ыг ашигла.)</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./6.html" class="pagination-link" aria-label="Олон хувьсагчийн дифференциал тооцоолол">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./8.html" class="pagination-link" aria-label="Лебегийн интегралчлал">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

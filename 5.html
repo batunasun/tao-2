@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Фурье цуваа – Анализ II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./6.html" rel="next">
+<link href="./4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./5.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ II</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Оршил ба агуулга</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#үелэх-функцүүд" id="toc-үелэх-функцүүд" class="nav-link active" data-scroll-target="#үелэх-функцүүд"><span class="header-section-number">6.1</span> Үелэх функцүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#үелэх-функцүүд-дээрх-дотоод-үржвэр" id="toc-үелэх-функцүүд-дээрх-дотоод-үржвэр" class="nav-link" data-scroll-target="#үелэх-функцүүд-дээрх-дотоод-үржвэр"><span class="header-section-number">6.2</span> Үелэх функцүүд дээрх дотоод үржвэр</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#тригонометрийн-олон-гишүүнт" id="toc-тригонометрийн-олон-гишүүнт" class="nav-link" data-scroll-target="#тригонометрийн-олон-гишүүнт"><span class="header-section-number">6.3</span> Тригонометрийн олон гишүүнт</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#үелэх-эвхэлт" id="toc-үелэх-эвхэлт" class="nav-link" data-scroll-target="#үелэх-эвхэлт"><span class="header-section-number">6.4</span> Үелэх эвхэлт</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-3" id="toc-дасгалууд-3" class="nav-link" data-scroll-target="#дасгалууд-3">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#фурье-ба-планшерелийн-теоремууд" id="toc-фурье-ба-планшерелийн-теоремууд" class="nav-link" data-scroll-target="#фурье-ба-планшерелийн-теоремууд"><span class="header-section-number">6.5</span> Фурье ба Планшерелийн теоремууд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-4" id="toc-дасгалууд-4" class="nav-link" data-scroll-target="#дасгалууд-4">Дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Өмнөх хоёр бүлэгт бид тодорхой функцүүдийг (жишээлбэл, компакт дэмжлэгтэй тасралтгүй функцүүдийг) олон гишүүнтээр хэрхэн ойролцоолж болохыг хэлэлцсэн. Дараа нь өөр классын функцүүдийг (бодит аналитик функцүүдийг) хязгааргүй олон гишүүнт, эсвэл илүү нарийн хэлбэл зэрэгт цуваа хэлбэрээр яг (ойролцоолол бус) бичиж болохыг харуулсан.</p>
+<p>Зэрэгт цуваа нь аль хэдийн маш хэрэгтэй, ялангуяа өмнө нь хэлэлцсэн экспоненциал ба тригонометрийн функц зэрэг тусгай функцүүдтэй ажиллахад. Гэхдээ зэрэгт цуваа тийм ч хэрэгтэй биш нөхцөл байдаг, учир нь хүн бодит аналитик биш, улмаар зэрэгт цуваатай байхгүй функцүүдтэй (жишээлбэл, <span class="math inline">\(\sqrt{x}\)</span>) ажиллах шаардлагатай болдог.</p>
+<p>Азаар <strong>Фурье цуваа</strong> гэгдэх өөр нэг төрлийн цувааны задрал байдаг бөгөөд энэ нь анализд маш хүчирхэг хэрэгсэл юм (хэдийгээр арай өөр зорилгоор ашиглагддаг). Энэ нь компакт дэмжлэгтэй функцүүдийг бус, харин <strong>үелэх функцүүдийг</strong> шинжилдэг; олон гишүүнтэд задаргаа хийдэггүй, харин <strong>тригонометрийн олон гишүүнтэд</strong> задаргаа хийдэг. Бүдүүнээр хэлбэл, Фурье цувааны онол нь бараг бүх үелэх функцийг синус ба косинусын (хязгааргүй) нийлбэр болгон задалж болно гэж баталдаг.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.0.1.</strong> Жан-Батист Фурье (1768–1830) нь бусад зүйлсийн дотор Наполеоны Египет рүү хийсэн довтолгоог дагалдсан захирагч, дараа нь Наполеоны засаглалын үед Францын префект байсан. Наполеоны дайны дараа тэр математик руу буцаж ирсэн. Тэрээр 1807 оны чухал өгүүлэлдээ Фурье цувааг оруулж, үүнийг ашиглан одоо дулааны тэгшитгэл гэж нэрлэгддэг тэгшитгэлийг шийдсэн. Тухайн үед үелэх функц бүрийг синус ба косинусын нийлбэрээр илэрхийлж болно гэсэн мэдэгдэл маш их маргаантай байсан; Эйлер зэрэг тэргүүлэх математикчид үүнийг боломжгүй гэж зарласан. Гэсэн хэдий ч Фурье үнэхээр тийм гэдгийг харуулж чадсан боловч баталгаа нь бүрэн хатуу биш байсан бөгөөд бараг зуун жилийн турш бүрэн хүлээн зөвшөөрөгдөөгүй.</p>
+</blockquote>
+<p>Фурье цувааны онол ба зэрэгт цувааны онолын хооронд зарим ижил төстэй тал байх боловч томоохон ялгаа ч бий. Жишээлбэл, Фурье цувааны нийлэлт нь ихэвчлэн жигд биш (ө.х. <span class="math inline">\(L^\infty\)</span> метрикд биш), харин өөр метрик болох <span class="math inline">\(L^2\)</span> метрикд нийлдэг. Мөн бид онолдоо комплекс тоог ихээхэн ашиглах шаардлагатай болно; харин зэрэгт цуваанд тэдгээр нь зөвхөн хажуугийн үүрэг гүйцэтгэсэн.</p>
+<p>Фурье цувааны онол (мөн Фурье интеграл, Лапласын хувиргалт зэрэг холбогдох сэдвүүд) нь асар их бөгөөд өөрөө бүтэн курс болох ёстой. Энэ нь маш олон хэрэглээтэй, ялангуяа дифференциал тэгшитгэл, дохионы боловсруулалт, цахилгаан инженерчлэл, физик, анализ, мөн алгебр, тооны онолд. Гэхдээ бид энд онолын хамгийн энгийн араг ясыг л өгч, бараг ямар ч хэрэглээ оруулахгүй.</p>
+<section id="үелэх-функцүүд" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="үелэх-функцүүд"><span class="header-section-number">6.1</span> Үелэх функцүүд</h2>
+<p>Фурье цувааны онол нь <strong>үелэх функцүүдийн</strong> шинжилгээтэй холбоотой; одоо үүнийг тодорхойлъё. Бодит утгатай функцүүдийн оронд комплекс утгатай функцүүдтэй ажиллах нь илүү тохиромжтой болох нь харагдаж байна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 5.1.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(L &gt; 0\)</span> нь бодит тоо байг. <span class="math inline">\(f : \mathbf{R} \to \mathbf{C}\)</span> функцийг, хэрэв бодит <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(f(x+L) = f(x)\)</span> бол <strong><span class="math inline">\(L\)</span> үетэй үелэх</strong>, эсвэл <strong><span class="math inline">\(L\)</span>-үелэх</strong> гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 5.1.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бодит утгатай <span class="math inline">\(f(x) = \sin(x)\)</span> ба <span class="math inline">\(f(x) = \cos(x)\)</span> функцүүд <span class="math inline">\(2\pi\)</span>-үелэх бөгөөд комплекс утгатай <span class="math inline">\(f(x) = e^{ix}\)</span> функц ч мөн адил. Эдгээр функцүүд <span class="math inline">\(4\pi\)</span>-үелэх, <span class="math inline">\(6\pi\)</span>-үелэх гэх мэт ч байна (яагаад?). Харин <span class="math inline">\(f(x) = x\)</span> функц үелэх биш. Тогтмол <span class="math inline">\(f(x) = 1\)</span> функц нь дурын <span class="math inline">\(L\)</span>-ийн хувьд <span class="math inline">\(L\)</span>-үелэх.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.1.3.</strong> Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(L\)</span>-үелэх бол бүх бүхэл <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(f(x+kL) = f(x)\)</span> байна (яагаад? Эерэг <span class="math inline">\(k\)</span>-ийн хувьд индукц хий, дараа нь эерэг <span class="math inline">\(k\)</span>-ийн үр дүнг сөрөг <span class="math inline">\(k\)</span> руу шилжүүлэх орлуулалт хий. <span class="math inline">\(k=0\)</span> тохиолдол мэдээж тривиаль). Ялангуяа хэрэв <span class="math inline">\(f\)</span> нь 1-үелэх бол бүх <span class="math inline">\(k \in \mathbf{Z}\)</span>-ийн хувьд <span class="math inline">\(f(x+k) = f(x)\)</span>. Иймд 1-үелэх функцүүдийг заримдаа <strong><span class="math inline">\(\mathbf{Z}\)</span>-үелэх</strong> гэж нэрлэдэг (мөн <span class="math inline">\(L\)</span>-үелэх функцүүдийг <strong><span class="math inline">\(L\mathbf{Z}\)</span>-үелэх</strong> гэдэг).</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 5.1.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\cos(2\pi nx)\)</span>, <span class="math inline">\(\sin(2\pi nx)\)</span>, <span class="math inline">\(e^{2\pi inx}\)</span> функцүүд бүгд <span class="math inline">\(\mathbf{Z}\)</span>-үелэх. (<span class="math inline">\(n\)</span> бүхэл биш үед юу болох вэ?) <span class="math inline">\(\mathbf{Z}\)</span>-үелэх функцийн өөр нэг жишээ нь <span class="math inline">\(f : \mathbf{R} \to \mathbf{C}\)</span> функцийг зарим бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(x \in [n,n+\frac{1}{2})\)</span> үед <span class="math inline">\(f(x) := 1\)</span>, зарим бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(x \in [n+\frac{1}{2},n+1)\)</span> үед <span class="math inline">\(f(x) := 0\)</span> гэж тодорхойлсон функц юм. Энэ функц нь <strong>дөрвөлжин долгион</strong>-ы жишээ.</p>
+</div>
+</div>
+<p>Одооноос эхлэн хялбар байх үүднээс бид зөвхөн <span class="math inline">\(\mathbf{Z}\)</span>-үелэх функцүүдтэй ажиллана (<span class="math inline">\(L\)</span>-үелэх функцүүдийн Фурье онолыг Дасгал 5.5.6-аас үзнэ үү). <span class="math inline">\(\mathbf{Z}\)</span>-үелэх <span class="math inline">\(f : \mathbf{R} \to \mathbf{C}\)</span> функцийг бүрэн тодорхойлохын тулд түүний <span class="math inline">\([0,1]\)</span> завсар дээрх утгыг л тодорхойлоход хангалттай гэдгийг анхаар, учир нь энэ нь <span class="math inline">\(f\)</span>-ийн бусад бүх утгыг тодорхойлно. Учир нь дурын бодит <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(x = k+y\)</span> хэлбэрээр бичиж болно; энд <span class="math inline">\(k\)</span> нь бүхэл тоо (<span class="math inline">\(x\)</span>-ийн <strong>бүхэл хэсэг</strong> гэж нэрлэгдэх ба заримдаа <span class="math inline">\([x]\)</span> гэж тэмдэглэгддэг), <span class="math inline">\(y \in [0,1)\)</span> (<span class="math inline">\(x\)</span>-ийн <strong>бутархай хэсэг</strong> гэж нэрлэгдэх ба заримдаа <span class="math inline">\(\{x\}\)</span> гэж тэмдэглэгддэг); Дасгал 5.1.1-ийг үзнэ үү. Иймд заримдаа <span class="math inline">\(\mathbf{Z}\)</span>-үелэх <span class="math inline">\(f\)</span> функцийг тодорхойлохдоо бид зөвхөн <span class="math inline">\([0,1]\)</span> завсар дээр юу хийдгийг нь тайлбарлаад, дараа нь <span class="math inline">\(\mathbf{R}\)</span> бүхэлдээ <strong>үелэн үргэлжлүүлнэ</strong> гэж хэлдэг. Энэ нь дурын бодит <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(x = k+y\)</span> гэж задалж, <span class="math inline">\(f(x) := f(y)\)</span> гэж тодорхойлно гэсэн үг (Дээрх хэлэлцүүлгийн дагуу <span class="math inline">\([0,1]\)</span> завсрыг 1 урттай өөр хагас нээлттэй завсраар сольж болох ч бид энд тэгэхгүй).</p>
+<p>Комплекс утгатай тасралтгүй <span class="math inline">\(\mathbf{Z}\)</span>-үелэх функцүүдийн огторгуйг <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> гэж тэмдэглэнэ. (<span class="math inline">\(\mathbf{R}/\mathbf{Z}\)</span> гэсэн тэмдэглэгээ нь алгебраас гаралтай бөгөөд <span class="math inline">\(\mathbf{R}\)</span> нэмэх бүлгийг <span class="math inline">\(\mathbf{Z}\)</span> нэмэх бүлгээр хуваасан ногдвор бүлгийг тэмдэглэдэг; энэ талаар илүү мэдээллийг алгебрын дурын сурах бичгээс олж болно.) “Тасралтгүй” гэдэг нь <span class="math inline">\(\mathbf{R}\)</span>-ийн бүх цэг дээр тасралтгүй гэсэн үг; зөвхөн <span class="math inline">\([0,1]\)</span> зэрэг завсар дээр тасралтгүй байх нь хангалтгүй, учир нь 1-ийн зүүн ба баруун хязгаарын хооронд (эсвэл бусад бүхэл тоон дээр) тасалдал байж болно. Иймд жишээлбэл <span class="math inline">\(\sin(2\pi nx)\)</span>, <span class="math inline">\(\cos(2\pi nx)\)</span>, <span class="math inline">\(e^{2\pi inx}\)</span> функцүүд бүгд <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-ийн элементүүд, тогтмол функцүүд ч мөн адил; харин өмнө тайлбарласан дөрвөлжин долгион нь тасралтгүй бус тул <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-д орохгүй. Мөн <span class="math inline">\(\sin(x)\)</span> функц нь <span class="math inline">\(\mathbf{Z}\)</span>-үелэх биш тул <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-д орохгүй.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 5.1.5 (<span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-ийн үндсэн шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>(а)</strong> (Зааглагдсан байдал) Хэрэв <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> бол <span class="math inline">\(f\)</span> зааглагдсан (ө.х. бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(|f(x)| \le M\)</span> байх бодит <span class="math inline">\(M &gt; 0\)</span> оршин байна).</li>
+<li><strong>(б)</strong> (Вектор огторгуй ба алгебрын шинж чанарууд) Хэрэв <span class="math inline">\(f,g \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> бол <span class="math inline">\(f+g\)</span>, <span class="math inline">\(f-g\)</span>, <span class="math inline">\(fg\)</span> функцүүд ч мөн <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-д орно. Мөн <span class="math inline">\(c\)</span> нь дурын комплекс тоо бол <span class="math inline">\(cf\)</span> функц ч мөн <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-д орно.</li>
+<li><strong>(в)</strong> (Жигд хязгаарт битүү байдал) Хэрэв <span class="math inline">\((f_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь функцүүдийн дараалал бөгөөд өөр <span class="math inline">\(f : \mathbf{R} \to \mathbf{C}\)</span> функц руу жигд нийлдэг бол <span class="math inline">\(f\)</span> ч мөн <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-д орно.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 5.1.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-ийг одоо сайн мэддэг супремум нормын метрикийг дахин оруулж, метрик огторгуй болгож болно: <span class="math display">\[d_\infty(f,g) = \sup_{x\in\mathbf{R}}|f(x)-g(x)| = \sup_{x\in[0,1)}|f(x)-g(x)|,\]</span> энэ нь жигд нийлэлтийн метрик юм. (Яагаад эхний супремум хоёр дахьтай тэнцүү вэ?) Дасгал 5.1.3-ыг үзнэ үү.</p>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 5.1.1.</strong> Бодит <span class="math inline">\(x\)</span> бүрийг <span class="math inline">\(x = k+y\)</span> хэлбэрээр яг нэг аргаар бичиж болохыг харуул; энд <span class="math inline">\(k\)</span> нь бүхэл тоо, <span class="math inline">\(y \in [0,1)\)</span>. (Зөвлөмж: ийм дүрслэл оршин байгааг батлахын тулд <span class="math inline">\(k := \sup\{l \in \mathbf{Z} : l \le x\}\)</span> гэж тодорхойл.)</li>
+<li><strong>Дасгал 5.1.2.</strong> Лемм 5.1.5-ыг батал. (Зөвлөмж: (а)-ийн хувьд эхлээд <span class="math inline">\(f\)</span> нь <span class="math inline">\([0,1]\)</span> дээр зааглагдсан гэдгийг харуул.)</li>
+<li><strong>Дасгал 5.1.3.</strong> <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> нь <span class="math inline">\(d_\infty\)</span> супремум нормын метриктэйгээр метрик огторгуй гэдгийг харуул. Цаашилбал, энэ метрик огторгуй бүрэн гэдгийг харуул.</li>
+</ul>
+</section>
+</section>
+<section id="үелэх-функцүүд-дээрх-дотоод-үржвэр" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="үелэх-функцүүд-дээрх-дотоод-үржвэр"><span class="header-section-number">6.2</span> Үелэх функцүүд дээрх дотоод үржвэр</h2>
+<p>Лемм 5.1.5-аас бид тасралтгүй үелэх функцүүдийг нэмэх, хасах, үржүүлэх, хязгаар авах боломжтойг мэднэ. Гэхдээ бидэнд <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> огторгуй дээр дахин хэд хэдэн үйлдэл хэрэгтэй болно. Эхнийх нь <strong>дотоод үржвэр</strong> юм.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 5.2.1 (Дотоод үржвэр)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f,g \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> байг. Тэдгээрийн <strong>дотоод үржвэр</strong> <span class="math inline">\(\langle f,g\rangle\)</span>-ийг <span class="math display">\[\langle f,g\rangle = \int_{[0,1]} f(x)\overline{g(x)}\,dx\]</span> хэмжигдэхүүнээр тодорхойлно.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.2.2.</strong> Комплекс утгатай <span class="math inline">\(f(x) = g(x) + ih(x)\)</span> функцийг интегралчлахын тулд бид <span class="math inline">\(\int_{[a,b]} f := \int_{[a,b]} g + i\int_{[a,b]} h\)</span> гэсэн тодорхойлолтыг ашигладаг; ө.х. бодит ба төсөөлөл хэсгүүдийг тус тусад нь интегралчилна. Иймд жишээлбэл <span class="math inline">\(\int_{[1,2]}(1+ix)\,dx = \int_{[1,2]}1\,dx + i\int_{[1,2]}x\,dx = 1+\frac{3}{2}i\)</span>. Функцүүд бодит утгатай байхын оронд комплекс утгатай байх үед ч интегралчлалын бүх стандарт дүрэм (хэсэгчлэн интегралчлах, интегралын үндсэн теорем, орлуулалт гэх мэт) хүчинтэй хэвээр байгааг шалгахад амархан.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 5.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f\)</span> нь <span class="math inline">\(f(x) := 1\)</span> тогтмол функц, <span class="math inline">\(g(x) := e^{2\pi ix}\)</span> функц байг. Тэгвэл <span class="math display">\[
+\begin{aligned}
+\langle f,g\rangle &amp;= \int_{[0,1]} 1\overline{e^{2\pi ix}}\,dx \\
+&amp;= \int_{[0,1]} e^{-2\pi ix}\,dx \\
+&amp;= \left.\frac{e^{-2\pi ix}}{-2\pi i}\right|_{x=0}^{x=1} \\
+&amp;= \frac{e^{-2\pi i}-e^0}{-2\pi i} \\
+&amp;= \frac{1-1}{-2\pi i} \\
+&amp;= 0.
+\end{aligned}
+\]</span></p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.2.4.</strong> Ерөнхийдөө дотоод үржвэр <span class="math inline">\(\langle f,g\rangle\)</span> нь комплекс тоо байна. (<span class="math inline">\(f(x)\overline{g(x)}\)</span> нь Риман интегралчлагдах болохыг анхаар, учир нь хоёр функц хоёулаа зааглагдсан ба тасралтгүй.)</p>
+</blockquote>
+<p>Бүдүүнээр хэлбэл, дотоод үржвэр <span class="math inline">\(\langle f,g\rangle\)</span> нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> огторгуйн хувьд <span class="math inline">\(\mathbf{R}^n\)</span> зэрэг Евклидийн огторгуй дахь <span class="math inline">\(x\cdot y\)</span> скаляр үржвэртэй ижил үүрэг гүйцэтгэдэг. Дотоод үржвэрийн зарим үндсэн шинж чанарыг доор жагсаав; вектор огторгуй дээрх дотоод үржвэрийн илүү гүнзгий судалгааг шугаман алгебрын дурын сурах бичгээс олж болох боловч энэ нь энэ номын хүрээнээс гадуур.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 5.2.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f,g,h \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> байг.</p>
+<ul>
+<li><strong>(а)</strong> (Эрмитийн шинж чанар) <span class="math inline">\(\langle g,f\rangle = \overline{\langle f,g\rangle}\)</span>.</li>
+<li><strong>(б)</strong> (Эерэг байдал) <span class="math inline">\(\langle f,f\rangle \ge 0\)</span>. Цаашилбал, <span class="math inline">\(\langle f,f\rangle = 0\)</span> байх нь зөвхөн <span class="math inline">\(f = 0\)</span> (ө.х. бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f(x) = 0\)</span>) үед биелнэ.</li>
+<li><strong>(в)</strong> (Эхний хувьсагчийн хувьд шугаман) <span class="math inline">\(\langle f+g,h\rangle = \langle f,h\rangle+\langle g,h\rangle\)</span>. Дурын комплекс <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(\langle cf,g\rangle = c\langle f,g\rangle\)</span>.</li>
+<li><strong>(г)</strong> (Хоёр дахь хувьсагчийн хувьд антишугаман) <span class="math inline">\(\langle f,g+h\rangle = \langle f,g\rangle+\langle f,h\rangle\)</span>. Дурын комплекс <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(\langle f,cg\rangle = \overline{c}\langle f,g\rangle\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 5.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Эерэг байдлын шинж чанараас <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> функцийн <strong><span class="math inline">\(L^2\)</span> норм</strong> <span class="math inline">\(\|f\|_2\)</span>-ийг <span class="math display">\[\|f\|_2 := \sqrt{\langle f,f\rangle} = \left(\int_{[0,1]} f(x)\overline{f(x)}\,dx\right)^{1/2} = \left(\int_{[0,1]}|f(x)|^2\,dx\right)^{1/2}\]</span> томьёогоор тодорхойлох нь утга учиртай. Иймд бүх <span class="math inline">\(f\)</span>-ийн хувьд <span class="math inline">\(\|f\|_2 \ge 0\)</span>. <span class="math inline">\(\|f\|_2\)</span> нормыг заримдаа <span class="math inline">\(f\)</span>-ийн <strong>квадрат дундаж</strong> гэдэг.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 5.2.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(e^{2\pi ix}\)</span> функц бол <span class="math display">\[\|f\|_2 = \left(\int_{[0,1]} e^{2\pi ix}e^{-2\pi ix}\,dx\right)^{1/2} = \left(\int_{[0,1]}1\,dx\right)^{1/2} = 1^{1/2} = 1.\]</span></p>
+</div>
+</div>
+<p>Энэ <span class="math inline">\(L^2\)</span> норм нь <span class="math inline">\(L^\infty\)</span> норм <span class="math inline">\(\|f\|_\infty := \sup_{x\in\mathbf{R}}|f(x)|\)</span>-тэй холбоотой боловч ялгаатай. Жишээлбэл, <span class="math inline">\(f(x) = \sin(2\pi x)\)</span> бол <span class="math inline">\(\|f\|_\infty = 1\)</span> боловч <span class="math inline">\(\|f\|_2 = \frac{1}{\sqrt{2}}\)</span>. Ерөнхийдөө хэлж болох хамгийн зүйл нь <span class="math inline">\(0 \le \|f\|_2 \le \|f\|_\infty\)</span>; Дасгал 5.2.3-ыг үзнэ үү.</p>
+<p><span class="math inline">\(L^2\)</span> нормын зарим үндсэн шинж чанарыг доор өгөв.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 5.2.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f,g \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> байг.</p>
+<ul>
+<li><strong>(а)</strong> (Муухайралгүй байдал) <span class="math inline">\(\|f\|_2 = 0\)</span> байх нь зөвхөн <span class="math inline">\(f = 0\)</span> үед биелнэ.</li>
+<li><strong>(б)</strong> (Коши–Шварцын тэнцэтгэлгүй байдал) <span class="math inline">\(|\langle f,g\rangle| \le \|f\|_2\|g\|_2\)</span>.</li>
+<li><strong>(в)</strong> (Гурвалжны тэнцэтгэлгүй байдал) <span class="math inline">\(\|f+g\|_2 \le \|f\|_2+\|g\|_2\)</span>.</li>
+<li><strong>(г)</strong> (Пифагорын теорем) Хэрэв <span class="math inline">\(\langle f,g\rangle = 0\)</span> бол <span class="math inline">\(\|f+g\|_2^2 = \|f\|_2^2+\|g\|_2^2\)</span>.</li>
+<li><strong>(д)</strong> (Нэг төрлийн байдал) Дурын <span class="math inline">\(c \in \mathbf{C}\)</span>-ийн хувьд <span class="math inline">\(\|cf\|_2 = |c|\|f\|_2\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 5.2.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Пифагорын теоремоос болж бид заримдаа <span class="math inline">\(\langle f,g\rangle = 0\)</span> байх үед <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span>-ийг <strong>ортогонал</strong> гэдэг.</p>
+<p>Одоо <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дээр <strong><span class="math inline">\(L^2\)</span> метрик</strong> <span class="math inline">\(d_{L^2}\)</span>-ийг <span class="math display">\[d_{L^2}(f,g) := \|f-g\|_2 = \left(\int_{[0,1]}|f(x)-g(x)|^2\,dx\right)^{1/2}\]</span> гэж тодорхойлж болно.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.2.8.</strong> <span class="math inline">\(d_{L^2}\)</span> нь үнэхээр метрик гэдгийг шалгаж болно (Дасгал 5.2.4). Үнэндээ <span class="math inline">\(L^2\)</span> метрик нь Евклидийн огторгуй <span class="math inline">\(\mathbf{R}^n\)</span> дээрх <span class="math inline">\(l^2\)</span> метрикээс маш их төстэй бөгөөд ийм учраас тэмдэглэгээг зориуд ижил төстэй болгож сонгосон; аналогийг харахын тулд хоёр метрикийг өөрөө харьцуулж үзээрэй.</p>
+</blockquote>
+<p><span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь <span class="math inline">\(f_n\)</span> функцүүдийн дараалал <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> руу <span class="math inline">\(L^2\)</span> метрикд нийлэх нь <span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(d_{L^2}(f_n,f) \to 0\)</span> байх, өөрөөр хэлбэл <span class="math display">\[\lim_{n\to\infty}\int_{[0,1]}|f_n(x)-f(x)|^2\,dx = 0\]</span> байхыг хэлнэ.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.2.9.</strong> <span class="math inline">\(L^2\)</span> метрик дэх нийлэлтийн ойлголт нь жигд эсвэл цэгэн нийлэлтээс ялгаатай; Дасгал 5.2.6-г үзнэ үү.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.2.10.</strong> <span class="math inline">\(L^2\)</span> метрик нь <span class="math inline">\(L^\infty\)</span> метрик шиг сайн авирладаггүй. Жишээлбэл, <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> огторгуй нь <span class="math inline">\(L^2\)</span> метрикд бүрэн бус боловч <span class="math inline">\(L^\infty\)</span> метрикд бүрэн байдаг; Дасгал 5.2.5-ыг үзнэ үү.</p>
+</blockquote>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 5.2.1.</strong> Лемм 5.2.5-ыг батал. (Зөвлөмж: (б)-ийн сүүлийн хэсэг нь бага зэрэг төвөгтэй. <span class="math inline">\(f\)</span> нь тэг функц биш гэж үзээд зөрчлөөр батлах шаардлагатай байж магадгүй; дараа нь <span class="math inline">\(\int_{[0,1]}|f(x)|^2\)</span> нь хатуу эерэг гэдгийг харуул. Үүнийг хийхийн тулд <span class="math inline">\(f\)</span>, улмаар <span class="math inline">\(|f|\)</span> нь тасралтгүй гэдгийг ашиглах хэрэгтэй.)</li>
+<li><strong>Дасгал 5.2.2.</strong> Лемм 5.2.7-г батал. (Зөвлөмж: Лемм 5.2.5-ыг байнга ашигла. Коши–Шварцын тэнцэтгэлгүй байдлын хувьд <span class="math inline">\(\langle f,f\rangle \ge 0\)</span> эерэг байдлын шинж чаараас эхэл, гэхдээ <span class="math inline">\(f\)</span>-ийн оронд <span class="math inline">\(f\|g\|_2^2-\langle f,g\rangle g\)</span> функцийг тавь, дараа нь Лемм 5.2.5-ыг ашиглан хялбарчил. <span class="math inline">\(\|g\|_2 = 0\)</span> тохиолдлыг тусад нь авч үзэх шаардлагатай байж магадгүй. Гурвалжны тэнцэтгэлгүй байдлыг батлахын тулд Коши–Шварцын тэнцэтгэлгүй байдлыг ашигла.)</li>
+<li><strong>Дасгал 5.2.3.</strong> Хэрэв <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> нь тэг биш функц бол <span class="math inline">\(0 &lt; \|f\|_2 \le \|f\|_\infty\)</span> гэдгийг харуул. Эсрэгээрээ, хэрэв <span class="math inline">\(0 &lt; A \le B\)</span> нь бодит тоонууд бол <span class="math inline">\(\|f\|_2 = A\)</span> ба <span class="math inline">\(\|f\|_\infty = B\)</span> байх тэг биш <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> функц оршин байна гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(g\)</span> нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь тогтмол бус, сөрөг биш бодит утгатай функц байг; <span class="math inline">\(f = (c+dg)^{1/2}\)</span> хэлбэрийн функцүүдийг авч үз; энд <span class="math inline">\(c,d &gt; 0\)</span> нь тогтмол бодит тоонууд.)</li>
+<li><strong>Дасгал 5.2.4.</strong> <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дээрх <span class="math inline">\(L^2\)</span> метрик <span class="math inline">\(d_{L^2}\)</span> нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-ийг үнэхээр метрик огторгуй болгодог гэдгийг батал (Дасгал 1.1.6-тай харьцуул).</li>
+<li><strong>Дасгал 5.2.5.</strong> <span class="math inline">\(L^2\)</span> метрикд тасралтгүй бус үелэх функц руу нийлэх тасралтгүй үелэх функцүүдийн дараалал ол. (Зөвлөмж: дөрвөлжин долгион руу нийлэхийг оролд.)</li>
+<li><strong>Дасгал 5.2.6.</strong> <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>, <span class="math inline">\((f_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь функцүүдийн дараалал байг. (а) Хэрэв <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(f\)</span> руу жигд нийлдэг бол <span class="math inline">\(f_n\)</span> мөн <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлнэ гэдгийг харуул. (б) <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлэх боловч <span class="math inline">\(f\)</span> руу жигд нийлдэггүй жишээ өг. (Зөвлөмж: <span class="math inline">\(f = 0\)</span> гэж ав. Функцүүдийг супремум нормд том болгохыг оролд.) (в) <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлэх боловч <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлдэггүй жишээ өг. (Зөвлөмж: <span class="math inline">\(f = 0\)</span> гэж ав. Функцүүдийг нэг цэг дээр том болгохыг оролд.) (г) <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлэх боловч <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлдэггүй жишээ өг. (Зөвлөмж: <span class="math inline">\(f = 0\)</span> гэж ав. Функцүүдийг <span class="math inline">\(L^2\)</span> нормд том болгохыг оролд.)</li>
+</ul>
+</section>
+</section>
+<section id="тригонометрийн-олон-гишүүнт" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="тригонометрийн-олон-гишүүнт"><span class="header-section-number">6.3</span> Тригонометрийн олон гишүүнт</h2>
+<p>Одоо бид <strong>тригонометрийн олон гишүүнт</strong> гэсэн ойлголтыг тодорхойлно. Олон гишүүнт нь <span class="math inline">\(x^n\)</span> функцүүдийн (заримдаа <strong>моном</strong> гэдэг) хослол байдаг шиг тригонометрийн олон гишүүнт нь <span class="math inline">\(e^{2\pi inx}\)</span> функцүүдийн (заримдаа <strong>характер</strong> гэдэг) хослол юм.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 5.3.1 (Характерууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(e_n \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> нь <span class="math display">\[e_n(x) := e^{2\pi inx}\]</span> функц байг. Үүнийг заримдаа <strong><span class="math inline">\(n\)</span> давтамжтай характер</strong> гэж нэрлэдэг.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 5.3.2 (Тригонометрийн олон гишүүнт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> функцийг, хэрэв ямар нэг бүхэл <span class="math inline">\(N \ge 0\)</span> ба ямар нэг комплекс тоонууд <span class="math inline">\((c_n)_{n=-N}^N\)</span>-ийн хувьд <span class="math inline">\(f = \sum_{n=-N}^N c_ne_n\)</span> гэж бичиж болох бол <strong>тригонометрийн олон гишүүнт</strong> гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 5.3.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f = 4e_{-2}+ie_{-1}-2e_0+0e_1-3e_2\)</span> функц нь тригонометрийн олон гишүүнт; үүнийг илүү тодорхой хэлбэрээр <span class="math display">\[f(x) = 4e^{-4\pi ix}+ie^{-2\pi ix}-2-3e^{4\pi ix}\]</span> гэж бичиж болно.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 5.3.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(\cos(2\pi nx)\)</span> функц нь тригонометрийн олон гишүүнт, учир нь <span class="math display">\[\cos(2\pi nx) = \frac{e^{2\pi inx}+e^{-2\pi inx}}{2} = \frac{1}{2}e_{-n}+\frac{1}{2}e_n.\]</span> Үүнтэй адилаар <span class="math inline">\(\sin(2\pi nx) = -\frac{1}{2i}e_{-n}+\frac{1}{2i}e_n\)</span> нь тригонометрийн олон гишүүнт. Үнэндээ синус ба косинусын дурын шугаман хослол ч мөн тригонометрийн олон гишүүнт; жишээлбэл <span class="math inline">\(3+i\cos(2\pi x)+4i\sin(4\pi x)\)</span> нь тригонометрийн олон гишүүнт.</p>
+</div>
+</div>
+<p>Фурьегийн теорем нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь дурын функцийг Фурье цуваа хэлбэрээр бичих боломж олгоно; энэ нь олон гишүүнтэд зэрэгт цуваа ямар байдагтай ижил юм. Үүнийг хийхийн тулд бид өмнөх хэсгийн дотоод үржвэрийн бүтцийг ашиглана. Гол тооцоо нь:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 5.3.5 (Характерууд нь ортонормаль систем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын бүхэл <span class="math inline">\(n,m\)</span>-ийн хувьд <span class="math inline">\(n = m\)</span> үед <span class="math inline">\(\langle e_n,e_m\rangle = 1\)</span>, <span class="math inline">\(n \ne m\)</span> үед <span class="math inline">\(\langle e_n,e_m\rangle = 0\)</span>. Мөн <span class="math inline">\(\|e_n\| = 1\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 5.3.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Үүний үр дагавар болгон бид тригонометрийн олон гишүүнтийн коэффициентүүдийн томьёотой болно.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 5.3.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f = \sum_{n=-N}^N c_ne_n\)</span> нь тригонометрийн олон гишүүнт байг. Тэгвэл бүх бүхэл <span class="math inline">\(-N \le n \le N\)</span>-ийн хувьд <span class="math display">\[c_n = \langle f,e_n\rangle\]</span> томьёо биелнэ. Мөн <span class="math inline">\(n &gt; N\)</span> эсвэл <span class="math inline">\(n &lt; -N\)</span> үед <span class="math inline">\(\langle f,e_n\rangle = 0\)</span>. Цаашилбал, <span class="math display">\[\|f\|_2^2 = \sum_{n=-N}^{N}|c_n|^2\]</span> ижилтгэл биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 5.3.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Бид энэ мөрдөлгөөний дүгнэлтийг өөр хэлбэрээр дахин бичье.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 5.3.7 (Фурье хувиргалт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дурын <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{R})\)</span> ба дурын бүхэл <span class="math inline">\(n \in \mathbf{Z}\)</span>-ийн хувьд <span class="math inline">\(f\)</span>-ийн <strong><span class="math inline">\(n\)</span>-р Фурье коэффициент</strong> <span class="math inline">\(\hat{f}(n)\)</span>-ийг <span class="math display">\[\hat{f}(n) := \langle f,e_n\rangle = \int_{[0,1]} f(x)e^{-2\pi inx}\,dx\]</span> томьёогоор тодорхойлно. <span class="math inline">\(\hat{f} : \mathbf{Z} \to \mathbf{C}\)</span> функцийг <span class="math inline">\(f\)</span>-ийн <strong>Фурье хувиргалт</strong> гэдэг.</p>
+</div>
+</div>
+<p>Мөрдөлгөө 5.3.6-аас харвал <span class="math inline">\(f = \sum_{n=-N}^N c_ne_n\)</span> нь тригонометрийн олон гишүүнт байх бүрд <span class="math display">\[f = \sum_{n=-N}^{N}\langle f,e_n\rangle e_n = \sum_{n=-\infty}^{\infty}\langle f,e_n\rangle e_n\]</span> байх ба ялангуяа <strong>Фурье инверсын томьёо</strong> <span class="math display">\[f = \sum_{n=-\infty}^{\infty}\hat{f}(n)e_n\]</span> эсвэл өөрөөр хэлбэл <span class="math display">\[f(x) = \sum_{n=-\infty}^{\infty}\hat{f}(n)e^{2\pi inx}\]</span> биелнэ. Баруун гар талыг <span class="math inline">\(f\)</span>-ийн <strong>Фурье цуваа</strong> гэдэг. Мөн Мөрдөлгөө 5.3.6-ын хоёр дахь ижилтгэлээс бид <strong>Планшерелийн томьёо</strong> <span class="math display">\[\|f\|_2^2 = \sum_{n=-\infty}^{\infty}|\hat{f}(n)|^2\]</span> -ийг авна.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.3.8.</strong> Одоогоор бид Фурье инверс ба Планшерелийн томьёог зөвхөн <span class="math inline">\(f\)</span> нь тригонометрийн олон гишүүнт байх тохиолдолд л баталсныг онцолж байна. Энэ тохиолдолд Фурье коэффициентүүд <span class="math inline">\(\hat{f}(n)\)</span> нь ихэвчлэн тэг (үнэндээ зөвхөн <span class="math inline">\(-N \le n \le N\)</span> үед л тэгээс ялгаатай байж болно), тиймээс энэ хязгааргүй нийлбэр нь үнэндээ төгсгөлөг нийлбэр юм. Ялангуяа дээрх цуваанууд ямар утгаар нийлэх вэ гэсэн асуудал байхгүй; тэдгээр нь зүгээр л төгсгөлөг нийлбэр тул цэгэн, жигд, <span class="math inline">\(L^2\)</span> метрикд бүгд нийлнэ.</p>
+</blockquote>
+<p>Дараагийн хэдэн хэсэгт бид Фурье инверс ба Планшерелийн томьёог зөвхөн тригонометрийн олон гишүүнт бус, <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь ерөнхий функцүүд руу өргөтгөнө. (Томьёог дөрвөлжин долгион зэрэг тасралтгүй бус функцүүд руу ч өргөтгөж болох боловч бид энд тэгэхгүй.) Үүнийг хийхийн тулд бид Вейерштрассын ойролцооллын теоремын нэг хувилбар хэрэгтэй бөгөөд энэ удаад тасралтгүй үелэх функцийг <strong>тригонометрийн</strong> олон гишүүнтээр жигд ойролцоолохыг шаардана. Олон гишүүнтийн Вейерштрассын ойролцооллын теоремыг батлахад эвхэлт ашигласан шиг бид үелэх функцүүдэд тохируулсан эвхэлтийн ойлголт хэрэгтэй болно.</p>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 5.3.1.</strong> Дурын хоёр тригонометрийн олон гишүүнтийн нийлбэр эсвэл үржвэр дахин тригонометрийн олон гишүүнт гэдгийг харуул.</li>
+<li><strong>Дасгал 5.3.2.</strong> Лемм 5.3.5-ыг батал.</li>
+<li><strong>Дасгал 5.3.3.</strong> Мөрдөлгөө 5.3.6-г батал. (Зөвлөмж: Лемм 5.3.5-ыг ашигла. Хоёр дахь ижилтгэлийн хувьд Пифагорын теорем ба индукцийг ашигла, эсвэл <span class="math inline">\(f = \sum_{n=-N}^N c_ne_n\)</span> гэж орлуулаад бүгдийг задал.)</li>
+</ul>
+</section>
+</section>
+<section id="үелэх-эвхэлт" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="үелэх-эвхэлт"><span class="header-section-number">6.4</span> Үелэх эвхэлт</h2>
+<p>Энэ хэсгийн зорилго нь тригонометрийн олон гишүүнтүүдийн хувьд Вейерштрассын ойролцооллын теоремыг батлах юм:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 5.4.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>, <span class="math inline">\(\varepsilon &gt; 0\)</span> байг. Тэгвэл <span class="math inline">\(\|f-P\|_\infty \le \varepsilon\)</span> байх тригонометрийн олон гишүүнт <span class="math inline">\(P\)</span> оршин байна.</p>
+</div>
+</div>
+<p>Энэ теорем нь тасралтгүй үелэх функц бүрийг тригонометрийн олон гишүүнтээр жигд ойролцоолж болно гэж баталдаг. Өөрөөр хэлбэл, хэрэв бид <span class="math inline">\(P(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-ээр бүх тригонометрийн олон гишүүнтийн огторгуйг тэмдэглэвэл <span class="math inline">\(L^\infty\)</span> метрик дэх <span class="math inline">\(P(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-ийн битүүрэл нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> болно.</p>
+<p>Энэ теоремыг олон гишүүнтийн Вейерштрассын ойролцооллын теоремоос (Теорем 3.8.3) шууд баталж болох ба хоёр теорем нь <strong>Стоун–Вейерштрассын теорем</strong> гэгдэх хамаагүй ерөнхий теоремын тусгай тохиолдол юм; үүнийг бид энд хэлэлцэхгүй. Гэхдээ бид энэ теоремыг шинээр, үелэх эвхэлт гэсэн сонирхолтой ойлголтыг оруулахын тулд батлах болно. Гэхдээ энд байгаа баталгаа нь Теорем 3.8.3-ыг батлахад ашигласан үндэслэлүүдийг танд хүчтэй сануулах ёстой.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 5.4.2 (Үелэх эвхэлт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f,g \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> байг. <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span>-ийн <strong>үелэх эвхэлт</strong> <span class="math inline">\(f*g : \mathbf{R} \to \mathbf{C}\)</span>-ийг <span class="math display">\[f*g(x) := \int_{[0,1]} f(y)g(x-y)\,dy\]</span> томьёогоор тодорхойлно.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.4.3.</strong> Энэ томьёо нь 3.8.9-р тодорхойлолтод тодорхойлогдсон компакт дэмжлэгтэй функцүүдийн эвхэлтээс бага зэрэг ялгаатайг анхаар, учир нь бид зөвхөн <span class="math inline">\([0,1]\)</span> дээр интегралчилж байгаа бөгөөд бүх <span class="math inline">\(\mathbf{R}\)</span> дээр биш. Иймд зарчмын хувьд бид <span class="math inline">\(f*g\)</span> тэмдэгтэд хоёр зөрчилтэй утга өгсөн. Гэхдээ практикт төөрөгдөл гарахгүй, учир нь тэг биш функц нэгэн зэрэг үелэх ба компакт дэмжлэгтэй байх боломжгүй (Дасгал 5.4.1).</p>
+</blockquote>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 5.4.4 (Үелэх эвхэлтийн үндсэн шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f,g,h \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> байг.</p>
+<ul>
+<li><strong>(а)</strong> (Битүү байдал) <span class="math inline">\(f*g\)</span> эвхэлт тасралтгүй ба <span class="math inline">\(\mathbf{Z}\)</span>-үелэх. Өөрөөр хэлбэл <span class="math inline">\(f*g \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>.</li>
+<li><strong>(б)</strong> (Коммутатив байдал) <span class="math inline">\(f*g = g*f\)</span>.</li>
+<li><strong>(в)</strong> (Хоёр шугаман байдал) <span class="math inline">\(f*(g+h) = f*g+f*h\)</span> ба <span class="math inline">\((f+g)*h = f*h+g*h\)</span>. Дурын комплекс <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(c(f*g) = (cf)*g = f*(cg)\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 5.4.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо нэг сонирхолтой ижилтгэлийг ажиглая: дурын <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> ба дурын бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math display">\[f*e_n = \hat{f}(n)e_n.\]</span> Үүнийг батлахын тулд <span class="math display">\[
+\begin{aligned}
+f*e_n(x) &amp;= \int_{[0,1]} f(y)e^{2\pi in(x-y)}\,dy \\
+&amp;= e^{2\pi inx}\int_{[0,1]} f(y)e^{-2\pi iny}\,dy = \hat{f}(n)e^{2\pi inx} = \hat{f}(n)e_n
+\end{aligned}
+\]</span> гэж тооцно; энэ нь хүссэн үр дүн.</p>
+<p>Илүү ерөнхийдөө, Лемм 5.4.4(в)-ээс харвал дурын тригонометрийн олон гишүүнт <span class="math inline">\(P = \sum_{n=-N}^N c_ne_n\)</span>-ийн хувьд <span class="math display">\[f*P = \sum_{n=-N}^{N} c_n(f*e_n) = \sum_{n=-N}^{N}\hat{f}(n)c_ne_n.\]</span> Иймд <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь дурын функцийг тригонометрийн олон гишүүнттэй үелэх байдлаар эвхэхэд дахин тригонометрийн олон гишүүнт гарна. (Лемма 3.8.13-тай харьцуул.)</p>
+<p>Дараа нь бид нэгжтэй ойролцооллын үелэх аналогыг оруулна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 5.4.5 (Нэгжтэй ойролцооллын үелэх хувилбар)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> ба <span class="math inline">\(0 &lt; \delta &lt; 1/2\)</span> байг. <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> функцийг, хэрэв дараах шинж чанарууд биелбэл <strong>үелэх <span class="math inline">\((\varepsilon,\delta)\)</span>-нэгжтэй ойролцоолол</strong> гэнэ:</p>
+<ul>
+<li>(а) Бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f(x) \ge 0\)</span>, мөн <span class="math inline">\(\int_{[0,1]} f = 1\)</span>.</li>
+<li>(б) Бүх <span class="math inline">\(\delta \le |x| \le 1-\delta\)</span>-ийн хувьд <span class="math inline">\(f(x) &lt; \varepsilon\)</span>.</li>
+</ul>
+</div>
+</div>
+<p>Одоо Лемм 3.8.8-ын аналог бий:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 5.4.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> ба <span class="math inline">\(0 &lt; \delta &lt; 1/2\)</span> бүрийн хувьд <span class="math inline">\((\varepsilon,\delta)\)</span>-нэгжтэй ойролцоолол болох тригонометрийн олон гишүүнт <span class="math inline">\(P\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Бид энэ леммийн баталгааны тоймыг энд өгч, гүйцээхийг Дасгал 5.4.3-д үлдээнэ. <span class="math inline">\(N \ge 1\)</span> нь бүхэл тоо байг. <strong>Фейерийн цөм</strong> <span class="math inline">\(F_N\)</span> функцийг <span class="math display">\[F_N = \sum_{n=-N}^{N}\left(1-\frac{|n|}{N}\right)e_n\]</span> гэж тодорхойлно. <span class="math inline">\(F_N\)</span> нь тригонометрийн олон гишүүнт гэдэг нь тодорхой. Бид <span class="math display">\[F_N = \frac{1}{N}\left|\sum_{n=0}^{N-1} e_n\right|^2\]</span> ижилтгэлийг ажиглана (яагаад?). Геометр цувааны томьёогоор (Лемма 7.3.3) <span class="math display">\[\sum_{n=0}^{N-1} e_n(x) = \frac{e_N-e_0}{e_1-e_0} = \frac{e^{\pi i(N-1)x}\sin(\pi Nx)}{\sin(\pi x)}\]</span> (<span class="math inline">\(x\)</span> бүхэл тоо биш үед; яагаад?), улмаар <span class="math display">\[F_N(x) = \frac{\sin(\pi Nx)^2}{N\sin(\pi x)^2}\]</span> томьёо гарна. <span class="math inline">\(x\)</span> бүхэл тоо үед геометр цувааны томьёо хэрэглэгдэхгүй боловч энэ тохиолдолд шууд тооцоогоор <span class="math inline">\(F_N(x) = N\)</span> гэдгийг харж болно. Аль ч тохиолдолд <span class="math inline">\(F_N(x) \ge 0\)</span> гэдгийг харна. Мөн <span class="math display">\[\int_{[0,1]} F_N(x)\,dx = \sum_{n=-N}^{N}\left(1-\frac{|n|}{N}\right)\int_{[0,1]} e_n = \left(1-\frac{|0|}{N}\right)1 = 1\]</span> (яагаад?). Эцэст нь <span class="math inline">\(\sin(\pi Nx) \le 1\)</span> тул <span class="math inline">\(\delta &lt; |x| &lt; 1-\delta\)</span> байх бүрд <span class="math display">\[F_N(x) \le \frac{1}{N\sin(\pi x)^2} \le \frac{1}{N\sin(\pi\delta)^2}\]</span> байна (учир нь <span class="math inline">\(\sin\)</span> нь <span class="math inline">\([0,\pi/2]\)</span> дээр өсөж, <span class="math inline">\([\pi/2,\pi]\)</span> дээр буурдаг). Иймд <span class="math inline">\(N\)</span>-ийг хангалттай том сонгосноор бүх <span class="math inline">\(\delta &lt; |x| &lt; 1-\delta\)</span>-ийн хувьд <span class="math inline">\(F_N(x) \le \varepsilon\)</span> болгож чадна. <span class="math inline">\(\square\)</span></p>
+<p><strong>Теорем 5.4.1-ийн баталгаа.</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-ийн дурын элемент байг; <span class="math inline">\(f\)</span> зааглагдсан гэдгийг бид мэднэ, тиймээс бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(|f(x)| \le M\)</span> байх <span class="math inline">\(M &gt; 0\)</span> оршин байна.</p>
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> нь дурын байг. <span class="math inline">\(f\)</span> жигд тасралтгүй тул <span class="math inline">\(|x-y| \le \delta\)</span> үед <span class="math inline">\(|f(x)-f(y)| \le \varepsilon\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байна. Одоо Лемм 5.4.6-г ашиглан <span class="math inline">\((\varepsilon,\delta)\)</span>-нэгжтэй ойролцоолол болох тригонометрийн олон гишүүнт <span class="math inline">\(P\)</span>-ийг ол. Тэгвэл <span class="math inline">\(f*P\)</span> ч мөн тригонометрийн олон гишүүнт. Одоо <span class="math inline">\(\|f-f*P\|_\infty\)</span>-ийг тооцъё.</p>
+<p><span class="math inline">\(x\)</span> нь дурын бодит тоо байг. Тэгвэл <span class="math display">\[
+\begin{aligned}
+|f(x)-f*P(x)| &amp;= |f(x)-P*f(x)| \\
+&amp;= \left|f(x)-\int_{[0,1]} f(x-y)P(y)\,dy\right| \\
+&amp;= \left|\int_{[0,1]} f(x)P(y)\,dy-\int_{[0,1]} f(x-y)P(y)\,dy\right| \\
+&amp;= \left|\int_{[0,1]}(f(x)-f(x-y))P(y)\,dy\right| \\
+&amp;\le \int_{[0,1]}|f(x)-f(x-y)|P(y)\,dy.
+\end{aligned}
+\]</span> Баруун гар талыг <span class="math display">\[\int_{[0,\delta]}|f(x)-f(x-y)|P(y)\,dy+\int_{[\delta,1-\delta]}|f(x)-f(x-y)|P(y)\,dy+\int_{[1-\delta,1]}|f(x)-f(x-y)|P(y)\,dy\]</span> гэж хувааж болно. Үүнийг дээд талаас <span class="math display">\[
+\begin{aligned}
+&amp;\le \int_{[0,\delta]}\varepsilon P(y)\,dy+\int_{[\delta,1-\delta]}2M\varepsilon\,dy \\
+&amp;\quad + \int_{[1-\delta,1]}|f(x-1)-f(x-y)|P(y)\,dy \\
+&amp;\le \int_{[0,\delta]}\varepsilon P(y)\,dy+\int_{[\delta,1-\delta]}2M\varepsilon\,dy+\int_{[1-\delta,1]}\varepsilon P(y)\,dy \\
+&amp;\le \varepsilon+2M\varepsilon+\varepsilon = (2M+2)\varepsilon
+\end{aligned}
+\]</span> гэж үнэлж болно. Иймд <span class="math inline">\(\|f-f*P\|_\infty \le (2M+2)\varepsilon\)</span> болно. <span class="math inline">\(M\)</span> тогтмол, <span class="math inline">\(\varepsilon\)</span> дурын тул <span class="math inline">\(f*P\)</span>-ийг <span class="math inline">\(f\)</span>-д супремум нормд дур мэдэн ойртуулж чадна; энэ нь үелэх Вейерштрассын ойролцооллын теоремыг батална. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-3">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 5.4.1.</strong> Хэрэв <span class="math inline">\(f : \mathbf{R} \to \mathbf{C}\)</span> нь нэгэн зэрэг компакт дэмжлэгтэй ба <span class="math inline">\(\mathbf{Z}\)</span>-үелэх бол энэ нь ижил тэгтэй тэнцүү гэдгийг харуул.</li>
+<li><strong>Дасгал 5.4.2.</strong> Лемм 5.4.4-ийг батал. (Зөвлөмж: <span class="math inline">\(f*g\)</span> тасралтгүй гэдгийг батлахын тулд <span class="math inline">\(f\)</span> зааглагдсан, <span class="math inline">\(g\)</span> жигд тасралтгүй гэдгийг ашиглах, эсвэл эсрэгээр нь хийх шаардлагатай. <span class="math inline">\(f*g = g*f\)</span> гэдгийг батлахын тулд үелэх байдлыг ашиглан <span class="math inline">\([0,1]\)</span> завсрыг “тайрч наа” хэрэгтэй.)</li>
+<li><strong>Дасгал 5.4.3.</strong> Лемм 5.4.6 дахь (яагаад?) гэж тэмдэглэсэн хэсгүүдийг нөх. (Зөвлөмж: эхний ижилтгэлийн хувьд <span class="math inline">\(|z|^2 = z\overline{z}\)</span>, <span class="math inline">\(\overline{e_n} = e_{-n}\)</span>, <span class="math inline">\(e_ne_m = e_{n+m}\)</span> ижилтгэлүүдийг ашигла.)</li>
+</ul>
+</section>
+</section>
+<section id="фурье-ба-планшерелийн-теоремууд" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="фурье-ба-планшерелийн-теоремууд"><span class="header-section-number">6.5</span> Фурье ба Планшерелийн теоремууд</h2>
+<p>Вейерштрассын ойролцооллын теоремыг (Теорем 5.4.1) ашиглан бид одоо Фурье ба Планшерелийн ижилтгэлүүдийг дурын тасралтгүй үелэх функцүүд руу ерөнхийлж болно.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 5.5.1 (Фурьегийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> бүрийн хувьд <span class="math inline">\(\sum_{n=-\infty}^\infty \hat{f}(n)e_n\)</span> цуваа <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлнэ. Өөрөөр хэлбэл, <span class="math display">\[\lim_{N\to\infty}\left\|f-\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_2 = 0.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(\varepsilon &gt; 0\)</span> байг. Бүх хангалттай том <span class="math inline">\(N\)</span>-ийн хувьд <span class="math inline">\(\|f-\sum_{n=-N}^N \hat{f}(n)e_n\|_2 \le \varepsilon\)</span> байх <span class="math inline">\(N_0\)</span> оршин байна гэдгийг харуулах ёстой. Вейерштрассын ойролцооллын теоремоор (Теорем 5.4.1) ямар нэг <span class="math inline">\(N_0 &gt; 0\)</span>-ийн хувьд <span class="math inline">\(\|f-P\|_\infty \le \varepsilon\)</span> байх <span class="math inline">\(P = \sum_{n=-N_0}^{N_0} c_ne_n\)</span> тригонометрийн олон гишүүнт олдоно. Ялангуяа <span class="math inline">\(\|f-P\|_2 \le \varepsilon\)</span>.</p>
+<p>Одоо <span class="math inline">\(N &gt; N_0\)</span> байг, <span class="math inline">\(F_N := \sum_{n=-N}^N \hat{f}(n)e_n\)</span> гэж үзье. <span class="math inline">\(\|f-F_N\|_2 \le \varepsilon\)</span> гэж батлана. Эхлээд дурын <span class="math inline">\(|m| \le N\)</span>-ийн хувьд <span class="math display">\[\langle f-F_N,e_m\rangle = \langle f,e_m\rangle-\sum_{n=-N}^{N}\hat{f}(n)\langle e_n,e_m\rangle = \hat{f}(m)-\hat{f}(m) = 0\]</span> гэдгийг ажигла; энд Лемм 5.3.5-ыг ашигласан. Ялангуяа <span class="math display">\[\langle f-F_N,F_N-P\rangle = 0\]</span> байна, учир нь <span class="math inline">\(F_N-P\)</span> нь <span class="math inline">\(|m| \le N\)</span> байх <span class="math inline">\(e_m\)</span> функцүүдийн шугаман хослол. Пифагорын теоремоор <span class="math display">\[\|f-P\|_2^2 = \|f-F_N\|_2^2+\|F_N-P\|_2^2\]</span> байх тул ялангуяа <span class="math display">\[\|f-F_N\|_2 \le \|f-P\|_2 \le \varepsilon\]</span> болно; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 5.5.2.</strong> Бид Фурье цуваа <span class="math inline">\(\sum_{n=-\infty}^\infty \hat{f}(n)e_n\)</span>-ийн <span class="math inline">\(f\)</span> руу нийлэлтийг зөвхөн <span class="math inline">\(L^2\)</span> метрикд л олж авсныг анхаар. Хүн жигд эсвэл цэгэн утгаар ч нийлэлт байгаа эсэхийг асууж болно, гэхдээ хариулт нь хоёуланд нь “үгүй” болох нь харагдаж байна (магадгүй гайхмаар). Гэхдээ хэрэв <span class="math inline">\(f\)</span> нь зөвхөн тасралтгүй бус, мөн ялгагдах функц гэж үзвэл цэгэн нийлэлтийг сэргээж болно; хэрэв тасралтгүй ялгагдах гэж үзвэл жигд нийлэлтийг ч авна. Эдгээр үр дүн энэ номын хүрээнээс гадуур бөгөөд энд батлахгүй. Гэхдээ бид <span class="math inline">\(L^2\)</span> нийлэлтийг жигд нийлэлт болгон хэзээ сайжруулж болох тухай нэг теоремыг батлах болно.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 5.5.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> байг, <span class="math inline">\(\sum_{n=-\infty}^\infty |\hat{f}(n)|\)</span> цуваа абсолют нийлдэг гэж үзье. Тэгвэл <span class="math inline">\(\sum_{n=-\infty}^\infty \hat{f}(n)e_n\)</span> цуваа <span class="math inline">\(f\)</span> руу жигд нийлнэ. Өөрөөр хэлбэл, <span class="math display">\[\lim_{N\to\infty}\left\|f-\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_\infty = 0.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Вейерштрассын <span class="math inline">\(M\)</span>-шалгуураар (Теорем 3.5.7) <span class="math inline">\(\sum_{n=-\infty}^\infty \hat{f}(n)e_n\)</span> нь ямар нэг <span class="math inline">\(F\)</span> функц руу нийлэх ба Лемм 5.1.5(в)-ээр <span class="math inline">\(F\)</span> ч мөн тасралтгүй ба <span class="math inline">\(\mathbf{Z}\)</span>-үелэх болно. (Хатуу хэлбэл, Вейерштрассын <span class="math inline">\(M\)</span>-шалгуур нь <span class="math inline">\(n=1\)</span>-ээс <span class="math inline">\(n=\infty\)</span> хүртэлх цувааны хувьд томьёологдсон боловч <span class="math inline">\(n=-\infty\)</span>-ээс <span class="math inline">\(n=+\infty\)</span> хүртэлх цувааны хувьд ч ажилладаг; үүнийг хоёр талт хязгааргүй цувааг хоёр хэсэгт хувааж харж болно.) Иймд <span class="math display">\[\lim_{N\to\infty}\left\|F-\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_\infty = 0.\]</span> Энэ нь <span class="math display">\[\lim_{N\to\infty}\left\|F-\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_2 = 0\]</span> гэдгийг илэрхийлнэ, учир нь <span class="math inline">\(L^2\)</span> норм нь <span class="math inline">\(L^\infty\)</span> нормоос үргэлж бага буюу тэнцүү. Гэхдээ Фурьегийн теоремоор <span class="math inline">\(\sum_{n=-N}^N \hat{f}(n)e_n\)</span> дараалал <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлж байгаа тул <span class="math inline">\(L^2\)</span> метрикд зөвхөн <span class="math inline">\(F = f\)</span> байх үед л <span class="math inline">\(F\)</span> руу нийлж чадна (Өгүүлбэр 1.1.20-той харьцуул). Иймд <span class="math inline">\(F = f\)</span> ба <span class="math display">\[\lim_{N\to\infty}\left\|f-\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_\infty = 0\]</span> болно; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Фурьегийн теоремын мөрдөлгөө болгон бид дараахь зүйлийг авна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 5.5.4 (Планшерелийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> бүрийн хувьд <span class="math inline">\(\sum_{n=-\infty}^\infty |\hat{f}(n)|^2\)</span> цуваа абсолют нийлэх ба <span class="math display">\[\|f\|_2^2 = \sum_{n=-\infty}^{\infty}|\hat{f}(n)|^2.\]</span></p>
+</div>
+</div>
+<p>Энэ теоремыг <strong>Парсевалын теорем</strong> гэж ч нэрлэдэг.</p>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(\varepsilon &gt; 0\)</span> байг. Фурьегийн теоремоор <span class="math display">\[\left\|f-\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_2 \le \varepsilon\]</span> байх <span class="math inline">\(N\)</span> оршин байна (<span class="math inline">\(N\)</span> нь <span class="math inline">\(\varepsilon\)</span>-ээс хамаарна). Ялангуяа гурвалжны тэнцэтгэлгүй байдлаар <span class="math display">\[\|f\|_2-\varepsilon \le \left\|\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_2 \le \|f\|_2+\varepsilon.\]</span> Нөгөө талаас, Мөрдөлгөө 5.3.6-аар <span class="math display">\[\left\|\sum_{n=-N}^{N}\hat{f}(n)e_n\right\|_2 = \left(\sum_{n=-N}^{N}|\hat{f}(n)|^2\right)^{1/2}\]</span> байх тул <span class="math display">\[(\|f\|_2-\varepsilon)^2 \le \sum_{n=-N}^{N}|\hat{f}(n)|^2 \le (\|f\|_2+\varepsilon)^2.\]</span> Дээд хязгаар авбал <span class="math display">\[(\|f\|_2-\varepsilon)^2 \le \limsup_{N\to\infty}\sum_{n=-N}^{N}|\hat{f}(n)|^2 \le (\|f\|_2+\varepsilon)^2.\]</span> <span class="math inline">\(\varepsilon\)</span> дурын тул шахалтын шалгуураар <span class="math display">\[\limsup_{N\to\infty}\sum_{n=-N}^{N}|\hat{f}(n)|^2 = \|f\|_2^2\]</span> байх ба мэдэгдэл биелнэ. <span class="math inline">\(\square\)</span></p>
+<p>Фурье хувиргалтын өөр олон шинж чанар байдаг боловч бид энд тэдгээрийг хөгжүүлэхгүй. Дасгалуудаас та Фурье ба Планшерелийн теоремуудын цөөн хэдэн хэрэглээг харна.</p>
+<section id="дасгалууд-4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-4">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 5.5.1.</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> дахь функц байг. <span class="math inline">\(n = 0,1,2,3,\ldots\)</span> бүрийн хувьд <strong>тригонометрийн Фурье коэффициентүүд</strong> <span class="math inline">\(a_n,b_n\)</span>-ийг <span class="math display">\[a_n := 2\int_{[0,1]} f(x)\cos(2\pi nx)\,dx; \quad b_n := 2\int_{[0,1]} f(x)\sin(2\pi nx)\,dx\]</span> гэж тодорхойлъё. (а) <span class="math display">\[\frac{1}{2}a_0+\sum_{n=1}^{\infty}(a_n\cos(2\pi nx)+b_n\sin(2\pi nx))\]</span> цуваа <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлдэг гэдгийг харуул. (Зөвлөмж: Фурьегийн теоремыг ашиглаж, экспоненциалуудыг синус ба косинус болгон задал. Эерэг <span class="math inline">\(n\)</span>-ийн гишүүдийг сөрөг <span class="math inline">\(n\)</span>-ийн гишүүдтэй нэгтгэ.) (б) Хэрэв <span class="math inline">\(\sum_{n=1}^\infty a_n\)</span> ба <span class="math inline">\(\sum_{n=1}^\infty b_n\)</span> цуваанууд абсолют нийлдэг бол дээрх цуваа үнэндээ зөвхөн <span class="math inline">\(L^2\)</span> метрикд бус, <span class="math inline">\(f\)</span> руу жигд нийлдэг гэдгийг харуул. (Зөвлөмж: Теорем 5.5.3-ыг ашигла.)</li>
+<li><strong>Дасгал 5.5.2.</strong> <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(x \in [0,1)\)</span> үед <span class="math inline">\(f(x) = (1-2x)^2\)</span> гэж тодорхойлогдсон, бодит шулууны бусад хэсэгт <span class="math inline">\(\mathbf{Z}\)</span>-үелэх байдлаар үргэлжлүүлсэн функц байг. (а) Дасгал 5.5.1-ийг ашиглан <span class="math display">\[\frac{1}{3}+\sum_{n=1}^{\infty}\frac{4}{\pi^2n^2}\cos(2\pi nx)\]</span> цуваа <span class="math inline">\(f\)</span> руу жигд нийлдэг гэдгийг харуул. (б) <span class="math inline">\(\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}\)</span> гэж дүгнэ. (Зөвлөмж: дээрх цувааг <span class="math inline">\(x=0\)</span> үед үнэл.) (в) <span class="math inline">\(\sum_{n=1}^\infty \frac{1}{n^4} = \frac{\pi^4}{90}\)</span> гэж дүгнэ. (Зөвлөмж: косинусуудыг экспоненциалаар задалж, Планшерелийн теоремыг ашигла.)</li>
+<li><strong>Дасгал 5.5.3.</strong> <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>, <span class="math inline">\(P\)</span> нь тригонометрийн олон гишүүнт байг. Бүх бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math display">\[\widehat{f*P}(n) = \hat{f}(n)c_n = \hat{f}(n)\hat{P}(n)\]</span> гэдгийг харуул. Илүү ерөнхийдөө, <span class="math inline">\(f,g \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> бол бүх бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math display">\[\widehat{f*g}(n) = \hat{f}(n)\hat{g}(n)\]</span> гэдгийг харуул. (Үүнийг гоёмсог хэлбэрээр хэлбэл Фурье хувиргалт нь эвхэлт ба үржүүлэхийг хооронд нь сольдог.)</li>
+<li><strong>Дасгал 5.5.4.</strong> <span class="math inline">\(f \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> нь ялгагдах функц бөгөөд түүний <span class="math inline">\(f'\)</span> уламжлал ч мөн тасралтгүй байг (комплекс утгатай функцүүдийн уламжлалыг бодит утгатай функцүүдийнхтэй яг ижил аргаар тодорхойлно). <span class="math inline">\(f'\)</span> ч мөн <span class="math inline">\(C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span>-д орно, мөн бүх бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(\widehat{f'}(n) = 2\pi in\hat{f}(n)\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 5.5.5.</strong> <span class="math inline">\(f,g \in C(\mathbf{R}/\mathbf{Z};\mathbf{C})\)</span> байг. <strong>Парсевалын ижилтгэл</strong> <span class="math display">\[\Re\int_0^1 f(x)\overline{g(x)}\,dx = \Re\sum_{n\in\mathbf{Z}}\hat{f}(n)\overline{\hat{g}(n)}\]</span> гэдгийг батал. (Зөвлөмж: Планшерелийн теоремыг <span class="math inline">\(f+g\)</span> ба <span class="math inline">\(f-g\)</span>-д хэрэглээд, хоёрыг нь хас.) Дараа нь бодит хэсгүүдийг арилгаж болохыг, ө.х. <span class="math display">\[\int_0^1 f(x)\overline{g(x)}\,dx = \sum_{n\in\mathbf{Z}}\hat{f}(n)\overline{\hat{g}(n)}\]</span> гэдгийг дүгнэ. (Зөвлөмж: эхний ижилтгэлийг <span class="math inline">\(f\)</span>-ийн оронд <span class="math inline">\(if\)</span>-тэй хэрэглэ.)</li>
+<li><strong>Дасгал 5.5.6.</strong> Энэ дасгалд бид дурын тогтмол <span class="math inline">\(L\)</span> үетэй функцүүдийн Фурье цувааны онолыг хөгжүүлнэ. <span class="math inline">\(L &gt; 0\)</span> байг, <span class="math inline">\(f : \mathbf{R} \to \mathbf{C}\)</span> нь тасралтгүй ба <span class="math inline">\(L\)</span>-үелэх комплекс утгатай функц байг. Бүх бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(c_n\)</span> тоонуудыг <span class="math display">\[c_n := \frac{1}{L}\int_{[0,L]} f(x)e^{-2\pi inx/L}\,dx\]</span> гэж тодорхойлъё. (а) <span class="math display">\[\sum_{n=-\infty}^{\infty} c_ne^{2\pi inx/L}\]</span> цуваа <span class="math inline">\(L^2\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлдэг гэдгийг харуул. Илүү нарийн хэлбэл, <span class="math display">\[\lim_{N\to\infty}\int_{[0,L]}\left|f(x)-\sum_{n=-N}^{N} c_ne^{2\pi inx/L}\right|^2\,dx = 0\]</span> гэдгийг харуул. (Зөвлөмж: Фурьегийн теоремыг <span class="math inline">\(f(Lx)\)</span> функцэд хэрэглэ.) (б) Хэрэв <span class="math inline">\(\sum_{n=-\infty}^\infty |c_n|\)</span> цуваа абсолют нийлдэг бол <span class="math display">\[\sum_{n=-\infty}^{\infty} c_ne^{2\pi inx/L}\]</span> цуваа <span class="math inline">\(f\)</span> руу жигд нийлдэг гэдгийг харуул. (в) <span class="math display">\[\frac{1}{L}\int_{[0,L]}|f(x)|^2\,dx = \sum_{n=-\infty}^{\infty}|c_n|^2\]</span> гэдгийг харуул. (Зөвлөмж: Планшерелийн теоремыг <span class="math inline">\(f(Lx)\)</span> функцэд хэрэглэ.)</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./4.html" class="pagination-link" aria-label="Зэрэгт цуваа">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./6.html" class="pagination-link" aria-label="Олон хувьсагчийн дифференциал тооцоолол">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

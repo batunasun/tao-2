@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Жигд нийлэлт – Анализ II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./4.html" rel="next">
+<link href="./2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./3.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ II</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Оршил ба агуулга</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#функцийн-хязгаарын-утга" id="toc-функцийн-хязгаарын-утга" class="nav-link active" data-scroll-target="#функцийн-хязгаарын-утга"><span class="header-section-number">4.1</span> Функцийн хязгаарын утга</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#цэгэн-ба-жигд-нийлэлт" id="toc-цэгэн-ба-жигд-нийлэлт" class="nav-link" data-scroll-target="#цэгэн-ба-жигд-нийлэлт"><span class="header-section-number">4.2</span> Цэгэн ба жигд нийлэлт</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#жигд-нийлэлт-ба-тасралтгүй-байдал" id="toc-жигд-нийлэлт-ба-тасралтгүй-байдал" class="nav-link" data-scroll-target="#жигд-нийлэлт-ба-тасралтгүй-байдал"><span class="header-section-number">4.3</span> Жигд нийлэлт ба тасралтгүй байдал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#жигд-нийлэлтийн-метрик" id="toc-жигд-нийлэлтийн-метрик" class="nav-link" data-scroll-target="#жигд-нийлэлтийн-метрик"><span class="header-section-number">4.4</span> Жигд нийлэлтийн метрик</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-3" id="toc-дасгалууд-3" class="nav-link" data-scroll-target="#дасгалууд-3">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#функцийн-цуваа-вейерштрассын-m-шалгуур" id="toc-функцийн-цуваа-вейерштрассын-m-шалгуур" class="nav-link" data-scroll-target="#функцийн-цуваа-вейерштрассын-m-шалгуур"><span class="header-section-number">4.5</span> Функцийн цуваа; Вейерштрассын <span class="math inline">\(M\)</span>-шалгуур</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-4" id="toc-дасгалууд-4" class="nav-link" data-scroll-target="#дасгалууд-4">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#жигд-нийлэлт-ба-интегралчлал" id="toc-жигд-нийлэлт-ба-интегралчлал" class="nav-link" data-scroll-target="#жигд-нийлэлт-ба-интегралчлал"><span class="header-section-number">4.6</span> Жигд нийлэлт ба интегралчлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-5" id="toc-дасгалууд-5" class="nav-link" data-scroll-target="#дасгалууд-5">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#жигд-нийлэлт-ба-уламжлал" id="toc-жигд-нийлэлт-ба-уламжлал" class="nav-link" data-scroll-target="#жигд-нийлэлт-ба-уламжлал"><span class="header-section-number">4.7</span> Жигд нийлэлт ба уламжлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-6" id="toc-дасгалууд-6" class="nav-link" data-scroll-target="#дасгалууд-6">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#олон-гишүүнтээр-жигд-ойролцоолол" id="toc-олон-гишүүнтээр-жигд-ойролцоолол" class="nav-link" data-scroll-target="#олон-гишүүнтээр-жигд-ойролцоолол"><span class="header-section-number">4.8</span> Олон гишүүнтээр жигд ойролцоолол</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-7" id="toc-дасгалууд-7" class="nav-link" data-scroll-target="#дасгалууд-7">Дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Өмнөх хоёр бүлэгт бид <span class="math inline">\((X,d_X)\)</span> метрик огторгуй дахь <span class="math inline">\((x^{(n)})_{n=1}^\infty\)</span> цэгүүдийн дараалал <span class="math inline">\(x\)</span> хязгаар руу нийлэх нь юу гэсэн үг болохыг харсан; энэ нь <span class="math inline">\(\lim_{n\to\infty} d_X(x^{(n)},x) = 0\)</span>, эсвэл эквивалент хэлбэрээр дурын <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд бүх <span class="math inline">\(n &gt; N\)</span>-ийн хувьд <span class="math inline">\(d_X(x^{(n)},x) &lt; \varepsilon\)</span> байх <span class="math inline">\(N &gt; 0\)</span> оршин байхыг хэлнэ. (Бид нийлэлтийн ойлголтыг топологийн огторгуй <span class="math inline">\((X,\mathcal{F})\)</span> руу ч ерөнхийлсөн боловч энэ бүлэгт метрик огторгуйд анхаарлаа төвлөрүүлнэ.)</p>
+<p>Энэ бүлэгт бид <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн <strong>функцүүдийн</strong> <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> дараалал нийлэх нь юу гэсэн үг болохыг авч үзнэ. Өөрөөр хэлбэл, бидэнд <span class="math inline">\(f^{(1)}, f^{(2)}, \ldots\)</span> гэсэн функцүүдийн дараалал байх ба <span class="math inline">\(f^{(n)} : X \to Y\)</span> бүр <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн функц; бид энэ функцүүдийн дараалал ямар нэг хязгаар функц <span class="math inline">\(f\)</span> руу нийлэх нь юу гэсэн үг болохыг асууж байна.</p>
+<p>Функцүүдийн нийлэлтийн хэд хэдэн өөр ойлголт байдаг нь харагдаж байна; энд бид хамгийн чухал хоёр ойлголт болох <strong>цэгэн нийлэлт</strong> ба <strong>жигд нийлэлт</strong>-ийг тайлбарлана. (Функцүүдийн нийлэлтийн <span class="math inline">\(L^1\)</span> нийлэлт, <span class="math inline">\(L^2\)</span> нийлэлт, хэмжээгээр нийлэх, бараг хаа сайгүй нийлэх гэх мэт бусад төрлүүд ч байдаг боловч эдгээр нь энэ номын хүрээнээс гадуур.) Эдгээр хоёр ойлголт нь хоорондоо холбоотой боловч ижил биш; хоёрын хоорондын хамаарал нь тасралтгүй байдал ба жигд тасралтгүй байдлын хоорондын хамааралтай нэлээд төстэй.</p>
+<p>Функцүүдийн хувьд нийлэлт юу гэсэн үг болохыг тодорхойлсны дараа <span class="math inline">\(\lim_{n\to\infty} f^{(n)} = f\)</span> гэх мэт өгүүлбэрийг ойлгох боломжтой болно; дараа нь эдгээр хязгаарууд бусад ойлголттой хэрхэн харилцдаг вэ гэдгийг асууна. Жишээлбэл, функцүүдийн хязгаарын утгын тухай ойлголт аль хэдийн байна: <span class="math inline">\(\lim_{x\to x_0; x\in X} f(x)\)</span>. Бид <span class="math display">\[\lim_{n\to\infty}\lim_{x\to x_0; x\in X} f^{(n)}(x) = \lim_{x\to x_0; x\in X}\lim_{n\to\infty} f^{(n)}(x)\]</span> гэж сольж болох уу? Бидний харах нь харагдаж байгаачлан хариулт нь <span class="math inline">\(f^{(n)}\)</span>-ийн ямар төрлийн нийлэлттэй байгаагаас хамаарна. Бид мөн хязгаар ба интеграл, эсвэл хязгаар ба нийлбэр, эсвэл нийлбэр ба интегралыг солихтой холбоотой ижил төстэй асуултуудыг авч үзнэ.</p>
+<section id="функцийн-хязгаарын-утга" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="функцийн-хязгаарын-утга"><span class="header-section-number">4.1</span> Функцийн хязгаарын утга</h2>
+<p>Функцүүдийн дарааллын хязгаарын тухай ярихаас өмнө бид ижил төстэй боловч өөр нэг ойлголт болох функцийн хязгаарын утгын тухай эхлээд хэлэлцэх ёстой. Бид метрик огторгуйн нөхцөлд анхаарлаа төвлөрүүлэх боловч топологийн огторгуйн хувьд ч ижил төстэй ойлголтууд бий (Дасгал 3.1.3).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.1.1 (Функцийн хязгаарын утга)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to Y\)</span> нь функц байг. <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(E\)</span>-ийн наалдамхай цэг, <span class="math inline">\(L \in Y\)</span> байг. Хэрэв <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(d_X(x,x_0) &lt; \delta\)</span> байх бүх <span class="math inline">\(x \in E\)</span>-ийн хувьд <span class="math inline">\(d_Y(f(x),L) &lt; \varepsilon\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байвал бид <span class="math inline">\(x\)</span> нь <span class="math inline">\(E\)</span> дэх <span class="math inline">\(x_0\)</span> руу нийлэх үед <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(Y\)</span> дэх <span class="math inline">\(L\)</span> руу <strong>нийлнэ</strong> гэж хэлэх ба <span class="math display">\[\lim_{x\to x_0; x\in E} f(x) = L\]</span> гэж бичнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.1.2.</strong> Зарим зохиолч дээрх тодорхойлолтоос <span class="math inline">\(x = x_0\)</span> тохиолдлыг хасдаг, ө.х. <span class="math inline">\(0 &lt; d_X(x,x_0) &lt; \delta\)</span> гэж шаарддаг. Бидний одоогийн тэмдэглэгээнд энэ нь <span class="math inline">\(x_0\)</span>-ийг <span class="math inline">\(E\)</span>-ээс хассанартай ижил; тэгвэл <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x)\)</span>-ийн оронд <span class="math inline">\(\lim_{x\to x_0; x\in E\setminus\{x_0\}} f(x)\)</span>-ийг авч үзэх болно. Энэ хоёр ойлголтыг харьцуулахыг Дасгал 3.1.1-ээс үзнэ үү.</p>
+</blockquote>
+<p>Үүнийг 2.1.1-р тодорхойлолттой харьцуулбал <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй байх нь зөвхөн <span class="math display">\[\lim_{x\to x_0; x\in X} f(x) = f(x_0)\]</span> байхтай ижил гэдгийг харна. Иймд хэрэв бүх <span class="math inline">\(x_0 \in X\)</span>-ийн хувьд <span class="math display">\[\lim_{x\to x_0; x\in X} f(x) = f(x_0)\]</span> бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span> дээр тасралтгүй.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.1.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) = x^2 - 4\)</span> функц бол <span class="math display">\[\lim_{x\to 1} f(x) = f(1) = 1 - 4 = -3,\]</span> учир нь <span class="math inline">\(f\)</span> тасралтгүй.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.1.4.</strong> Бид ихэвчлэн <span class="math inline">\(x \in X\)</span> нөхцлийг орхиж, <span class="math inline">\(x\)</span> ямар огторгуйд байх нь тодорхой үед <span class="math inline">\(\lim_{x\to x_0; x\in X} f(x)\)</span>-ийг зүгээр л <span class="math inline">\(\lim_{x\to x_0} f(x)\)</span> гэж товчилно.</p>
+</blockquote>
+<p>3.1.1-р тодорхойлолтыг дарааллын хэлбэрээр дахин бичиж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 3.1.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to Y\)</span> нь функц байг. <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(E\)</span>-ийн наалдамхай цэг, <span class="math inline">\(L \in Y\)</span> байг. Тэгвэл дараах дөрвөн өгүүлбэр логикийн хувьд эквивалент:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x) = L\)</span>.</li>
+<li><strong>(б)</strong> <span class="math inline">\(E\)</span> дэх, <span class="math inline">\(d_X\)</span> метрикийн хувьд <span class="math inline">\(x_0\)</span> руу нийлэх <span class="math inline">\((x^{(n)})_{n=1}^\infty\)</span> дараалал бүрийн хувьд <span class="math inline">\((f(x^{(n)}))_{n=1}^\infty\)</span> дараалал <span class="math inline">\(d_Y\)</span> метрикийн хувьд <span class="math inline">\(L\)</span> руу нийлнэ.</li>
+<li><strong>(в)</strong> <span class="math inline">\(L\)</span>-ийг агуулах <span class="math inline">\(Y\)</span> дэх нээлттэй <span class="math inline">\(V\)</span> олонлог бүрийн хувьд <span class="math inline">\(x_0\)</span>-ийг агуулах, <span class="math inline">\(f(U \cap E) \subseteq V\)</span> байх <span class="math inline">\(X\)</span> дэх нээлттэй <span class="math inline">\(U\)</span> олонлог оршин байна.</li>
+<li><strong>(г)</strong> <span class="math inline">\(g : E \cup \{x_0\} \to Y\)</span> функцийг <span class="math inline">\(g(x_0) := L\)</span>, <span class="math inline">\(x \in E\setminus\{x_0\}\)</span> үед <span class="math inline">\(g(x) := f(x)\)</span> гэж тодорхойлбол <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй. Цаашилбал, хэрэв <span class="math inline">\(x_0 \in E\)</span> бол <span class="math inline">\(f(x_0) = L\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.1.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.1.6.</strong> Өгүүлбэр 3.1.5(б) ба 1.1.20-оос харвал <span class="math inline">\(f(x)\)</span> функц <span class="math inline">\(x\)</span> нь <span class="math inline">\(x_0\)</span> руу нийлэх үед хамгийн ихдээ нэг <span class="math inline">\(L\)</span> хязгаар руу нийлж болно. Өөрөөр хэлбэл, <span class="math display">\[\lim_{x\to x_0; x\in E} f(x)\]</span> хязгаар оршин байвал хамгийн ихдээ нэг утга л авч болно.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.1.7.</strong> <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн наалдамхай цэг байх шаардлага нь хязгаарын утгын ойлголт ашигтай байхад зайлшгүй шаардлагатай; эс бөгөөс <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн гадаад хэсэгт орших ба <span class="math inline">\(x\)</span> нь <span class="math inline">\(E\)</span> дэх <span class="math inline">\(x_0\)</span> руу нийлэх үед <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(L\)</span> руу нийлнэ гэсэн ойлголт хоосон болно (хангалттай бага <span class="math inline">\(\delta\)</span>-ийн хувьд <span class="math inline">\(d(x,x_0)&lt;\delta\)</span> байх <span class="math inline">\(x\in E\)</span> цэг огт байхгүй).</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.1.8.</strong> Хатуу хэлбэл, бид <span class="math display">\[d_Y-\lim_{x\to x_0; x\in E} f(x) \quad \text{гэж} \quad \lim_{x\to x_0; x\in E} f(x)\]</span> -ийн оронд бичих ёстой, учир нь нийлэлт нь <span class="math inline">\(d_Y\)</span> метрикээс хамаарна. Гэхдээ практикт <span class="math inline">\(d_Y\)</span> метрик юу болох нь тодорхой байдаг тул бид тэмдэглэгээнээс <span class="math inline">\(d_Y\)</span>-ийн угтварыг орхино.</p>
+</blockquote>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.1.1.</strong> <span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to Y\)</span> нь функц, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн элемент байг. <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\setminus\{x_0\}\)</span>-ийн наалдамхай цэг (эквивалентээр <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн тусгаарлагдсан цэг биш) гэж үзье. <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x)\)</span> хязгаар оршин байх нь <span class="math inline">\(\lim_{x\to x_0; x\in E\setminus\{x_0\}} f(x)\)</span> хязгаар оршин байх ба <span class="math inline">\(f(x_0)\)</span>-той тэнцүү байхтай зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул. Мөн хэрэв <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x)\)</span> оршин байвал энэ нь заавал <span class="math inline">\(f(x_0)\)</span>-той тэнцүү байх ёстой гэдгийг харуул.</li>
+<li><strong>Дасгал 3.1.2.</strong> Өгүүлбэр 3.1.5-ыг батал. (Зөвлөмж: Теорем 2.1.4-ийн баталгаагаа эргэн хар.)</li>
+<li><strong>Дасгал 3.1.3.</strong> Өгүүлбэр 3.1.5(в)-ийг ашиглан <span class="math inline">\((X,\mathcal{F}_X)\)</span> топологийн огторгуйгаас <span class="math inline">\((Y,\mathcal{F}_Y)\)</span> топологийн огторгуй руу чиглэсэн <span class="math inline">\(f : E \to Y\)</span> функцийн хязгаарын утгын ойлголтыг тодорхойл; <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог. Хэрэв <span class="math inline">\(X\)</span> нь топологийн огторгуй, <span class="math inline">\(Y\)</span> нь Хаусдорф топологийн огторгуй (Дасгал 2.5.4-ийг үз) бол Өгүүлбэр 3.1.5(в) ба (г)-ийн эквивалент байдал, мөн Тэмдэглэл 3.1.6-ийн аналогийг батал. Хэрэв <span class="math inline">\(Y\)</span>-ийг Хаусдорф гэж үзэхгүй бол эдгээр мэдэгдэлд юу тохиолдох вэ?</li>
+<li><strong>Дасгал 3.1.4.</strong> Дасгал 2.5.5-аас өргөтгөсөн бодит шулуун <span class="math inline">\(\mathbf{R}^*\)</span> нь стандарт топологи (эрэмбийн топологи) бүхий топологийн огторгуй гэдгийг эргэн сана. Бид натурал тоонууд <span class="math inline">\(\mathbf{N}\)</span>-ийг энэ топологийн огторгуйн дэд огторгуй гэж, <span class="math inline">\(+\infty\)</span>-ийг <span class="math inline">\(\mathbf{R}^*\)</span>-ийн наалдамхай цэг гэж үзнэ. <span class="math inline">\((a_n)_{n=0}^\infty\)</span> нь <span class="math inline">\((Y,\mathcal{F}_Y)\)</span> топологийн огторгуйд утга авдаг дараалал, <span class="math inline">\(L \in Y\)</span> байг. <span class="math inline">\(\lim_{n\to+\infty; n\in\mathbf{N}} a_n = L\)</span> (Дасгал 3.1.3-ийн утгаар) байх нь <span class="math inline">\(\lim_{n\to\infty} a_n = L\)</span> (2.5.4-р тодорхойлолтын утгаар) байхтай зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул. Энэ нь дарааллын ба функцийн хязгаарын утгын ойлголтууд нийцэж байгааг харуулна.</li>
+<li><strong>Дасгал 3.1.5.</strong> <span class="math inline">\((X,d_X)\)</span>, <span class="math inline">\((Y,d_Y)\)</span>, <span class="math inline">\((Z,d_Z)\)</span> нь метрик огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0 \in X\)</span>, <span class="math inline">\(y_0 \in Y\)</span>, <span class="math inline">\(z_0 \in Z\)</span> байг. <span class="math inline">\(f : E \to Y\)</span> ба <span class="math inline">\(g : Y \to Z\)</span> нь функцүүд, <span class="math inline">\(E\)</span> нь олонлог байг. Хэрэв <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x) = y_0\)</span> ба <span class="math inline">\(\lim_{y\to y_0; y\in f(E)} g(y) = z_0\)</span> бол <span class="math inline">\(\lim_{x\to x_0; x\in E} g \circ f(x) = z_0\)</span> гэж дүгнэ.</li>
+<li><strong>Дасгал 3.1.6.</strong> <span class="math inline">\(X\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог бус метрик огторгуй болсон үед Өгүүлбэр 9.3.14 дахь хязгаарын хуулиудын аналогийг томьёолж, батал. (Зөвлөмж: Мөрдөлгөө 2.2.3-ыг ашигла.)</li>
+</ul>
+</section>
+</section>
+<section id="цэгэн-ба-жигд-нийлэлт" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="цэгэн-ба-жигд-нийлэлт"><span class="header-section-number">4.2</span> Цэгэн ба жигд нийлэлт</h2>
+<p>Функцүүдийн нийлэлтийн хамгийн ойлгомжтой ойлголт нь <strong>цэгэн нийлэлт</strong>, ө.х. тодорхойлогдох мужийн цэг бүр дээр нийлэх явдал юм:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.2.1 (Цэгэн нийлэлт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функцүүдийн дараалал, <span class="math inline">\(f : X \to Y\)</span> нь өөр функц байг. Хэрэв бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math display">\[\lim_{n\to\infty} f^{(n)}(x) = f(x),\]</span> ө.х. <span class="math display">\[\lim_{n\to\infty} d_Y(f^{(n)}(x),f(x)) = 0\]</span> бол бид <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(X\)</span> дээр <span class="math inline">\(f\)</span> руу <strong>цэгэн байдлаар нийлнэ</strong> гэнэ. Өөрөөр хэлбэл, <span class="math inline">\(x\)</span> бүр болон <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд бүх <span class="math inline">\(n &gt; N\)</span>-ийн хувьд <span class="math inline">\(d_Y(f^{(n)}(x),f(x)) &lt; \varepsilon\)</span> байх <span class="math inline">\(N &gt; 0\)</span> оршин байна. <span class="math inline">\(f\)</span> функцийг <span class="math inline">\(f^{(n)}\)</span> функцүүдийн <strong>цэгэн хязгаар</strong> гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.2.2.</strong> <span class="math inline">\(f^{(n)}(x)\)</span> ба <span class="math inline">\(f(x)\)</span> нь функцүүд бус, <span class="math inline">\(Y\)</span> дахь цэгүүд гэдгийг анхаар; иймд бид функцүүдийн нийлэлтийг тодорхойлохдоо метрик огторгуй дахь нийлэлтийн өмнөх ойлголтоо ашиглаж байна. Мөн <span class="math inline">\((X,d_X)\)</span> метрик огторгуй гэдгийг бид үнэхээр ашиглахгүй байгааг анхаар; энэ тодорхойлолтын хувьд <span class="math inline">\(X\)</span> нь метрик бүтэцгүй энгийн олонлог байхад л хангалттай. Гэхдээ дараа нь бид <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн <strong>тасралтгүй</strong> функцүүдэд анхаарлаа хязгаарлахыг хүсэх бөгөөд үүнийг хийхийн тулд <span class="math inline">\(X\)</span> (болон <span class="math inline">\(Y\)</span>) дээр метрик, эсвэл ядаж топологийн бүтэц хэрэгтэй. Мөн <strong>жигд нийлэлт</strong> гэсэн ойлголтыг оруулах үед <span class="math inline">\(X\)</span> ба <span class="math inline">\(Y\)</span> дээр метрик бүтэц заавал хэрэгтэй болно; топологийн огторгуйн хувьд харьцуулж болох ойлголт байхгүй.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f^{(n)} : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(n)}(x) := x/n\)</span> гэж тодорхойлогдсон функцүүд, <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := 0\)</span> тэг функц байг. Тэгвэл <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлнэ, учир нь тогтмол бодит <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(\lim_{n\to\infty} f^{(n)}(x) = \lim_{n\to\infty} x/n = 0 = f(x)\)</span>.</p>
+</div>
+</div>
+<p>Өгүүлбэр 1.1.20-оос харвал <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функцүүдийн <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> дараалал хамгийн ихдээ нэг <span class="math inline">\(f\)</span> цэгэн хязгаартай байж болно (иймд бид <span class="math inline">\(f\)</span>-ийг <strong>цэгэн хязгаар</strong> гэж нэрлэж болно). Гэхдээ мэдээж функцүүдийн дараалал цэгэн хязгааргүй байж болно (жишээ бодож чадах уу?), яг л метрик огторгуй дахь цэгүүдийн дараалал заавал хязгаартай байх албагүй адил.</p>
+<p>Цэгэн нийлэлт нь маш байгалийн ойлголт боловч хэд хэдэн дутагдалтай: энэ нь тасралтгүй байдал, уламжлал, хязгаар, интегралыг хадгалдаггүй; дараах гурван жишээ үүнийг харуулна.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.2.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f^{(n)} : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(n)}(x) := x^n\)</span> гэж тодорхойлогдсон функцүүд, <span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(x = 1\)</span> үед <span class="math inline">\(f(x) := 1\)</span>, <span class="math inline">\(0 \le x &lt; 1\)</span> үед <span class="math inline">\(f(x) := 0\)</span> гэж тодорхойлогдсон функц байг. Тэгвэл <span class="math inline">\(f^{(n)}\)</span> функцүүд тасралтгүй бөгөөд <span class="math inline">\([0,1]\)</span> дээр <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлнэ (<span class="math inline">\(x=1\)</span> ба <span class="math inline">\(0 \le x &lt; 1\)</span> тохиолдлуудыг тусад нь авч үзээрэй), гэхдээ хязгаар функц <span class="math inline">\(f\)</span> тасралтгүй биш. Энэ жишээ цэгэн нийлэлт ялгах чадварыг ч хадгалдаггүйг харуулж байгааг анхаар.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.2.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\lim_{x\to x_0; x\in E} f^{(n)}(x) = L\)</span> ба <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлдэг бол бид хязгаарыг авч <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x) = L\)</span> гэж үргэлж дүгнэж чадахгүй. Өмнөх жишээ энд ч эсрэг жишээ болно: <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\lim_{x\to 1; x\in[0,1)} x^n = 1\)</span> гэдгийг ажигла, гэхдээ <span class="math inline">\(x^n\)</span> нь өмнөх догол мөрөнд тодорхойлсон <span class="math inline">\(f\)</span> функц руу цэгэн байдлаар нийлэх ба <span class="math inline">\(\lim_{x\to 1; x\in[0,1)} f(x) = 0\)</span>. Ялангуяа <span class="math display">\[\lim_{n\to\infty}\lim_{x\to x_0; x\in X} f^{(n)}(x) \ne \lim_{x\to x_0; x\in X}\lim_{n\to\infty} f^{(n)}(x)\]</span> гэдгийг харна. (Жишээ 1.2.8-тай харьцуул.) Иймд цэгэн нийлэлт хязгаарыг хадгалдаггүй.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.2.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f^{(n)} : [a,b] \to \mathbf{R}\)</span> нь <span class="math inline">\([a,b]\)</span> завсар дээрх Риман интегралчлагдах функцүүдийн дараалал байг. Хэрэв <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\int_{[a,b]} f^{(n)} = L\)</span> ба <span class="math inline">\(f^{(n)}\)</span> нь ямар нэг шинэ <span class="math inline">\(f\)</span> функц руу цэгэн байдлаар нийлдэг бол энэ нь <span class="math inline">\(\int_{[a,b]} f = L\)</span> гэсэн үг биш. Жишээ нь <span class="math inline">\([a,b] := [0,1]\)</span> гэж аваад, <span class="math inline">\(x \in [1/2n,1/n]\)</span> үед <span class="math inline">\(f^{(n)}(x) := 2n\)</span>, бусад <span class="math inline">\(x\)</span> үед <span class="math inline">\(f^{(n)}(x) := 0\)</span> гэж тодорхойлбол эсрэг жишээ гарна. Тэгвэл <span class="math inline">\(f^{(n)}\)</span> нь тэг функц <span class="math inline">\(f(x) := 0\)</span> руу цэгэн байдлаар нийлнэ (яагаад?). Нөгөө талаас, <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\int_{[0,1]} f^{(n)} = 1\)</span> боловч <span class="math inline">\(\int_{[0,1]} f = 0\)</span>. Ялангуяа <span class="math display">\[\lim_{n\to\infty}\int_{[a,b]} f^{(n)} \ne \int_{[a,b]}\lim_{n\to\infty} f^{(n)}\]</span> гэсэн жишээ байна. Энэ эсрэг жишээ <span class="math inline">\(f^{(n)}\)</span>-ийн тасралтгүй бус байдалтай холбоотой гэж бодож болох ч <span class="math inline">\(f^{(n)}\)</span>-ийг тасралтгүй болгохын тулд эсрэг жишээг амархан өөрчилж болно (яаж гэдгийг харж байна уу?).</p>
+</div>
+</div>
+<p>Мөн ижил төрлийн өөр нэг жишээ бол “хөдөлж буй бөмбөрцөг” жишээ юм. <span class="math inline">\(f^{(n)} : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(x \in [n,n+1]\)</span> үед <span class="math inline">\(f^{(n)}(x) := 1\)</span>, бусад үед <span class="math inline">\(f^{(n)}(x) := 0\)</span> гэж тодорхойлогдсон функц байг. Тэгвэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\int_{\mathbf{R}} f^{(n)} = 1\)</span> (<span class="math inline">\(\int_{\mathbf{R}} f\)</span> нь <span class="math inline">\(N \to \infty\)</span> үед <span class="math inline">\(\int_{[-N,N]} f\)</span>-ийн хязгаар гэж тодорхойлогддог). Нөгөө талаас, <span class="math inline">\(f^{(n)}\)</span> нь тэг функц <span class="math inline">\(0\)</span> руу цэгэн байдлаар нийлнэ (яагаад?), ба <span class="math inline">\(\int_{\mathbf{R}} 0 = 0\)</span>. Эдгээр хоёр жишээнд талбай нь 1 байсан функцүүд хязгаарт талбай нь 0 байх функцүүд “үүсгэхийн тулд” ямар нэг байдлаар “алга болсон”. Жишээ 1.2.9-ийг ч үзнэ үү.</p>
+<p>Эдгээр жишээнүүд нь цэгэн нийлэлт нь хэт сул ойлголт бөгөөд нэг их хэрэгтэй биш гэдгийг харуулж байна. Асуудал нь <span class="math inline">\(f^{(n)}(x)\)</span> нь <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(f(x)\)</span> руу нийлдэг боловч нийлэлтийн <strong>хурд</strong> нь <span class="math inline">\(x\)</span>-ээс ихээхэн хамаардаг. Жишээлбэл, <span class="math inline">\(f^{(n)} : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(n)}(x) := x^n\)</span> функц, <span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(x = 1\)</span> үед <span class="math inline">\(f(x) := 1\)</span>, бусад үед <span class="math inline">\(f(x) := 0\)</span> функц байх эхний жишээг авч үзье. Тэгвэл <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(f^{(n)}(x)\)</span> нь <span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(f(x)\)</span> руу нийлнэ; энэ нь <span class="math inline">\(0 \le x &lt; 1\)</span> үед <span class="math inline">\(\lim_{n\to\infty} x^n = 0\)</span>, <span class="math inline">\(x=1\)</span> үед <span class="math inline">\(\lim_{n\to\infty} x^n = 1\)</span> гэсэн үгтэй ижил. Гэхдээ нийлэлт нь <span class="math inline">\(1\)</span>-ээс хол байх үедээ <span class="math inline">\(1\)</span>-д ойрхон байх үеийнхээс хамаагүй хурдан. Жишээлбэл, бүх <span class="math inline">\(0 \le x &lt; 1\)</span>-ийн хувьд <span class="math inline">\(\lim_{n\to\infty} x^n = 0\)</span> гэсэн мэдэгдлийг авч үзье. Энэ нь <span class="math inline">\(0 \le x &lt; 1\)</span> бүрийн хувьд, <span class="math inline">\(\varepsilon\)</span> бүрийн хувьд бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(|x^n| &lt; \varepsilon\)</span> байх <span class="math inline">\(N \ge 1\)</span> оршин байна гэсэн үг — өөрөөр хэлбэл <span class="math inline">\(1, x, x^2, x^3, \ldots\)</span> дараалал энэ дарааллын хязгаарлагдмал тооны элементийг өнгөрсний дараа эцэстээ <span class="math inline">\(\varepsilon\)</span>-өөс бага болно. Гэхдээ шаардагдах <span class="math inline">\(N\)</span> элементийн тоо нь <span class="math inline">\(x\)</span>-ийн байрлалаас маш их хамаарна. Жишээлбэл, <span class="math inline">\(\varepsilon := 0.1\)</span> гэж авъя. Хэрэв <span class="math inline">\(x = 0.1\)</span> бол <span class="math inline">\(n \ge 2\)</span> бүрийн хувьд <span class="math inline">\(|x^n| &lt; \varepsilon\)</span> — дараалал хоёр дахь элементийн дараа <span class="math inline">\(\varepsilon\)</span>-өөс доош орно. Харин <span class="math inline">\(x = 0.5\)</span> бол <span class="math inline">\(n \ge 4\)</span> үед л <span class="math inline">\(|x^n| &lt; \varepsilon\)</span> — хязгаарт <span class="math inline">\(\varepsilon\)</span>-ийн дотор орохын тулд дөрөв дэх элемент хүртэл хүлээх хэрэгтэй. Харин <span class="math inline">\(x = 0.9\)</span> бол <span class="math inline">\(n \ge 22\)</span> үед л <span class="math inline">\(|x^n| &lt; \varepsilon\)</span>. <span class="math inline">\(x\)</span> нь <span class="math inline">\(1\)</span>-д ойртох тусам <span class="math inline">\(f^{(n)}(x)\)</span> нь <span class="math inline">\(f(x)\)</span>-ийн <span class="math inline">\(\varepsilon\)</span>-ийн дотор орохын тулд улам удаан хүлээх шаардлагатай нь тодорхой; гэхдээ эцэстээ орох нь гарцаагүй. (Сонирхолтой нь <span class="math inline">\(x\)</span> нь <span class="math inline">\(1\)</span>-д ойртох тусам нийлэлт улам муудах боловч <span class="math inline">\(x = 1\)</span> үед нийлэлт гэнэт төгс болдог.)</p>
+<p>Өөрөөр хэлбэл, <span class="math inline">\(f^{(n)}\)</span>-ийн <span class="math inline">\(f\)</span> руу нийлэх нийлэлт нь <span class="math inline">\(x\)</span>-ийн хувьд <strong>жигд</strong> биш — <span class="math inline">\(f^{(n)}(x)\)</span>-ийг <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(\varepsilon\)</span>-ийн дотор оруулахад шаардагдах <span class="math inline">\(N\)</span> нь <span class="math inline">\(\varepsilon\)</span>-ээс гадна <span class="math inline">\(x\)</span>-ээс хамаарна. Энэ нь илүү хүчтэй нийлэлтийн ойлголтыг урамшуулна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.2.7 (Жигд нийлэлт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функцүүдийн дараалал, <span class="math inline">\(f : X \to Y\)</span> нь өөр функц байг. Хэрэв <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд бүх <span class="math inline">\(n &gt; N\)</span> ба <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(d_Y(f^{(n)}(x),f(x)) &lt; \varepsilon\)</span> байх <span class="math inline">\(N &gt; 0\)</span> оршин байвал бид <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(X\)</span> дээр <span class="math inline">\(f\)</span> руу <strong>жигд нийлнэ</strong> гэнэ. <span class="math inline">\(f\)</span> функцийг <span class="math inline">\(f^{(n)}\)</span> функцүүдийн <strong>жигд хязгаар</strong> гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.2.8.</strong> Энэ тодорхойлолт нь 3.2.1-р тодорхойлолт дахь цэгэн нийлэлтийн тодорхойлолтоос бага зэрэг ялгаатайг анхаар. Цэгэн нийлэлтийн тодорхойлолтод <span class="math inline">\(N\)</span> нь <span class="math inline">\(x\)</span>-ээс хамаарч болох байсан; одоо хамаарахгүй. Уншигч энэ ялгааг тасралтгүй байдал ба жигд тасралтгүй байдлын (ө.х. 2.1.1 ба 2.3.4-р тодорхойлолтуудын) ялгаатай харьцуулах хэрэгтэй. Энэ аналогийн илүү нарийн томьёоллыг Дасгал 3.2.1-д өгсөн.</p>
+</blockquote>
+<p>Хэрэв <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(X\)</span> дээр <span class="math inline">\(f\)</span> руу жигд нийлдэг бол мөн ижил <span class="math inline">\(f\)</span> функц руу цэгэн байдлаар нийлдэг гэдгийг харахад хялбар (Дасгал 3.2.2-ыг үзнэ үү); иймд жигд хязгаар ба цэгэн хязгаар хоёулаа оршин байвал тэдгээр нь тэнцүү байх ёстой. Харин эсрэг нь үнэн биш; жишээлбэл, өмнө нь <span class="math inline">\(f^{(n)}(x) := x^n\)</span> гэж тодорхойлсон <span class="math inline">\(f^{(n)} : [0,1] \to \mathbf{R}\)</span> функцүүд цэгэн байдлаар нийлдэг боловч жигд нийлдэггүй (Дасгал 3.2.2-ыг үзнэ үү).</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.2.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f^{(n)} : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(n)}(x) := x/n\)</span> функцүүд, <span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := 0\)</span> тэг функц байг. Тэгвэл <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлэх нь тодорхой. Одоо <span class="math inline">\(f^{(n)}\)</span> нь үнэндээ <span class="math inline">\(f\)</span> руу жигд нийлдэг гэдгийг харуулъя. <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(x \in [0,1]\)</span> ба <span class="math inline">\(n \ge N\)</span> бүрийн хувьд <span class="math inline">\(|f^{(n)}(x) - f(x)| &lt; \varepsilon\)</span> байх <span class="math inline">\(N\)</span> оршин байна гэдгийг харуулах ёстой. Үүнийг харуулахын тулд <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийг тогтооё. Тэгвэл дурын <span class="math inline">\(x \in [0,1]\)</span> ба <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math display">\[|f^{(n)}(x) - f(x)| = |x/n - 0| = x/n \le 1/n \le 1/N.\]</span> Иймд <span class="math inline">\(N &gt; 1/\varepsilon\)</span> байхаар <span class="math inline">\(N\)</span>-ийг сонговол (энэ <span class="math inline">\(N\)</span>-ийн сонголт <span class="math inline">\(x\)</span> юу байхаас хамаарахгүйг анхаар) бүх <span class="math inline">\(n \ge N\)</span> ба <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math inline">\(|f^{(n)}(x) - f(x)| &lt; \varepsilon\)</span> болно; энэ нь хүссэн үр дүн.</p>
+</div>
+</div>
+<p>Энд нэг тривиаль тэмдэглэл хийе: хэрэв <span class="math inline">\(f^{(n)} : X \to Y\)</span> функцүүдийн дараалал <span class="math inline">\(f : X \to Y\)</span> функц руу цэгэн (эсвэл жигд) нийлдэг бол <span class="math inline">\(X\)</span>-ийн дурын <span class="math inline">\(E\)</span> дэд олонлог дээрх <span class="math inline">\(f^{(n)}\)</span>-ийн <span class="math inline">\(f^{(n)}|_E : E \to Y\)</span> хязгаарлалтууд ч мөн <span class="math inline">\(f|_E\)</span> руу цэгэн (эсвэл жигд) нийлнэ. (Яагаад?)</p>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.2.1.</strong> Энэ дасгалын зорилго нь тасралтгүй байдал ба цэгэн нийлэлтийн, мөн жигд тасралтгүй байдал ба жигд нийлэлтийн хоорондын тодорхой хамаарлыг харуулах юм. <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь функц байг. Дурын <span class="math inline">\(a \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f_a : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f_a(x) := f(x-a)\)</span> гэж тодорхойлогдсон шилжүүлсэн функц байг. (а) <span class="math inline">\(f\)</span> тасралтгүй байх нь тэг рүү нийлэх дурын бодит тоонуудын <span class="math inline">\((a_n)_{n=0}^\infty\)</span> дарааллын хувьд <span class="math inline">\(f_{a_n}\)</span> шилжүүлсэн функцүүд <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлэхтэй зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул. (б) <span class="math inline">\(f\)</span> жигд тасралтгүй байх нь тэг рүү нийлэх дурын бодит тоонуудын <span class="math inline">\((a_n)_{n=0}^\infty\)</span> дарааллын хувьд <span class="math inline">\(f_{a_n}\)</span> шилжүүлсэн функцүүд <span class="math inline">\(f\)</span> руу жигд нийлэхтэй зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул.</li>
+<li><strong>Дасгал 3.2.2.</strong> (а) <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функцүүдийн дараалал, <span class="math inline">\(f : X \to Y\)</span> нь өөр функц байг. Хэрэв <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(f\)</span> руу жигд нийлдэг бол <span class="math inline">\(f^{(n)}\)</span> мөн <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлдэг гэдгийг харуул. (б) <span class="math inline">\(n \ge 1\)</span> бүхэл бүрийн хувьд <span class="math inline">\(f^{(n)} : (-1,1) \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(n)}(x) := x^n\)</span> функц байг. <span class="math inline">\(f^{(n)}\)</span> нь тэг функц <span class="math inline">\(0\)</span> руу цэгэн байдлаар нийлэх боловч ямар ч <span class="math inline">\(f : (-1,1) \to \mathbf{R}\)</span> функц руу жигд нийлдэггүй гэдгийг батал. (в) <span class="math inline">\(g : (-1,1) \to \mathbf{R}\)</span> нь <span class="math inline">\(g(x) := x/(1-x)\)</span> функц байг. (б)-ийн тэмдэглэгээгээр <span class="math inline">\(\sum_{n=1}^N f^{(n)}\)</span> хэсэгчилсэн нийлбэрүүд <span class="math inline">\(N \to \infty\)</span> үед <span class="math inline">\((-1,1)\)</span> нээлттэй завсар дээр <span class="math inline">\(g\)</span> руу цэгэн байдлаар нийлэх боловч <span class="math inline">\(g\)</span> руу жигд нийлдэггүй гэдгийг харуул. (Зөвлөмж: Лемма 7.3.3-ыг ашигла.) Хэрэв <span class="math inline">\((-1,1)\)</span> нээлттэй завсарыг <span class="math inline">\([-1,1]\)</span> битүү завсраар сольвол юу болох вэ?</li>
+<li><strong>Дасгал 3.2.3.</strong> <span class="math inline">\((X,d_X)\)</span> нь метрик огторгуй, <span class="math inline">\(n \ge 1\)</span> бүхэл бүрийн хувьд <span class="math inline">\(f_n : X \to \mathbf{R}\)</span> нь бодит утгатай функц байг. <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(X\)</span> дээр өөр <span class="math inline">\(f : X \to \mathbf{R}\)</span> функц руу цэгэн байдлаар нийлнэ гэж үзье (энэ асуултад <span class="math inline">\(\mathbf{R}\)</span>-д стандарт <span class="math inline">\(d(x,y) = |x-y|\)</span> метрик өгсөн). <span class="math inline">\(h : \mathbf{R} \to \mathbf{R}\)</span> нь тасралтгүй функц байг. <span class="math inline">\(h \circ f_n\)</span> функцүүд <span class="math inline">\(X\)</span> дээр <span class="math inline">\(h \circ f\)</span> руу цэгэн байдлаар нийлнэ гэдгийг харуул; энд <span class="math inline">\(h \circ f_n : X \to \mathbf{R}\)</span> нь <span class="math inline">\(h \circ f_n(x) := h(f_n(x))\)</span> функц, <span class="math inline">\(h \circ f\)</span>-ийн хувьд ч мөн адил.</li>
+<li><strong>Дасгал 3.2.4.</strong> <span class="math inline">\(f_n : X \to Y\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн зааглагдсан функцүүдийн дараалал байг. <span class="math inline">\(f_n\)</span> нь өөр <span class="math inline">\(f : X \to Y\)</span> функц руу жигд нийлнэ гэж үзье. <span class="math inline">\(f\)</span> нь зааглагдсан функц, ө.х. бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(f(x) \in B_{(Y,d_Y)}(y_0,R)\)</span> байх <span class="math inline">\(Y\)</span> дэх <span class="math inline">\(B_{(Y,d_Y)}(y_0,R)\)</span> бөмбөлөг оршин байна гэж үзье. <span class="math inline">\(f_n\)</span> дараалал <strong>жигд зааглагдсан</strong>, ө.х. бүх <span class="math inline">\(x \in X\)</span> ба бүх эерэг бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(f_n(x) \in B_{(Y,d_Y)}(y_0,R)\)</span> байх <span class="math inline">\(Y\)</span> дэх <span class="math inline">\(B_{(Y,d_Y)}(y_0,R)\)</span> бөмбөлөг оршин байна гэдгийг харуул.</li>
+</ul>
+</section>
+</section>
+<section id="жигд-нийлэлт-ба-тасралтгүй-байдал" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="жигд-нийлэлт-ба-тасралтгүй-байдал"><span class="header-section-number">4.3</span> Жигд нийлэлт ба тасралтгүй байдал</h2>
+<p>Одоо бид жигд нийлэлт нь цэгэн нийлэлтээс хамаагүй дээр гэдгийг анх удаа харуулна. Ялангуяа тасралтгүй функцүүдийн жигд хязгаар тасралтгүй болохыг харуулна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 3.3.1 (Жигд хязгаар тасралтгүй байдлыг хадгална I)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функцүүдийн дараалал байг. Энэ дараалал өөр <span class="math inline">\(f : X \to Y\)</span> функц руу жигд нийлнэ гэж үзье. <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(X\)</span> дахь цэг байг. Хэрэв <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй бол хязгаар функц <span class="math inline">\(f\)</span> ч мөн <span class="math inline">\(x_0\)</span> дээр тасралтгүй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.3.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ нь шууд мөрдөлгөөтэй:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 3.3.2 (Жигд хязгаар тасралтгүй байдлыг хадгална II)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функцүүдийн дараалал байг. Энэ дараалал өөр <span class="math inline">\(f : X \to Y\)</span> функц руу жигд нийлнэ гэж үзье. Хэрэв <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(X\)</span> дээр тасралтгүй бол хязгаар функц <span class="math inline">\(f\)</span> ч мөн <span class="math inline">\(X\)</span> дээр тасралтгүй.</p>
+</div>
+</div>
+<p>Үүнийг Жишээ 3.2.4-тэй харьцуулах хэрэгтэй. Теорем 3.3.1-ийн бас нэг ашигтай хувилбар байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 3.3.3 (Хязгаар ба жигд хязгаарын солилцоо)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй, <span class="math inline">\(Y\)</span> бүрэн, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог байг. <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(E\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн функцүүдийн дараалал бөгөөд энэ нь <span class="math inline">\(E\)</span> дээр ямар нэг <span class="math inline">\(f : E \to Y\)</span> функц руу жигд нийлнэ гэж үзье. <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(E\)</span>-ийн наалдамхай цэг байг. Мөн <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\lim_{x\to x_0; x\in E} f^{(n)}(x)\)</span> хязгаар оршин байна гэж үзье. Тэгвэл <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x)\)</span> хязгаар ч мөн оршин байх ба энэ нь <span class="math inline">\((\lim_{x\to x_0; x\in E} f^{(n)}(x))_{n=1}^\infty\)</span> дарааллын хязгаартай тэнцүү; өөрөөр хэлбэл бид хязгааруудыг сольж болно: <span class="math display">\[\lim_{n\to\infty}\lim_{x\to x_0; x\in E} f^{(n)}(x) = \lim_{x\to x_0; x\in E}\lim_{n\to\infty} f^{(n)}(x).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.3.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Үүнийг Жишээ 3.2.5-тай харьцуулах хэрэгтэй. Эцэст нь эдгээр теоремуудын дарааллын хувилбар байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 3.3.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн тасралтгүй функцүүдийн дараалал бөгөөд энэ нь өөр <span class="math inline">\(f : X \to Y\)</span> функц руу жигд нийлнэ гэж үзье. <span class="math inline">\(x^{(n)}\)</span> нь <span class="math inline">\(X\)</span> дахь, ямар нэг <span class="math inline">\(x\)</span> хязгаар руу нийлэх цэгүүдийн дараалал байг. Тэгвэл <span class="math inline">\(f^{(n)}(x^{(n)})\)</span> нь <span class="math inline">\(Y\)</span> дэх <span class="math inline">\(f(x)\)</span> руу нийлнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.3.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Зааглагдсан функцүүдийн хувьд ижил төстэй үр дүн бий:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.3.5 (Зааглагдсан функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн <span class="math inline">\(f : X \to Y\)</span> функцийг, хэрэв <span class="math inline">\(f(X)\)</span> нь зааглагдсан олонлог, ө.х. бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(f(x) \in B_{(Y,d_Y)}(y_0,R)\)</span> байх <span class="math inline">\(Y\)</span> дэх <span class="math inline">\(B_{(Y,d_Y)}(y_0,R)\)</span> бөмбөлөг оршин байвал <strong>зааглагдсан</strong> гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 3.3.6 (Жигд хязгаар зааглагдсан байдлыг хадгална)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функцүүдийн дараалал бөгөөд өөр <span class="math inline">\(f : X \to Y\)</span> функц руу жигд нийлнэ гэж үзье. Хэрэв <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(X\)</span> дээр зааглагдсан бол хязгаар функц <span class="math inline">\(f\)</span> ч мөн <span class="math inline">\(X\)</span> дээр зааглагдсан.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.3.6-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.3.7.</strong> Дээрх өгүүлбэрүүд нэлээд үндэслэлтэй сонсогдож байгаа боловч зөвхөн жигд нийлэлт гэж үзсэн тохиолдолд л ажилладаг гэдгийг анхаарах хэрэгтэй; цэгэн нийлэлт хангалтгүй. (Дасгал 3.3.3, 3.3.5, 3.3.7-г үзнэ үү.)</p>
+</blockquote>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.3.1.</strong> Теорем 3.3.1-ийг батал. Таны баталгаа яагаад жигд нийлэлт шаардаж байгааг, мөн цэгэн нийлэлт яагаад хангалтгүй болохыг товч тайлбарла. (Зөвлөмж: 2.1.1-р тодорхойлолт дахь тасралтгүй байдлын “эпсилон-делта” тодорхойлолтыг ашиглах нь хамгийн хялбар. Дараах гурвалжны тэнцэтгэлгүй байдал хэрэгтэй байж магадгүй: <span class="math display">\[d_Y(f(x),f(x_0)) \le d_Y(f(x),f^{(n)}(x)) + d_Y(f^{(n)}(x),f^{(n)}(x_0)) + d_Y(f^{(n)}(x_0),f(x_0)).\]</span> Мөн <span class="math inline">\(\varepsilon\)</span>-ийг <span class="math inline">\(\varepsilon = \varepsilon/3 + \varepsilon/3 + \varepsilon/3\)</span> гэж хуваах шаардлагатай байж болно. Эцэст нь Теорем 3.3.1-ийг Өгүүлбэр 3.3.3-аас баталж болох боловч Теорем 3.3.1-ийг эхлээд батлах нь ойлголтын хувьд илүү хялбар байж магадгүй.)</li>
+<li><strong>Дасгал 3.3.2.</strong> Өгүүлбэр 3.3.3-ыг батал. (Зөвлөмж: энэ нь Теорем 3.3.1-тэй маш төстэй. Гэхдээ Теорем 3.3.1-ийг ашиглан Өгүүлбэр 3.3.3-ыг батлах боломжгүй; харин Өгүүлбэр 3.3.3-ыг ашиглан Теорем 3.3.1-ийг баталж болно.)</li>
+<li><strong>Дасгал 3.3.3.</strong> Өгүүлбэр 3.3.3-ыг Жишээ 1.2.8-тай харьцуул. Жишээ 1.2.8 дахь хязгаарын солилцоо яагаад худал өгүүлбэрт хүргэсэн, харин Өгүүлбэр 3.3.3 дахь хязгаарын солилцоо яагаад зөвтгөгддөг болохыг одоо тайлбарлаж чадах уу?</li>
+<li><strong>Дасгал 3.3.4.</strong> Өгүүлбэр 3.3.4-ийг батал. (Зөвлөмж: энэ нь дахин Теорем 3.3.1 ба Өгүүлбэр 3.3.3-тай төстэй боловч өгүүлбэрүүд нь бага зэрэг ялгаатай бөгөөд энэ үр дүнг нөгөө хоёр үр дүнгээс шууд гаргаж болохгүй.)</li>
+<li><strong>Дасгал 3.3.5.</strong> Өгүүлбэр 3.3.4 дэх “жигд нийлнэ” гэсэн хэллэгийг “цэгэн байдлаар нийлнэ” гэж сольвол өгүүлбэр бүтэлгүйтдэгийг харуулах жишээ өг. (Зөвлөмж: өмнө нь өгсөн зарим жишээ энд аль хэдийн тохирно.)</li>
+<li><strong>Дасгал 3.3.6.</strong> Өгүүлбэр 3.3.6-г батал. Энэ өгүүлбэр Дасгал 3.2.4-өөс хэрхэн ялгаатай вэ?</li>
+<li><strong>Дасгал 3.3.7.</strong> Өгүүлбэр 3.3.6 дахь “жигд нийлнэ” гэсэн хэллэгийг “цэгэн байдлаар нийлнэ” гэж сольвол өгүүлбэр бүтэлгүйтдэгийг харуулах жишээ өг. (Зөвлөмж: өмнө нь өгсөн зарим жишээ энд аль хэдийн тохирно.)</li>
+<li><strong>Дасгал 3.3.8.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй, эерэг бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f_n : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g_n : X \to \mathbf{R}\)</span> нь функцүүд байг. <span class="math inline">\((f_n)_{n=1}^\infty\)</span> нь өөр <span class="math inline">\(f : X \to \mathbf{R}\)</span> функц руу жигд нийлэх ба <span class="math inline">\((g_n)_{n=1}^\infty\)</span> нь өөр <span class="math inline">\(g : X \to \mathbf{R}\)</span> функц руу жигд нийлнэ гэж үзье. Мөн <span class="math inline">\((f_n)_{n=1}^\infty\)</span> ба <span class="math inline">\((g_n)_{n=1}^\infty\)</span> дарааллууд жигд зааглагдсан, ө.х. бүх <span class="math inline">\(n \ge 1\)</span> ба <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(|f_n(x)| \le M\)</span> ба <span class="math inline">\(|g_n(x)| \le M\)</span> байх <span class="math inline">\(M &gt; 0\)</span> оршин байна гэж үзье. <span class="math inline">\(f_n g_n : X \to \mathbf{R}\)</span> функцүүд <span class="math inline">\(fg : X \to \mathbf{R}\)</span> руу жигд нийлнэ гэдгийг батал.</li>
+</ul>
+</section>
+</section>
+<section id="жигд-нийлэлтийн-метрик" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="жигд-нийлэлтийн-метрик"><span class="header-section-number">4.4</span> Жигд нийлэлтийн метрик</h2>
+<p>Одоо бид энэ номд хамгийн багадаа дөрвөн, гадаад төрхөөрөө тусдаа мэт санагдах хязгаарын ойлголтыг боловсруулсан:</p>
+<ul>
+<li>(а) метрик огторгуй дахь цэгүүдийн дарааллын <span class="math inline">\(\lim_{n\to\infty} x^{(n)}\)</span> хязгаар (Тодорхойлолт 1.1.14; мөн 2.5.4-р тодорхойлолтыг үзнэ үү);</li>
+<li>(б) функцийн цэг дээрх <span class="math inline">\(\lim_{x\to x_0; x\in E} f(x)\)</span> хязгаарын утга (Тодорхойлолт 3.1.1);</li>
+<li>(в) функцүүдийн <span class="math inline">\(f^{(n)}\)</span>-ийн цэгэн хязгаар <span class="math inline">\(f\)</span> (Тодорхойлолт 3.2.1);</li>
+<li>(г) функцүүдийн <span class="math inline">\(f^{(n)}\)</span>-ийн жигд хязгаар <span class="math inline">\(f\)</span> (Тодорхойлолт 3.2.7).</li>
+</ul>
+<p>Энэ олон хязгаарын ойлголт нэлээд төвөгтэй санагдаж болно. Гэхдээ бид (г)-ийг (а)-ийн тусгай тохиолдол гэж үзэж болохыг ажигласнаар төвөгтэй байдлыг бага зэрэг бууруулж болно; гэхдээ ингэхдээ бид одоо цэгүүдийн оронд функцүүдтэй ажиллаж байгаа тул нийлэлт нь <span class="math inline">\(X\)</span> эсвэл <span class="math inline">\(Y\)</span> дээр биш, харин <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн функцүүдийн огторгуй гэсэн шинэ огторгуйд явагдана.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.4.1.</strong> Хэрэв хүн метрик огторгуйн оронд топологийн огторгуйд ажиллахыг хүсвэл (а)-г (б)-ийн тусгай тохиолдол гэж үзэж болно (Дасгал 3.1.4-ийг үзнэ үү), (в) нь мөн (а)-ийн тусгай тохиолдол (Дасгал 3.4.4-ийг үзнэ үү). Иймд топологийн огторгуй дахь нийлэлтийн ойлголтыг ашиглан бидний өнөөг хүртэл тааралдсан бүх хязгаарын ойлголтыг нэгтгэж болно.</p>
+</blockquote>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.4.2 (Зааглагдсан функцүүдийн метрик огторгуй)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй байг. <span class="math inline">\(B(X \to Y)\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн зааглагдсан функцүүдийн огторгуйг тэмдэглэе: <span class="math display">\[B(X \to Y) := \{f : f : X \to Y \text{ нь зааглагдсан функц}\}.\]</span> Хэрэв <span class="math inline">\(X\)</span> хоосон биш бол <span class="math inline">\(d_\infty : B(X \to Y) \times B(X \to Y) \to [0,+\infty)\)</span> метрикийг <span class="math display">\[d_\infty(f,g) := \sup_{x\in X} d_Y(f(x),g(x)) = \sup\{d_Y(f(x),g(x)) : x \in X\}\]</span> гэж тодорхойлно. Энэ метрикийг заримдаа <strong>жигд метрик</strong>, <strong>супремум нормын метрик</strong> эсвэл <strong><span class="math inline">\(L^\infty\)</span> метрик</strong> гэдэг. Бид мөн <span class="math inline">\(d_{B(X\to Y)}\)</span>-ийг <span class="math inline">\(d_\infty\)</span>-ийн ижил утгатай тэмдэглэгээ болгон ашиглана. Хэрэв <span class="math inline">\(X\)</span> хоосон бол оронд нь <span class="math inline">\(d_\infty(f,g) = 0\)</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p><span class="math inline">\(d_\infty(f,g)\)</span> зай нь <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(X\)</span> дээр зааглагдсан гэж үзсэн тул үргэлж төгсгөлөг байдаг гэдгийг анхаар.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.4.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X := [0,1]\)</span>, <span class="math inline">\(Y = \mathbf{R}\)</span> байг. <span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> ба <span class="math inline">\(g : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := 2x\)</span>, <span class="math inline">\(g(x) := 3x\)</span> функцүүд байг. Тэгвэл <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> хоёулаа зааглагдсан функцүүд тул <span class="math inline">\(B([0,1] \to \mathbf{R})\)</span>-д орно. Тэдгээрийн хоорондын зай нь <span class="math display">\[d_\infty(f,g) = \sup_{x\in[0,1]}|2x - 3x| = \sup_{x\in[0,1]}|x| = 1.\]</span></p>
+</div>
+</div>
+<p>Энэ огторгуй метрик огторгуй болох нь харагдаж байна (Дасгал 3.4.1). Энэ метрик дэх нийлэлт нь жигд нийлэлттэй яг ижил болох нь харагдаж байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 3.4.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй байг. <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(B(X \to Y)\)</span> дахь функцүүдийн дараалал, <span class="math inline">\(f\)</span> нь <span class="math inline">\(B(X \to Y)\)</span> дахь өөр функц байг. Тэгвэл <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(d_{B(X\to Y)}\)</span> метрикд <span class="math inline">\(f\)</span> руу нийлэх нь <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(f\)</span> руу жигд нийлэхтэй зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.4.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо <span class="math inline">\(C(X \to Y)\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн зааглагдсан тасралтгүй функцүүдийн огторгуй байг: <span class="math display">\[C(X \to Y) := \{f \in B(X \to Y) : f \text{ тасралтгүй}\}.\]</span></p>
+<p>Энэ <span class="math inline">\(C(X \to Y)\)</span> олонлог нь <span class="math inline">\(B(X \to Y)\)</span>-ийн дэд олонлог гэдэг нь тодорхой. Мөрдөлгөө 3.3.2 нь энэ <span class="math inline">\(C(X \to Y)\)</span> огторгуй <span class="math inline">\(B(X \to Y)\)</span>-д битүү (яагаад?) гэдгийг баталж байна. Үнэндээ бид үүнээс илүү их зүйл хэлж чадна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 3.4.5 (Тасралтгүй функцүүдийн огторгуй бүрэн)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> нь метрик огторгуй, <span class="math inline">\((Y,d_Y)\)</span> нь бүрэн метрик огторгуй байг. <span class="math inline">\((C(X \to Y), d_{B(X\to Y)}|_{C(X\to Y)\times C(X\to Y)})\)</span> огторгуй нь <span class="math inline">\((B(X \to Y),d_{B(X\to Y)})\)</span>-ийн бүрэн дэд огторгуй. Өөрөөр хэлбэл, <span class="math inline">\(C(X \to Y)\)</span> дахь Коши функцүүдийн дараалал бүр <span class="math inline">\(C(X \to Y)\)</span> дахь функц руу нийлнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.4.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-3">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.4.1.</strong> <span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй байг. 3.4.2-р тодорхойлолтод тодорхойлсон <span class="math inline">\(B(X \to Y)\)</span> огторгуй нь <span class="math inline">\(d_{B(X\to Y)}\)</span> метриктэйгээр үнэхээр метрик огторгуй гэдгийг харуул.</li>
+<li><strong>Дасгал 3.4.2.</strong> Өгүүлбэр 3.4.4-ийг батал.</li>
+<li><strong>Дасгал 3.4.3.</strong> Теорем 3.4.5-ыг батал. (Зөвлөмж: энэ нь Теорем 3.3.1-ийн баталгаатай төстэй боловч яг ижил биш.)</li>
+<li><strong>Дасгал 3.4.4.</strong> <span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй, <span class="math inline">\(Y^X := \{f : f : X \to Y\}\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн бүх функцүүдийн огторгуй байг (Аксиом 3.11-тэй харьцуул). <span class="math inline">\(x_0 \in X\)</span> ба <span class="math inline">\(Y\)</span> дэх нээлттэй <span class="math inline">\(V\)</span> олонлог байг. <span class="math inline">\(V^{(x_0)} \subseteq Y^X\)</span> нь <span class="math display">\[V^{(x_0)} := \{f \in Y^X : f(x_0) \in V\}\]</span> олонлог байг. Хэрэв <span class="math inline">\(E\)</span> нь <span class="math inline">\(Y^X\)</span>-ийн дэд олонлог бол <span class="math inline">\(E\)</span>-ийг, <span class="math inline">\(f \in E\)</span> бүрийн хувьд <span class="math inline">\(f \in V_1^{(x_1)} \cap \cdots \cap V_n^{(x_n)} \subseteq E\)</span> байх <span class="math inline">\(X\)</span> дэх <span class="math inline">\(x_1,\ldots,x_n\)</span> цэгүүд ба <span class="math inline">\(Y\)</span> дэх <span class="math inline">\(V_1,\ldots,V_n\)</span> нээлттэй олонлогууд оршин байвал <strong>нээлттэй</strong> гэнэ. (а) Хэрэв <span class="math inline">\(\mathcal{F}\)</span> нь <span class="math inline">\(Y^X\)</span> дахь нээлттэй олонлогуудын цуглуулга бол <span class="math inline">\((Y^X,\mathcal{F})\)</span> нь топологийн огторгуй гэдгийг харуул. (б) Натурал <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f^{(n)} : X \to Y\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(Y\)</span> руу чиглэсэн функц, <span class="math inline">\(f : X \to Y\)</span> нь өөр функц байг. <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(\mathcal{F}\)</span> топологид <span class="math inline">\(f\)</span> руу нийлэх (2.5.4-р тодорхойлолтын утгаар) нь <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлэхтэй (3.2.1-р тодорхойлолтын утгаар) зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул. <span class="math inline">\(\mathcal{F}\)</span> топологийг ойлгомжтой шалтгаанаар <strong>цэгэн нийлэлтийн топологи</strong> гэдэг; үүнийг <strong>үржвэрийн топологи</strong> гэж ч нэрлэдэг. Энэ нь цэгэн нийлэлтийн ойлголтыг топологийн огторгуй дахь нийлэлтийн илүү ерөнхий ойлголтын тусгай тохиолдол гэж үзэж болохыг харуулна.</li>
+</ul>
+</section>
+</section>
+<section id="функцийн-цуваа-вейерштрассын-m-шалгуур" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="функцийн-цуваа-вейерштрассын-m-шалгуур"><span class="header-section-number">4.5</span> Функцийн цуваа; Вейерштрассын <span class="math inline">\(M\)</span>-шалгуур</h2>
+<p>Функцүүдийн дарааллын тухай ярьсны дараа одоо функцүүдийн хязгааргүй цуваа <span class="math inline">\(\sum_{n=1}^\infty f_n\)</span>-ийн тухай ярина. Одоо бид анхаарлаа <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас бодит шулуун <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн <span class="math inline">\(f : X \to \mathbf{R}\)</span> функцүүдэд хязгаарлана (мэдээж <span class="math inline">\(\mathbf{R}\)</span>-д стандарт метрик өгнө); учир нь бид хоёр бодит тоог хэрхэн нэмэхийг мэддэг боловч ерөнхий метрик огторгуй <span class="math inline">\(Y\)</span> дахь хоёр цэгийг хэрхэн нэмэхийг заавал мэддэггүй. Кодомен нь <span class="math inline">\(\mathbf{R}\)</span> байх функцүүдийг заримдаа <strong>бодит утгатай функцүүд</strong> гэдэг.</p>
+<p>Мэдээж төгсгөлөг нийлбэр хийхэд хялбар: <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн <span class="math inline">\(f^{(1)},\ldots,f^{(N)}\)</span> функцүүдийн дурын төгсгөлөг цуглуулга өгөгдвөл бид <span class="math inline">\(\sum_{i=1}^N f^{(i)} : X \to \mathbf{R}\)</span> төгсгөлөг нийлбэрийг <span class="math display">\[\left(\sum_{i=1}^{N} f^{(i)}\right)(x) := \sum_{i=1}^{N} f^{(i)}(x)\]</span> гэж тодорхойлж болно.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.5.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f^{(1)} : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(1)}(x) := x\)</span> функц, <span class="math inline">\(f^{(2)} : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(2)}(x) := x^2\)</span> функц, <span class="math inline">\(f^{(3)} : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(3)}(x) := x^3\)</span> функц бол <span class="math inline">\(f := \sum_{i=1}^3 f^{(i)}\)</span> нь <span class="math inline">\(f(x) := x + x^2 + x^3\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> функц болно.</p>
+</div>
+</div>
+<p>Зааглагдсан функцүүдийн төгсгөлөг нийлбэр зааглагдсан, тасралтгүй функцүүдийн төгсгөлөг нийлбэр тасралтгүй гэдгийг харуулахад хялбар (Дасгал 3.5.1).</p>
+<p>Одоо хязгааргүй цуваа нэмье.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.5.2 (Хязгааргүй цуваа)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> нь метрик огторгуй байг. <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн функцүүдийн дараалал, <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span>-ээс <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн өөр функц байг. Хэрэв <span class="math inline">\(N \to \infty\)</span> үед <span class="math inline">\(\sum_{n=1}^N f^{(n)}\)</span> хэсэгчилсэн нийлбэрүүд <span class="math inline">\(X\)</span> дээр <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлдэг бол бид <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> хязгааргүй цуваа <span class="math inline">\(f\)</span> руу <strong>цэгэн байдлаар нийлнэ</strong> гэж хэлэх ба <span class="math inline">\(f = \sum_{n=1}^\infty f^{(n)}\)</span> гэж бичнэ. Хэрэв <span class="math inline">\(N \to \infty\)</span> үед <span class="math inline">\(\sum_{n=1}^N f^{(n)}\)</span> хэсэгчилсэн нийлбэрүүд <span class="math inline">\(X\)</span> дээр <span class="math inline">\(f\)</span> руу жигд нийлдэг бол <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> хязгааргүй цуваа <span class="math inline">\(f\)</span> руу <strong>жигд нийлнэ</strong> гэж хэлэх ба мөн <span class="math inline">\(f = \sum_{n=1}^\infty f^{(n)}\)</span> гэж бичнэ. (Иймд <span class="math inline">\(f = \sum_{n=1}^\infty f^{(n)}\)</span> гэсэн илэрхийллийг харах үед энэ хязгааргүй цуваа ямар утгаар нийлж байгааг контекстээс харах хэрэгтэй.)</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.5.3.</strong> <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> цуваа <span class="math inline">\(X\)</span> дээр <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлэх нь <span class="math inline">\(x \in X\)</span> бүрийн хувьд <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}(x)\)</span> нь <span class="math inline">\(f(x)\)</span> руу нийлэхтэй зайлшгүй бөгөөд хүрэлцээтэй. (Иймд хэрэв <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> нь <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлэхгүй бол энэ нь цэгэн байдлаар сарнина гэсэн үг биш; зарим <span class="math inline">\(x\)</span> цэг дээр нийлж, бусад <span class="math inline">\(x\)</span> цэг дээр сарниж болно.)</p>
+</blockquote>
+<p>Хэрэв <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> цуваа <span class="math inline">\(f\)</span> руу жигд нийлдэг бол мөн <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлдэг; харин эсрэгээрээ үнэн биш, дараах жишээ үүнийг харуулна.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.5.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f^{(n)} : (-1,1) \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(n)}(x) := x^n\)</span> функцүүдийн дараалал байг. Тэгвэл <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> нь <span class="math inline">\(x/(1-x)\)</span> функц руу цэгэн байдлаар нийлэх боловч жигд нийлэхгүй (Дасгал 3.2.2 ба Жишээ 3.5.8-ыг үзнэ үү).</p>
+</div>
+</div>
+<p><span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> цуваа нийлэх эсэх нь үргэлж тодорхой байдаггүй. Гэхдээ жигд нийлэлтийг шалгах ядаж нэг шалгуур өгдөг маш хэрэгтэй тест байна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.5.5 (Супремум норм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь зааглагдсан бодит утгатай функц, <span class="math inline">\(X\)</span> хоосон биш бол <span class="math inline">\(f\)</span>-ийн <strong>супремум норм</strong> <span class="math inline">\(\|f\|_\infty\)</span>-ийг <span class="math display">\[\|f\|_\infty := \sup\{|f(x)| : x \in X\}\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Өөрөөр хэлбэл, <span class="math inline">\(\|f\|_\infty = d_\infty(f,0)\)</span>; энд <span class="math inline">\(0 : X \to \mathbf{R}\)</span> нь <span class="math inline">\(0(x) := 0\)</span> тэг функц, <span class="math inline">\(d_\infty\)</span> нь 3.4.2-р тодорхойлолтод тодорхойлогдсон. (Энэ яагаад ийм вэ?) Хэрэв <span class="math inline">\(X\)</span> хоосон бол оронд нь <span class="math inline">\(\|f\|_\infty := 0\)</span> гэж тодорхойлно.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.5.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Иймд жишээлбэл <span class="math inline">\(f : (-2,1) \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := 2x\)</span> функц бол <span class="math inline">\(\|f\|_\infty = \sup\{|2x| : x \in (-2,1)\} = 4\)</span> (яагаад?). <span class="math inline">\(f\)</span> зааглагдсан үед <span class="math inline">\(\|f\|_\infty\)</span> үргэлж сөрөг бус бодит тоо байна.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 3.5.7 (Вейерштрассын <span class="math inline">\(M\)</span>-шалгуур)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\(X\)</span> дээрх зааглагдсан бодит утгатай тасралтгүй функцүүдийн дараалал бөгөөд <span class="math inline">\(\sum_{n=1}^\infty \|f^{(n)}\|_\infty\)</span> цуваа нийлдэг гэж үзье. (Энэ нь функцүүдийн бус, энгийн бодит тоонуудын цуваа гэдгийг анхаар.) Тэгвэл <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> цуваа <span class="math inline">\(X\)</span> дээр ямар нэг <span class="math inline">\(f\)</span> функц руу жигд нийлэх ба тэр <span class="math inline">\(f\)</span> функц ч мөн тасралтгүй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.5.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Вейерштрассын <span class="math inline">\(M\)</span>-шалгуурыг товчхон хэлбэл: супремум нормуудын абсолют нийлэлт нь функцүүдийн жигд нийлэлтийг импликацилагна.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.5.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0 &lt; r &lt; 1\)</span> нь бодит тоо, <span class="math inline">\(f^{(n)} : [-r,r] \to \mathbf{R}\)</span> нь <span class="math inline">\(f^{(n)}(x) := x^n\)</span> функцүүдийн цуваа байг. Тэгвэл <span class="math inline">\(f^{(n)}\)</span> бүр тасралтгүй ба зааглагдсан, мөн <span class="math inline">\(\|f^{(n)}\|_\infty = r^n\)</span> (яагаад?). <span class="math inline">\(\sum_{n=1}^\infty r^n\)</span> цуваа абсолют нийлдэг тул (жишээлбэл, язгуурын шалгуураар; Analysis I-ийн Теорем 7.5.1-ийг үзнэ үү) <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> нь <span class="math inline">\([-r,r]\)</span> дээр ямар нэг тасралтгүй функц руу жигд нийлнэ; Дасгал 3.2.2(в)-өөс харвал энэ функц нь үнэндээ <span class="math inline">\(f(x) := x/(1-x)\)</span> гэж тодорхойлогдсон <span class="math inline">\(f : [-r,r] \to \mathbf{R}\)</span> функц байх ёстой. Өөрөөр хэлбэл, <span class="math inline">\(\sum_{n=1}^\infty x^n\)</span> цуваа <span class="math inline">\((-1,1)\)</span> дээр цэгэн байдлаар нийлдэг боловч жигд нийлдэггүй, харин дурын <span class="math inline">\(0 &lt; r &lt; 1\)</span>-ийн хувьд <span class="math inline">\([-r,r]\)</span> жижиг завсар дээр жигд нийлдэг.</p>
+</div>
+</div>
+<p>Вейерштрассын <span class="math inline">\(M\)</span>-шалгуур нь дараагийн бүлэгт тааралдах <strong>зэрэгт цуваа</strong>-тай холбоотой үед ялангуяа хэрэгтэй.</p>
+<section id="дасгалууд-4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-4">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.5.1.</strong> <span class="math inline">\(f^{(1)},\ldots,f^{(N)}\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн зааглагдсан функцүүдийн төгсгөлөг дараалал байг. <span class="math inline">\(\sum_{i=1}^N f^{(i)}\)</span> ч мөн зааглагдсан гэдгийг харуул. “Зааглагдсан” гэсэн үгийг “тасралтгүй” гэж сольсон үед ижил төстэй мэдэгдэл бат. “Тасралтгүй” гэсэн үгийг “жигд тасралтгүй” гэж сольвол яах вэ?</li>
+<li><strong>Дасгал 3.5.2.</strong> Теорем 3.5.7-г батал. (Зөвлөмж: эхлээд <span class="math inline">\(\sum_{i=1}^N f^{(i)}\)</span> дараалал нь <span class="math inline">\(C(X \to \mathbf{R})\)</span> дахь Коши дараалал гэдгийг харуул. Дараа нь Теорем 3.4.5-ыг ашигла.)</li>
+</ul>
+</section>
+</section>
+<section id="жигд-нийлэлт-ба-интегралчлал" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="жигд-нийлэлт-ба-интегралчлал"><span class="header-section-number">4.6</span> Жигд нийлэлт ба интегралчлал</h2>
+<p>Одоо бид жигд нийлэлтийг Риманы интегралчлалтай (11-р бүлэгт хэлэлцсэн) холбож, жигд хязгаарыг интегралтай аюулгүйгээр сольж болохыг харуулна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 3.6.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\([a,b]\)</span> нь завсар, <span class="math inline">\(n \ge 1\)</span> бүхэл бүрийн хувьд <span class="math inline">\(f^{(n)} : [a,b] \to \mathbf{R}\)</span> нь Риман интегралчлагдах функц байг. <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\([a,b]\)</span> дээр ямар нэг <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> функц руу жигд нийлнэ гэж үзье. Тэгвэл <span class="math inline">\(f\)</span> ч мөн Риман интегралчлагдах ба <span class="math display">\[\lim_{n\to\infty}\int_{[a,b]} f^{(n)} = \int_{[a,b]} f.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд <span class="math inline">\(f\)</span> нь <span class="math inline">\([a,b]\)</span> дээр Риман интегралчлагдахыг харуулъя. Энэ нь <span class="math inline">\(f\)</span>-ийн дээд ба доод Риманы интегралууд давхцаж байгааг харуулахтай ижил: <span class="math inline">\(\underline{\int}_{[a,b]} f = \overline{\int}_{[a,b]} f\)</span>.</p>
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> байг. <span class="math inline">\(f^{(n)}\)</span> нь <span class="math inline">\(f\)</span> руу жигд нийлдэг тул бүх <span class="math inline">\(n &gt; N\)</span> ба <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(|f^{(n)}(x) - f(x)| &lt; \varepsilon\)</span> байх <span class="math inline">\(N &gt; 0\)</span> оршин байна. Ялангуяа бүх <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math display">\[f^{(n)}(x) - \varepsilon &lt; f(x) &lt; f^{(n)}(x) + \varepsilon\]</span> байна. Үүнийг <span class="math inline">\([a,b]\)</span> дээр интегралчлавал <span class="math display">\[\underline{\int}_{[a,b]}(f^{(n)}-\varepsilon) \le \underline{\int}_{[a,b]} f \le \overline{\int}_{[a,b]} f \le \overline{\int}_{[a,b]}(f^{(n)}+\varepsilon).\]</span> <span class="math inline">\(f^{(n)}\)</span> нь Риман интегралчлагдах гэж үзсэн тул <span class="math display">\[\left(\int_{[a,b]} f^{(n)}\right) - \varepsilon(b-a) \le \underline{\int}_{[a,b]} f \le \overline{\int}_{[a,b]} f \le \left(\int_{[a,b]} f^{(n)}\right) + \varepsilon(b-a)\]</span> гэдгийг харна. Ялангуяа <span class="math display">\[0 \le \overline{\int}_{[a,b]} f - \underline{\int}_{[a,b]} f \le 2\varepsilon(b-a).\]</span> Энэ нь <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд үнэн тул <span class="math inline">\(\underline{\int}_{[a,b]} f = \overline{\int}_{[a,b]} f\)</span> гэж гарна; энэ нь хүссэн үр дүн.</p>
+<p>Дээрх үндэслэл нь <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math display">\[\left|\int_{[a,b]} f^{(n)} - \int_{[a,b]} f\right| \le \varepsilon(b-a)\]</span> байх <span class="math inline">\(N &gt; 0\)</span> оршин байна гэдгийг ч харуулж байна.</p>
+<p>Бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд энэ нь үнэн. <span class="math inline">\(\varepsilon\)</span> нь дурын тул <span class="math inline">\(\int_{[a,b]} f^{(n)}\)</span> нь <span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(\int_{[a,b]} f\)</span> руу нийлнэ; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Теорем 3.6.1-ийг дахин хэлбэл: бид хязгаар ба интегралыг (компакт <span class="math inline">\([a,b]\)</span> завсар дээр) сольж болно, <span class="math display">\[\lim_{n\to\infty}\int_{[a,b]} f^{(n)} = \int_{[a,b]}\lim_{n\to\infty} f^{(n)},\]</span> хэрэв нийлэлт жигд бол. Үүнийг Жишээ 1.2.9 ба 3.2.5-тай харьцуулах хэрэгтэй.</p>
+<p>Энэ теоремын цувааны аналог байна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 3.6.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\([a,b]\)</span> нь завсар, <span class="math inline">\((f^{(n)})_{n=1}^\infty\)</span> нь <span class="math inline">\([a,b]\)</span> дээрх Риман интегралчлагдах функцүүдийн дараалал бөгөөд <span class="math inline">\(\sum_{n=1}^\infty f^{(n)}\)</span> цуваа жигд нийлдэг гэж үзье. Тэгвэл <span class="math display">\[\sum_{n=1}^{\infty}\int_{[a,b]} f^{(n)} = \int_{[a,b]}\sum_{n=1}^{\infty} f^{(n)}.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.6.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ мөрдөлгөө нь Вейерштрассын <span class="math inline">\(M\)</span>-шалгууртай (Теорем 3.5.7) хослуулахад ялангуяа сайн ажилладаг:</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.6.3 (Албан бус)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Analysis I-ийн Лемма 7.3.3-аас бид геометр цувааны ижилтгэл <span class="math display">\[\sum_{n=1}^{\infty} x^n = \frac{x}{1-x}\]</span> -ийг <span class="math inline">\(x \in (-1,1)\)</span>-ийн хувьд авна; нийлэлт нь дурын <span class="math inline">\(0 &lt; r &lt; 1\)</span>-ийн хувьд <span class="math inline">\([-r,r]\)</span> дээр (Вейерштрассын <span class="math inline">\(M\)</span>-шалгуураар) жигд байна. Хоёр талд 1-ийг нэмбэл <span class="math display">\[\sum_{n=0}^{\infty} x^n = \frac{1}{1-x}\]</span> болох ба нийлэлт дахин жигд байна. Иймд бид <span class="math inline">\([0,r]\)</span> дээр интегралчилж, Мөрдөлгөө 3.6.2-ыг ашиглан <span class="math display">\[\sum_{n=0}^{\infty}\int_{[0,r]} x^n\,dx = \int_{[0,r]}\frac{1}{1-x}\,dx\]</span> гэж авна. Зүүн гар тал нь <span class="math inline">\(\sum_{n=0}^\infty r^{n+1}/(n+1)\)</span>. Хэрэв бид логарифмын хэрэглээг одоохондоо хүлээн авбал (энэ хэрэглээг 4.5-р хэсэгт зөвтгөнө) <span class="math inline">\(1/(1-x)\)</span>-ийн эсрэг уламжлал нь <span class="math inline">\(-\log(1-x)\)</span>, тиймээс баруун гар тал нь <span class="math inline">\(-\log(1-r)\)</span> болно. Ийнхүү бид <span class="math display">\[\sum_{n=0}^{\infty}\frac{r^{n+1}}{n+1} = -\log(1-r)\]</span> томьёог авна.</p>
+</div>
+</div>
+<section id="дасгалууд-5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-5">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.6.1.</strong> Теорем 3.6.1-ийг ашиглан Мөрдөлгөө 3.6.2-ыг батал.</li>
+</ul>
+</section>
+</section>
+<section id="жигд-нийлэлт-ба-уламжлал" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="жигд-нийлэлт-ба-уламжлал"><span class="header-section-number">4.7</span> Жигд нийлэлт ба уламжлал</h2>
+<p>Бид жигд нийлэлт тасралтгүй байдал, хязгаар, интегралтай хэрхэн сайн харилцдагийг аль хэдийн харсан. Одоо энэ нь уламжлалтай хэрхэн харилцдагийг судлая.</p>
+<p>Бидний асууж болох эхний асуулт: хэрэв <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(f\)</span> руу жигд нийлэх ба <span class="math inline">\(f_n\)</span> функцүүд ялгагдах бол энэ нь <span class="math inline">\(f\)</span> ч мөн ялгагдах гэсэн үг үү? Мөн <span class="math inline">\(f_n'\)</span> нь <span class="math inline">\(f'\)</span> руу нийлэх үү?</p>
+<p>Хоёр дахь асуултын хариулт харамсалтай нь “үгүй”. Эсрэг жишээ үзүүлэхийн тулд бид тригонометрийн функцүүдийн зарим үндсэн баримтыг баталгаагүйгээр ашиглана (бид үүнийг 4.7-р хэсэгт хатуу болгоно). <span class="math inline">\(f_n : [0,2\pi] \to \mathbf{R}\)</span> нь <span class="math inline">\(f_n(x) := n^{-1/2}\sin(nx)\)</span> гэж тодорхойлогдсон функцүүд, <span class="math inline">\(f : [0,2\pi] \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := 0\)</span> тэг функц байг. Тэгвэл <span class="math inline">\(\sin\)</span> нь <span class="math inline">\(-1\)</span> ба <span class="math inline">\(1\)</span>-ийн хооронд утга авдаг тул <span class="math inline">\(d_\infty(f_n,f) \le n^{-1/2}\)</span>; энд бид 3.4.2-р тодорхойлолтод оруулсан <span class="math inline">\(d_\infty(f,g) := \sup_{x\in[0,2\pi]}|f(x)-g(x)|\)</span> жигд метрикийг ашиглаж байна. <span class="math inline">\(n^{-1/2}\)</span> нь <span class="math inline">\(0\)</span> руу нийлдэг тул шахалтын шалгуураар <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(f\)</span> руу жигд нийлнэ. Нөгөө талаас, <span class="math inline">\(f_n'(x) = n^{1/2}\cos(nx)\)</span>, ялангуяа <span class="math inline">\(|f_n'(0) - f'(0)| = n^{1/2}\)</span>. Иймд <span class="math inline">\(f_n'\)</span> нь <span class="math inline">\(f'\)</span> руу цэгэн байдлаар нийлэхгүй, улмаар жигд ч нийлэхгүй. Ялангуяа <span class="math display">\[\frac{d}{dx}\lim_{n\to\infty} f_n(x) \ne \lim_{n\to\infty}\frac{d}{dx} f_n(x).\]</span></p>
+<p>Эхний асуултын хариулт ч мөн “үгүй”. Жишээ нь <span class="math inline">\(f_n : [-1,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(f_n(x) := \sqrt{\frac{1}{n} + x^2}\)</span> гэж тодорхойлогдсон функцүүдийн дараалал байг. Эдгээр функц ялгагдах (яагаад?). Мөн <span class="math display">\[|x| \le f_n(x) \le |x| + \frac{1}{n}\]</span> гэдгийг амархан шалгаж болно (бүх <span class="math inline">\(x \in [-1,1]\)</span>-ийн хувьд; яагаад? хоёр талыг квадрат болго), улмаар шахалтын шалгуураар <span class="math inline">\(f_n\)</span> нь абсолют утгын <span class="math inline">\(f(x) := |x|\)</span> функц руу жигд нийлнэ. Гэхдээ энэ функц <span class="math inline">\(0\)</span> дээр ялгагдахгүй (яагаад?). Иймд ялгагдах функцүүдийн жигд хязгаар заавал ялгагдах байх албагүй. (Жишээ 1.2.10-ыг ч үзнэ үү.)</p>
+<p>Товчхон хэлбэл, <span class="math inline">\(f_n\)</span> функцүүдийн жигд нийлэлт нь <span class="math inline">\(f_n'\)</span> уламжлалуудын нийлэлтийн тухай юу ч хэлэхгүй. Харин эсрэг нь үнэн, хэрэв <span class="math inline">\(f_n\)</span> ядаж нэг цэг дээр нийлдэг бол:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 3.7.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\([a,b]\)</span> нь завсар, <span class="math inline">\(n \ge 1\)</span> бүхэл бүрийн хувьд <span class="math inline">\(f_n : [a,b] \to \mathbf{R}\)</span> нь ялгагдах функц бөгөөд түүний <span class="math inline">\(f_n' : [a,b] \to \mathbf{R}\)</span> уламжлал тасралтгүй байг. <span class="math inline">\(f_n'\)</span> уламжлалууд ямар нэг <span class="math inline">\(g : [a,b] \to \mathbf{R}\)</span> функц руу жигд нийлнэ гэж үзье. Мөн <span class="math inline">\(\lim_{n\to\infty} f_n(x_0)\)</span> хязгаар оршин байх <span class="math inline">\(x_0\)</span> цэг оршин байна гэж үзье. Тэгвэл <span class="math inline">\(f_n\)</span> функцүүд ялгагдах <span class="math inline">\(f\)</span> функц руу жигд нийлэх ба <span class="math inline">\(f\)</span>-ийн уламжлал <span class="math inline">\(g\)</span>-тэй тэнцүү.</p>
+</div>
+</div>
+<p>Албан бус хэлбэрээр дээрх теорем нь: хэрэв <span class="math inline">\(f_n'\)</span> жигд нийлэх ба ямар нэг <span class="math inline">\(x_0\)</span>-ийн хувьд <span class="math inline">\(f_n(x_0)\)</span> нийлдэг бол <span class="math inline">\(f_n\)</span> ч мөн жигд нийлэх ба <span class="math inline">\(\frac{d}{dx}\lim_{n\to\infty} f_n(x) = \lim_{n\to\infty}\frac{d}{dx} f_n(x)\)</span>.</p>
+<p><strong>Баталгаа.</strong> Бид энд баталгааны зөвхөн эхлэлийг өгнө; үлдсэн хэсэг нь дасгал (Дасгал 3.7.1). <span class="math inline">\(f_n'\)</span> тасралтгүй тул интегралын үндсэн теоремоор (Теорем 11.9.4) <span class="math display">\[f_n(x) - f_n(x_0) = \int_{[x_0,x]} f_n'\]</span> (<span class="math inline">\(x \in [x_0,b]\)</span> үед), мөн <span class="math display">\[f_n(x) - f_n(x_0) = -\int_{[x,x_0]} f_n'\]</span> (<span class="math inline">\(x \in [a,x_0]\)</span> үед) байна. <span class="math inline">\(L\)</span> нь <span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(f_n(x_0)\)</span>-ийн хязгаар байг: <span class="math display">\[L := \lim_{n\to\infty} f_n(x_0).\]</span> Таамаглалаар <span class="math inline">\(L\)</span> оршин байна. Одоо <span class="math inline">\(f_n'\)</span> бүр <span class="math inline">\([a,b]\)</span> дээр тасралтгүй бөгөөд <span class="math inline">\(f_n'\)</span> нь <span class="math inline">\(g\)</span> руу жигд нийлдэг тул Мөрдөлгөө 3.3.2-оор <span class="math inline">\(g\)</span> ч мөн тасралтгүй. Одоо <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> функцийг <span class="math display">\[f(x) := L - \int_{[a,x_0]} g + \int_{[a,x]} g\]</span> гэж тодорхойлъё. Баталгааг дуусгахын тулд <span class="math inline">\(f_n\)</span> нь <span class="math inline">\(f\)</span> руу жигд нийлэх ба <span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span> уламжлалтай ялгагдахыг харуулах ёстой; үүнийг Дасгал 3.7.1-д хийнэ. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.7.2.</strong> Теорем 3.7.1 нь <span class="math inline">\(f_n'\)</span> функцүүд тасралтгүй байхыг шаардаагүй үед ч үнэн болох нь харагдаж байна; гэхдээ баталгаа нь илүү хэцүү; Дасгал 3.7.2-ыг үзнэ үү.</p>
+</blockquote>
+<p>Энэ теоремыг Вейерштрассын <span class="math inline">\(M\)</span>-шалгууртай нэгтгэвэл:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 3.7.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\([a,b]\)</span> нь завсар, <span class="math inline">\(n \ge 1\)</span> бүхэл бүрийн хувьд <span class="math inline">\(f_n : [a,b] \to \mathbf{R}\)</span> нь ялгагдах функц бөгөөд түүний <span class="math inline">\(f_n' : [a,b] \to \mathbf{R}\)</span> уламжлал тасралтгүй байг. <span class="math inline">\(\sum_{n=1}^\infty \|f_n'\|_\infty\)</span> цуваа абсолют нийлдэг гэж үзье; энд <span class="math display">\[\|f_n'\|_\infty := \sup_{x\in[a,b]}|f_n'(x)|\]</span> нь 3.5.5-р тодорхойлолтод тодорхойлсон <span class="math inline">\(f_n'\)</span>-ийн супремум норм. Мөн ямар нэг <span class="math inline">\(x_0 \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(\sum_{n=1}^\infty f_n(x_0)\)</span> цуваа нийлдэг гэж үзье. Тэгвэл <span class="math inline">\(\sum_{n=1}^\infty f_n\)</span> цуваа <span class="math inline">\([a,b]\)</span> дээр ялгагдах функц руу жигд нийлэх ба үнэндээ бүх <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math display">\[\frac{d}{dx}\sum_{n=1}^{\infty} f_n(x) = \sum_{n=1}^{\infty}\frac{d}{dx} f_n(x).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.7.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид хаа сайгүй тасралтгүй боловч хаана ч ялгагдахгүй функцийн жишээг өгөхөөр зогсоно (энэ тодорхой жишээг Вейерштрасс нээсэн). Дахин хэлэхэд, бид тригонометрийн функцүүдийн мэдлэгийг урьдчилан үзэх бөгөөд үүнийг 4.7-р хэсэгт хатуу авч үзнэ.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.7.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math display">\[f(x) := \sum_{n=1}^{\infty} 4^{-n}\cos(32^n\pi x)\]</span> функц байг. Энэ цуваа Вейерштрассын <span class="math inline">\(M\)</span>-шалгуураар жигд нийлдэг ба <span class="math inline">\(4^{-n}\cos(32^n\pi x)\)</span> функц бүр тасралтгүй тул <span class="math inline">\(f\)</span> ч мөн тасралтгүй болохыг анхаар. Гэхдээ энэ нь ялгагдахгүй (Дасгал 4.7.10); үнэндээ энэ нь <strong>хаана ч ялгагдахгүй функц</strong>, ө.х. хаа сайгүй тасралтгүй байх боловч ямар ч цэг дээр ялгагдахгүй функц юм!</p>
+</div>
+</div>
+<section id="дасгалууд-6" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-6">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.7.1.</strong> Теорем 3.7.1-ийн баталгааг гүйцээ. Энэ теоремыг Жишээ 1.2.10-той харьцуулж, энэ жишээ яагаад теоремтой зөрчилдөхгүй байгааг тайлбарла.</li>
+<li><strong>Дасгал 3.7.2.</strong> Теорем 3.7.1-ийг <span class="math inline">\(f_n'\)</span> тасралтгүй гэж үзэхгүйгээр батал. (Энэ нь интегралын үндсэн теоремыг ашиглаж болохгүй гэсэн үг. Гэхдээ дундаж утгын теорем (Мөрдөлгөө 10.2.9) ашиглах боломжтой хэвээр байна. Үүнийг ашиглан хэрэв <span class="math inline">\(d_\infty(f_n',f_m') \le \varepsilon\)</span> бол бүх <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(|(f_n(x)-f_m(x)) - (f_n(x_0)-f_m(x_0))| \le \varepsilon|x-x_0|\)</span> гэдгийг харуул, дараа нь үүнийг ашиглан Теорем 3.7.1-ийн баталгааг гүйцээ.)</li>
+<li><strong>Дасгал 3.7.3.</strong> Мөрдөлгөө 3.7.3-ыг батал.</li>
+</ul>
+</section>
+</section>
+<section id="олон-гишүүнтээр-жигд-ойролцоолол" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="олон-гишүүнтээр-жигд-ойролцоолол"><span class="header-section-number">4.8</span> Олон гишүүнтээр жигд ойролцоолол</h2>
+<p>Бидний саяхан харснаар тасралтгүй функцүүд маш муу авирлаж болно, жишээлбэл тэд хаана ч ялгагдахгүй байж болно (Жишээ 3.7.4). Нөгөө талаас, олон гишүүнт зэрэг функцүүд үргэлж маш сайн авирладаг, ялангуяа үргэлж ялгагддаг. Азаар ихэнх тасралтгүй функцүүд олон гишүүнт шиг сайн авирладаггүй ч тэдгээрийг үргэлж <strong>жигд ойролцоолж</strong> болно; энэ чухал (боловч хэцүү) үр дүнг <strong>Вейерштрассын ойролцооллын теорем</strong> гэдэг бөгөөд энэ хэсгийн сэдэв юм.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.8.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\([a,b]\)</span> нь завсар байг. <span class="math inline">\([a,b]\)</span> дээрх <strong>олон гишүүнт</strong> гэдэг нь <span class="math inline">\(f(x) := \sum_{j=0}^n c_jx^j\)</span> хэлбэрийн <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> функц бөгөөд <span class="math inline">\(n \ge 0\)</span> нь бүхэл тоо, <span class="math inline">\(c_0,\ldots,c_n\)</span> нь бодит тоонууд. Хэрэв <span class="math inline">\(c_n \ne 0\)</span> бол <span class="math inline">\(n\)</span>-ийг <span class="math inline">\(f\)</span>-ийн <strong>зэрэг</strong> гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 3.8.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : [1,2] \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := 3x^4 + 2x^3 - 4x + 5\)</span> гэж тодорхойлогдсон функц бол <span class="math inline">\([1,2]\)</span> дээрх 4-р зэргийн олон гишүүнт.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 3.8.3 (Вейерштрассын ойролцооллын теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\([a,b]\)</span> нь завсар, <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> нь тасралтгүй функц, <span class="math inline">\(\varepsilon &gt; 0\)</span> байг. Тэгвэл <span class="math inline">\([a,b]\)</span> дээрх, бүх <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(d_\infty(P,f) \le \varepsilon\)</span> (ө.х. <span class="math inline">\(|P(x)-f(x)| \le \varepsilon\)</span>) байх <span class="math inline">\(P\)</span> олон гишүүнт оршин байна.</p>
+</div>
+</div>
+<p>Энэ теоремыг өөрөөр хэлбэл: <span class="math inline">\(C([a,b] \to \mathbf{R})\)</span> нь <span class="math inline">\([a,b]\)</span>-ээс <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн тасралтгүй функцүүдийн, <span class="math inline">\(d_\infty\)</span> жигд метрик бүхий огторгуй байсныг эргэн сана. <span class="math inline">\(P([a,b] \to \mathbf{R})\)</span> нь <span class="math inline">\([a,b]\)</span> дээрх бүх олон гишүүнтийн огторгуй байг; энэ нь <span class="math inline">\(C([a,b] \to \mathbf{R})\)</span>-ийн дэд огторгуй, учир нь бүх олон гишүүнт тасралтгүй (Дасгал 9.4.7). Тэгвэл Вейерштрассын ойролцооллын теорем нь тасралтгүй функц бүр <span class="math inline">\(P([a,b] \to \mathbf{R})\)</span>-ийн наалдамхай цэг гэж батална; өөрөөр хэлбэл олон гишүүнтийн огторгуйн битүүрэл нь тасралтгүй функцүүдийн огторгуй: <span class="math display">\[\overline{P([a,b] \to \mathbf{R})} = C([a,b] \to \mathbf{R}).\]</span> Ялангуяа <span class="math inline">\([a,b]\)</span> дээрх тасралтгүй функц бүр олон гишүүнтүүдийн жигд хязгаар юм. Үүнийг өөрөөр хэлбэл олон гишүүнтийн огторгуй нь тасралтгүй функцүүдийн огторгуйд, <strong>жигд топологийн</strong> хувьд <strong>нягт</strong> байна.</p>
+<p>Вейерштрассын ойролцооллын теоремын баталгаа нэлээд төвөгтэй бөгөөд үе шаттайгаар хийгдэнэ. Эхлээд бидэнд <strong>нэгжтэй ойролцоолол</strong> гэсэн ойлголт хэрэгтэй.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.8.4 (Компакт дэмжлэгтэй функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\([a,b]\)</span> нь завсар байг. <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> функцийг, хэрэв бүх <span class="math inline">\(x \notin [a,b]\)</span>-ийн хувьд <span class="math inline">\(f(x) = 0\)</span> бол <span class="math inline">\([a,b]\)</span> дээр <strong>дэмжигдсэн</strong> гэнэ. Хэрэв <span class="math inline">\(f\)</span> нь ямар нэг <span class="math inline">\([a,b]\)</span> завсар дээр дэмжигдсэн бол <span class="math inline">\(f\)</span>-ийг <strong>компакт дэмжлэгтэй</strong> гэнэ. Хэрэв <span class="math inline">\(f\)</span> тасралтгүй бөгөөд <span class="math inline">\([a,b]\)</span> дээр дэмжигдсэн бол <span class="math inline">\(\int_{-\infty}^{\infty} f\)</span>-ийг <span class="math inline">\(\int_{-\infty}^{\infty} f := \int_{[a,b]} f\)</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Функц нэгээс олон завсар дээр дэмжигдэж болно гэдгийг анхаар; жишээлбэл <span class="math inline">\([3,4]\)</span> дээр дэмжигдсэн функц автоматаар <span class="math inline">\([2,5]\)</span> дээр ч дэмжигдэнэ (яагаад?). Зарчмын хувьд энэ нь <span class="math inline">\(\int_{-\infty}^{\infty} f\)</span>-ийн тодорхойлолт сайн тодорхойлогдоогүй байж болзошгүй гэсэн үг боловч үнэндээ тийм биш:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 3.8.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь тасралтгүй бөгөөд <span class="math inline">\([a,b]\)</span> завсар дээр дэмжигдсэн, мөн өөр <span class="math inline">\([c,d]\)</span> завсар дээр ч дэмжигдсэн бол <span class="math inline">\(\int_{[a,b]} f = \int_{[c,d]} f\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.8.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.8.6 (Нэгжтэй ойролцоолол)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> ба <span class="math inline">\(0 &lt; \delta &lt; 1\)</span> байг. <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> функцийг, хэрэв дараах гурван шинж чанарыг хангавал <span class="math inline">\((\varepsilon,\delta)\)</span>-<strong>нэгжтэй ойролцоолол</strong> гэнэ:</p>
+<ul>
+<li>(а) <span class="math inline">\(f\)</span> нь <span class="math inline">\([-1,1]\)</span> дээр дэмжигдсэн ба бүх <span class="math inline">\(-1 \le x \le 1\)</span>-ийн хувьд <span class="math inline">\(f(x) \ge 0\)</span>.</li>
+<li>(б) <span class="math inline">\(f\)</span> тасралтгүй ба <span class="math inline">\(\int_{-\infty}^{\infty} f = 1\)</span>.</li>
+<li>(в) бүх <span class="math inline">\(\delta \le |x| \le 1\)</span>-ийн хувьд <span class="math inline">\(|f(x)| \le \varepsilon\)</span>.</li>
+</ul>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.8.7.</strong> Диракын делта функцийг мэддэг хүмүүсийн хувьд нэгжтэй ойролцоолол нь энэ (маш тасралтгүй бус) делта функцийг тасралтгүй функцээр (шинжлэхэд илүү хялбар) ойролцоолох арга юм. Гэхдээ бид энэ номд Диракын делта функцийг хэлэлцэхгүй.</p>
+</blockquote>
+<p>Вейерштрассын ойролцооллын теоремын баталгаа гурван чухал баримтад тулгуурладаг. Эхний баримт нь олон гишүүнтүүд нэгжтэй ойролцоолол байж чадна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 3.8.8 (Олон гишүүнтүүд нэгжийг ойролцоолж чадна)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> ба <span class="math inline">\(0 &lt; \delta &lt; 1\)</span> бүрийн хувьд <span class="math inline">\([-1,1]\)</span> дээрх олон гишүүнт байх <span class="math inline">\((\varepsilon,\delta)\)</span>-нэгжтэй ойролцоолол <span class="math inline">\(P\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.8.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Бид эдгээр олон гишүүнт нэгжтэй ойролцооллыг ашиглан тасралтгүй функцүүдийг олон гишүүнтээр ойролцоолно. Бидэнд <strong>эвхэлт</strong> гэсэн дараах чухал ойлголт хэрэгтэй.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 3.8.9 (Эвхэлт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь тасралтгүй, компакт дэмжлэгтэй функцүүд байг. <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span>-ийн <strong>эвхэлт</strong> <span class="math inline">\(f * g : \mathbf{R} \to \mathbf{R}\)</span>-ийг <span class="math display">\[(f * g)(x) := \int_{-\infty}^{\infty} f(y)g(x-y)\,dy\]</span> функцээр тодорхойлно.</p>
+</div>
+</div>
+<p>Хэрэв <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> тасралтгүй, компакт дэмжлэгтэй бол <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(f(y)g(x-y)\)</span> функц (<span class="math inline">\(y\)</span>-ийн функц гэж үзвэл) ч мөн тасралтгүй, компакт дэмжлэгтэй тул дээрх тодорхойлолт утга учиртай гэдгийг анхаар.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.8.10.</strong> Эвхэлт нь Фурьегийн анализ ба хувийн уламжлалт дифференциал тэгшитгэлд (PDE) чухал үүрэг гүйцэтгэдэг бөгөөд физик, инженерчлэл, дохио боловсруулалтад ч чухал. Эвхэлтийг гүнзгий судлах нь энэ номын хүрээнээс гадуур; энд зөвхөн товч авч үзнэ.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 3.8.11 (Эвхэлтийн үндсэн шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span>, <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span>, <span class="math inline">\(h : \mathbf{R} \to \mathbf{R}\)</span> нь тасралтгүй, компакт дэмжлэгтэй функцүүд байг. Тэгвэл дараах мэдэгдлүүд үнэн:</p>
+<ul>
+<li>(а) <span class="math inline">\(f * g\)</span> нь мөн тасралтгүй, компакт дэмжлэгтэй функц.</li>
+<li>(б) (Эвхэлт коммутатив) <span class="math inline">\(f * g = g * f\)</span>.</li>
+<li>(в) (Эвхэлт шугаман) <span class="math inline">\(f * (g+h) = f*g + f*h\)</span>. Мөн дурын бодит <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(f*(cg) = (cf)*g = c(f*g)\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.8.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.8.12.</strong> Эвхэлтийн өөр олон чухал шинж чанар байдаг, жишээлбэл энэ нь ассоциатив, <span class="math inline">\((f*g)*h = f*(g*h)\)</span>, мөн <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> ялгагдах үед уламжлалтайгаа солилцдог, <span class="math inline">\((f*g)' = f'*g = f*g'\)</span>. Өмнө дурдсан Диракын делта функц <span class="math inline">\(\delta\)</span> нь эвхэлтийн ижилтгэл: <span class="math inline">\(f*\delta = \delta*f = f\)</span>. Гэхдээ эдгээр үр дүнг Өгүүлбэр 3.8.11 дахь үр дүнгүүдээс бага зэрэг хэцүү баталдаг бөгөөд энэ номд бидэнд хэрэггүй.</p>
+</blockquote>
+<p>Өмнө дурдсанчлан, Вейерштрассын ойролцооллын теоремын баталгаа гурван баримтад тулгуурладаг. Хоёр дахь чухал баримт нь олон гишүүнттэй эвхэхэд дахин олон гишүүнт гардаг:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 3.8.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\([0,1]\)</span> дээр дэмжигдсэн тасралтгүй функц, <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\([-1,1]\)</span> дээр дэмжигдсэн, <span class="math inline">\([-1,1]\)</span> дээр олон гишүүнт байх тасралтгүй функц байг. Тэгвэл <span class="math inline">\(f * g\)</span> нь <span class="math inline">\([0,1]\)</span> дээр олон гишүүнт. (Гэхдээ энэ нь <span class="math inline">\([0,1]\)</span>-ээс гадуур олон гишүүнт биш байж болно.)</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(g\)</span> нь <span class="math inline">\([-1,1]\)</span> дээр олон гишүүнт тул <span class="math display">\[g(x) = \sum_{j=0}^{n} c_jx^j\]</span> байх <span class="math inline">\(n \ge 0\)</span> бүхэл тоо ба <span class="math inline">\(c_0,c_1,\ldots,c_n\)</span> бодит тоонууд олдоно (бүх <span class="math inline">\(x \in [-1,1]\)</span>-ийн хувьд). Нөгөө талаас, бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math display">\[f * g(x) = \int_{-\infty}^{\infty} f(y)g(x-y)\,dy = \int_{[0,1]} f(y)g(x-y)\,dy\]</span> байна, учир нь <span class="math inline">\(f\)</span> нь <span class="math inline">\([0,1]\)</span> дээр дэмжигдсэн. <span class="math inline">\(x \in [0,1]\)</span> ба интегралын хувьсагч <span class="math inline">\(y\)</span> ч мөн <span class="math inline">\([0,1]\)</span>-д байгаа тул <span class="math inline">\(x-y \in [-1,1]\)</span>. Иймд бид <span class="math inline">\(g\)</span>-ийн томьёог орлуулж <span class="math display">\[f * g(x) = \int_{[0,1]} f(y)\sum_{j=0}^{n} c_j(x-y)^j\,dy\]</span> гэж авна. Үүнийг биномын томьёогоор (Дасгал 7.1.4) задалбал <span class="math display">\[f * g(x) = \int_{[0,1]} f(y)\sum_{j=0}^{n} c_j\sum_{k=0}^{j}\frac{j!}{k!(j-k)!}x^k(-y)^{j-k}\,dy\]</span> болно. Бид хоёр нийлбэрийн дарааллыг сольж (Мөрдөлгөө 7.1.14-өөр) <span class="math display">\[f * g(x) = \int_{[0,1]} f(y)\sum_{k=0}^{n}\sum_{j=k}^{n} c_j\frac{j!}{k!(j-k)!}x^k(-y)^{j-k}\,dy\]</span> гэж авна (нийлбэрийн хязгаарууд яагаад өөрчлөгдсөн бэ? <span class="math inline">\(j\)</span> ба <span class="math inline">\(k\)</span>-г графикт зурж үзэх нь тустай). Одоо <span class="math inline">\(k\)</span> нийлбэрийг интегралтай сольж, <span class="math inline">\(x^k\)</span> нь <span class="math inline">\(y\)</span>-ээс хамаарахгүйг ажиглавал <span class="math display">\[f * g(x) = \sum_{k=0}^{n} x^k\int_{[0,1]} f(y)\sum_{j=k}^{n} c_j\frac{j!}{k!(j-k)!}(-y)^{j-k}\,dy\]</span> болно. Иймд <span class="math inline">\(k = 0,\ldots,n\)</span> бүрийн хувьд <span class="math display">\[C_k := \int_{[0,1]} f(y)\sum_{j=k}^{n} c_j\frac{j!}{k!(j-k)!}(-y)^{j-k}\,dy\]</span> гэж тодорхойлбол <span class="math inline">\(C_k\)</span> нь <span class="math inline">\(x\)</span>-ээс хамаарахгүй тоо бөгөөд бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math display">\[f * g(x) = \sum_{k=0}^{n} C_kx^k\]</span> байна. Иймд <span class="math inline">\(f*g\)</span> нь <span class="math inline">\([0,1]\)</span> дээр олон гишүүнт. <span class="math inline">\(\square\)</span></p>
+<p>Гурав дахь чухал баримт нь жигд тасралтгүй функцийг нэгжтэй ойролцоололтой эвхэхэд анхны функцэд ойрхон шинэ функц гардаг (“нэгжтэй ойролцоолол” гэсэн нэр томьёог тайлбарлаж байна):</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 3.8.14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\([0,1]\)</span> дээр дэмжигдсэн тасралтгүй функц бөгөөд ямар нэг <span class="math inline">\(M &gt; 0\)</span>-оор зааглагдсан байг (ө.х. бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(|f(x)| \le M\)</span>), <span class="math inline">\(\varepsilon &gt; 0\)</span> ба <span class="math inline">\(0 &lt; \delta &lt; 1\)</span> нь <span class="math inline">\(x,y \in \mathbf{R}\)</span> ба <span class="math inline">\(|x-y| &lt; \delta\)</span> үед <span class="math inline">\(|f(x)-f(y)| &lt; \varepsilon\)</span> байхаар байг. <span class="math inline">\(g\)</span> нь дурын <span class="math inline">\((\varepsilon,\delta)\)</span>-нэгжтэй ойролцоолол байг. Тэгвэл бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math display">\[|f*g(x) - f(x)| \le (1+4M)\varepsilon.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.8.6-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Эдгээрийг нэгтгэвэл Вейерштрассын ойролцооллын теоремын урьдчилсан хувилбар гарна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 3.8.15 (Вейерштрассын ойролцооллын теорем I)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\([0,1]\)</span> дээр дэмжигдсэн тасралтгүй функц байг. Тэгвэл <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\([0,1]\)</span> дээр олон гишүүнт байх, бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math inline">\(|P(x)-f(x)| \le \varepsilon\)</span> байх <span class="math inline">\(P : \mathbf{R} \to \mathbf{R}\)</span> функц оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.8.7-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид Мөрдөлгөө 3.8.15-ыг бодит Вейерштрассын ойролцооллын теорем болгон хувиргахын тулд хэд хэдэн өөрчлөлт хийнэ. Эхлээд энгийн лемм хэрэгтэй.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 3.8.16
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\([0,1]\)</span>-ийн зааг дээр <span class="math inline">\(0\)</span>-тэй тэнцүү, ө.х. <span class="math inline">\(f(0) = f(1) = 0\)</span> байх тасралтгүй функц байг. <span class="math inline">\(F : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(x \in [0,1]\)</span> үед <span class="math inline">\(F(x) := f(x)\)</span>, <span class="math inline">\(x \notin [0,1]\)</span> үед <span class="math inline">\(F(x) := 0\)</span> гэж тодорхойлогдсон функц байг. Тэгвэл <span class="math inline">\(F\)</span> ч мөн тасралтгүй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 3.8.9-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.8.17.</strong> Лемм 3.8.16-д гарсан <span class="math inline">\(F\)</span> функцийг заримдаа <span class="math inline">\(f\)</span>-ийн <strong>тэгээр үргэлжлүүлэл</strong> гэдэг.</p>
+</blockquote>
+<p>Мөрдөлгөө 3.8.15 ба Лемм 3.8.16-аас бид шууд дараахь зүйлийг авна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 3.8.18 (Вейерштрассын ойролцооллын теорем II)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(f(0) = f(1) = 0\)</span> байх тасралтгүй функц байг. Тэгвэл <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math inline">\(|P(x)-f(x)| \le \varepsilon\)</span> байх <span class="math inline">\(P : [0,1] \to \mathbf{R}\)</span> олон гишүүнт оршин байна.</p>
+</div>
+</div>
+<p>Одоо бид <span class="math inline">\(f(0) = f(1) = 0\)</span> гэсэн таамаглалыг арилгаж Мөрдөлгөө 3.8.18-ыг бэхжүүлнэ.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 3.8.19 (Вейерштрассын ойролцооллын теорем III)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь тасралтгүй функц байг. Тэгвэл <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math inline">\(|P(x)-f(x)| \le \varepsilon\)</span> байх <span class="math inline">\(P : [0,1] \to \mathbf{R}\)</span> олон гишүүнт оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(F : [0,1] \to \mathbf{R}\)</span> нь <span class="math display">\[F(x) := f(x) - f(0) - x(f(1)-f(0))\]</span> функц байг. <span class="math inline">\(F\)</span> ч мөн тасралтгүй (яагаад?), мөн <span class="math inline">\(F(0) = F(1) = 0\)</span> гэдгийг ажигла. Мөрдөлгөө 3.8.18-аар бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math inline">\(|Q(x)-F(x)| \le \varepsilon\)</span> байх <span class="math inline">\(Q : [0,1] \to \mathbf{R}\)</span> олон гишүүнт олдоно. Гэхдээ <span class="math display">\[Q(x) - F(x) = Q(x) + f(0) + x(f(1)-f(0)) - f(x),\]</span> тул <span class="math inline">\(P(x) := Q(x) + f(0) + x(f(1)-f(0))\)</span> гэж тодорхойлбол мэдэгдэл биелнэ. <span class="math inline">\(\square\)</span></p>
+<p>Эцэст нь бид бүрэн Вейерштрассын ойролцооллын теоремыг баталж чадна.</p>
+<p><strong>Теорем 3.8.3-ийн баталгаа.</strong> <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> нь <span class="math inline">\([a,b]\)</span> дээрх тасралтгүй функц байг. <span class="math inline">\(g : [0,1] \to \mathbf{R}\)</span> нь бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math display">\[g(x) := f(a + (b-a)x)\]</span> гэж тодорхойлогдсон функц байг. Тэгвэл бүх <span class="math inline">\(y \in [a,b]\)</span>-ийн хувьд <span class="math display">\[f(y) = g((y-a)/(b-a))\]</span> гэдгийг ажигла. <span class="math inline">\(g\)</span> нь <span class="math inline">\([0,1]\)</span> дээр тасралтгүй (яагаад?), тиймээс Мөрдөлгөө 3.8.19-өөр бүх <span class="math inline">\(x \in [0,1]\)</span>-ийн хувьд <span class="math inline">\(|Q(x)-g(x)| \le \varepsilon\)</span> байх <span class="math inline">\(Q : [0,1] \to \mathbf{R}\)</span> олон гишүүнт олдоно. Ялангуяа дурын <span class="math inline">\(y \in [a,b]\)</span>-ийн хувьд <span class="math display">\[|Q((y-a)/(b-a)) - g((y-a)/(b-a))| \le \varepsilon.\]</span> Одоо <span class="math inline">\(P(y) := Q((y-a)/(b-a))\)</span> гэж тодорхойлбол <span class="math inline">\(P\)</span> ч мөн олон гишүүнт (яагаад?), улмаар бүх <span class="math inline">\(y \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(|P(y)-f(y)| \le \varepsilon\)</span> болно; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.8.20.</strong> Вейерштрассын ойролцооллын теорем зөвхөн зааглагдсан <span class="math inline">\([a,b]\)</span> завсар дээр ажилладаг; <span class="math inline">\(\mathbf{R}\)</span> дээрх тасралтгүй функцүүдийг олон гишүүнтээр жигд ойролцоолж болохгүй. Жишээлбэл, <span class="math inline">\(f(x) := e^x\)</span> экспоненциал функцийг (бид үүнийг 4.5-р хэсэгт хатуу судлах болно) ямар ч олон гишүүнтээр ойролцоолж чадахгүй, учир нь экспоненциал функц дурын олон гишүүнтээс хурдан өсдөг (Дасгал 4.5.9); иймд <span class="math inline">\(f\)</span> ба олон гишүүнтийн хоорондын супремум метрикийг төгсгөлөг болгож чадах арга байхгүй.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 3.8.21.</strong> Вейерштрассын ойролцооллын теоремын дээд хэмжээст ерөнхийлөл байдаг: хэрэв <span class="math inline">\(K\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дурын компакт дэд олонлог (Евклидийн <span class="math inline">\(d_{l^2}\)</span> метрикээр), <span class="math inline">\(f : K \to \mathbf{R}\)</span> нь тасралтгүй функц бол <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(d_\infty(f,P) &lt; \varepsilon\)</span> байх <span class="math inline">\(n\)</span> хувьсагчийн <span class="math inline">\(P : K \to \mathbf{R}\)</span> олон гишүүнт оршин байна. Энэ ерөнхий теоремыг энд байгаа үндэслэлүүдийн илүү төвөгтэй хувилбараар баталж болох боловч бид үүнийг хийхгүй. (Үнэндээ дурын метрик огторгуйд хэрэглэгдэх энэ теоремын бүр ч ерөнхий хувилбар байдаг бөгөөд үүнийг <strong>Стоун–Вейерштрассын теорем</strong> гэдэг; гэхдээ энэ нь энэ номын хүрээнээс гадуур.)</p>
+</blockquote>
+<section id="дасгалууд-7" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-7">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 3.8.1.</strong> Лемм 3.8.5-ыг батал.</li>
+<li><strong>Дасгал 3.8.2.</strong> (а) Дурын бодит <span class="math inline">\(0 \le y \le 1\)</span> ба натурал <span class="math inline">\(n \ge 0\)</span>-ийн хувьд <span class="math inline">\((1-y)^n \ge 1-ny\)</span> гэдгийг батал. (Зөвлөмж: <span class="math inline">\(n\)</span>-д индукц хий. Эсвэл <span class="math inline">\(y\)</span>-ээр ялга.) (б) <span class="math inline">\(\int_{-1}^1 (1-x^2)^n\,dx \ge \frac{1}{\sqrt{n}}\)</span> гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(|x| \le 1/\sqrt{n}\)</span> үед (а)-г ашигла; <span class="math inline">\(|x| \ge 1/\sqrt{n}\)</span> үед <span class="math inline">\((1-x^2)\)</span> эерэг гэдгийг л ашигла. Тригонометрийн орлуулалтаар ч явж болно, гэхдээ юу хийж байгаагаа сайн мэдэхгүй л бол би үүнийг зөвлөхгүй.) (в) Лемм 3.8.8-ыг батал. (Зөвлөмж: <span class="math inline">\(x \in [-1,1]\)</span> үед <span class="math inline">\(f(x)\)</span>-ийг <span class="math inline">\(c(1-x^2)^N\)</span>-тэй тэнцүү, <span class="math inline">\(x \notin [-1,1]\)</span> үед тэгтэй тэнцүү гэж сонго; <span class="math inline">\(N\)</span> нь том тоо, <span class="math inline">\(c\)</span> нь <span class="math inline">\(f\)</span>-ийн интеграл 1 байхаар сонгогдоно; (б)-г ашигла.)</li>
+<li><strong>Дасгал 3.8.3.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь компакт дэмжлэгтэй, тасралтгүй функц байг. <span class="math inline">\(f\)</span> нь зааглагдсан ба жигд тасралтгүй гэдгийг харуул. (Зөвлөмж: санаа нь Өгүүлбэр 2.3.2 ба Теорем 2.3.5-ыг ашиглах боловч эхлээд <span class="math inline">\(f\)</span>-ийн тодорхойлогдох муж <span class="math inline">\(\mathbf{R}\)</span> нь компакт биш гэсэн асуудлыг шийдэх хэрэгтэй.)</li>
+<li><strong>Дасгал 3.8.4.</strong> Өгүүлбэр 3.8.11-ийг батал. (Зөвлөмж: <span class="math inline">\(f*g\)</span> тасралтгүй гэдгийг харуулахын тулд Дасгал 3.8.3-ыг ашигла.)</li>
+<li><strong>Дасгал 3.8.5.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь тасралтгүй, компакт дэмжлэгтэй функцүүд байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\([0,1]\)</span> завсар дээр, <span class="math inline">\(g\)</span> нь <span class="math inline">\([0,2]\)</span> завсар дээр дэмжигдсэн (ө.х. бүх <span class="math inline">\(x \in [0,2]\)</span>-ийн хувьд <span class="math inline">\(g(x) = c\)</span> байх бодит <span class="math inline">\(c\)</span> оршин байна) гэж үзье. <span class="math inline">\(f*g\)</span> эвхэлт <span class="math inline">\([1,2]\)</span> завсар дээр тогтмол гэдгийг харуул.</li>
+<li><strong>Дасгал 3.8.6.</strong> (а) <span class="math inline">\(g\)</span> нь <span class="math inline">\((\varepsilon,\delta)\)</span>-нэгжтэй ойролцоолол байг. <span class="math inline">\(1-2\varepsilon \le \int_{[-\delta,\delta]} g \le 1\)</span> гэдгийг харуул. (б) Лемм 3.8.14-ийг батал. (Зөвлөмж: дараах ижилтгэлээс эхэл: <span class="math display">\[f*g(x) = \int f(x-y)g(y)\,dy = \int_{[-\delta,\delta]} f(x-y)g(y)\,dy + \int_{[\delta,1]} f(x-y)g(y)\,dy + \int_{[-1,-\delta]} f(x-y)g(y)\,dy.\]</span> Гол санаа нь эхний интеграл <span class="math inline">\(f(x)\)</span>-д ойрхон, хоёр, гурав дахь интегралууд маш бага гэдгийг харуулах. Эхний зорилгыг (а) ба <span class="math inline">\(f(x)\)</span>, <span class="math inline">\(f(x-y)\)</span> хоёрын ялгаа <span class="math inline">\(\varepsilon\)</span>-өөс бага гэдгийг ашиглан биелүүл; сүүлийн зорилгыг нэгжтэй ойролцооллын (в) шинж чанар ба <span class="math inline">\(f\)</span>-ийн зааглагдсан байдлыг ашиглан биелүүл.)</li>
+<li><strong>Дасгал 3.8.7.</strong> Мөрдөлгөө 3.8.15-ыг батал. (Зөвлөмж: Дасгал 3.8.3 ба Лемм 3.8.8, 3.8.13, 3.8.14-ийг нэгтгэ.)</li>
+<li><strong>Дасгал 3.8.8.</strong> <span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь тасралтгүй функц бөгөөд бүх сөрөг бус бүхэл <span class="math inline">\(n = 0,1,2,\ldots\)</span>-ийн хувьд <span class="math inline">\(\int_{[0,1]} f(x)x^n\,dx = 0\)</span> байг. <span class="math inline">\(f\)</span> нь тэг функц <span class="math inline">\(f \equiv 0\)</span> байх ёстой гэдгийг харуул. (Зөвлөмж: эхлээд бүх олон гишүүнт <span class="math inline">\(P\)</span>-ийн хувьд <span class="math inline">\(\int_{[0,1]} f(x)P(x)\,dx = 0\)</span> гэдгийг харуул. Дараа нь Вейерштрассын ойролцооллын теоремыг ашиглан <span class="math inline">\(\int_{[0,1]} f(x)f(x)\,dx = 0\)</span> гэдгийг харуул.)</li>
+<li><strong>Дасгал 3.8.9.</strong> Лемм 3.8.16-г батал.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./2.html" class="pagination-link" aria-label="Метрик огторгуй дээрх тасралтгүй функцүүд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./4.html" class="pagination-link" aria-label="Зэрэгт цуваа">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

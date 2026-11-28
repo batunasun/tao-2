@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Лебегийн интегралчлал – Анализ II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ref.html" rel="next">
+<link href="./7.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./8.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ II</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Оршил ба агуулга</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#энгийн-функцүүд" id="toc-энгийн-функцүүд" class="nav-link active" data-scroll-target="#энгийн-функцүүд"><span class="header-section-number">9.1</span> Энгийн функцүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#сөрөг-биш-хэмжигдэх-функцүүдийн-интеграл" id="toc-сөрөг-биш-хэмжигдэх-функцүүдийн-интеграл" class="nav-link" data-scroll-target="#сөрөг-биш-хэмжигдэх-функцүүдийн-интеграл"><span class="header-section-number">9.2</span> Сөрөг биш хэмжигдэх функцүүдийн интеграл</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#абсолют-интегралчлагдах-функцүүдийн-интегралчлал" id="toc-абсолют-интегралчлагдах-функцүүдийн-интегралчлал" class="nav-link" data-scroll-target="#абсолют-интегралчлагдах-функцүүдийн-интегралчлал"><span class="header-section-number">9.3</span> Абсолют интегралчлагдах функцүүдийн интегралчлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#риманы-интегралтай-харьцуулалт" id="toc-риманы-интегралтай-харьцуулалт" class="nav-link" data-scroll-target="#риманы-интегралтай-харьцуулалт"><span class="header-section-number">9.4</span> Риманы интегралтай харьцуулалт</a></li>
+  <li><a href="#фубинигийн-теорем" id="toc-фубинигийн-теорем" class="nav-link" data-scroll-target="#фубинигийн-теорем"><span class="header-section-number">9.5</span> Фубинигийн теорем</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>11-р бүлэгт бид Риманы интегралд эхлээд нэг маш энгийн класс функцийг, ө.х. <strong>хэсэгчилсэн тогтмол</strong> функцүүдийг интегралчилснээр хандсан. Хэсэгчилсэн тогтмол функцүүд нь зөвхөн төгсгөлөг тооны утга авдаг (бодит амьдралд ихэнх функцүүд хязгааргүй олон утга авдагтай харьцуул). Хүн хэсэгчилсэн тогтмол функцүүдийг хэрхэн интегралчлахыг мэдсэний дараа бусад Риман интегралчлагдах функцүүдийг ижил төстэй процедураар интегралчилж болно.</p>
+<p>Бид Лебегийн интегралыг байгуулахад ижил төстэй философи ашиглана. Бид хэмжигдэх функцүүдийн тусгай дэд класс болох <strong>энгийн функцүүд</strong>-ийг авч үзэж эхэлнэ. Дараа нь энгийн функцүүдийг хэрхэн интегралчлахыг харуулж, тэндээс бүх хэмжигдэх функцүүдийг (эсвэл ядаж абсолют интегралчлагдах функцүүдийг) интегралчина.</p>
+<section id="энгийн-функцүүд" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="энгийн-функцүүд"><span class="header-section-number">9.1</span> Энгийн функцүүд</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.1.1 (Энгийн функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь хэмжигдэх функц байг. Хэрэв <span class="math inline">\(f(\Omega)\)</span> дүрс нь төгсгөлөг бол бид <span class="math inline">\(f\)</span>-ийг <strong>энгийн функц</strong> гэнэ. Өөрөөр хэлбэл, <span class="math inline">\(x \in \Omega\)</span> бүрийн хувьд ямар нэг <span class="math inline">\(1 \le j \le N\)</span>-ийн хувьд <span class="math inline">\(f(x) = c_j\)</span> байх <span class="math inline">\(c_1,c_2,\ldots,c_N\)</span> төгсгөлөг бодит тоонууд оршин байна.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.1.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(E\)</span> нь <span class="math inline">\(\Omega\)</span>-ийн хэмжигдэх дэд олонлог байг. <strong>Шинж чанарын функц</strong> <span class="math inline">\(\chi_E : \Omega \to \mathbf{R}\)</span>-ийг <span class="math inline">\(x \in E\)</span> үед <span class="math inline">\(\chi_E(x) := 1\)</span>, <span class="math inline">\(x \notin E\)</span> үед <span class="math inline">\(\chi_E(x) := 0\)</span> гэж тодорхойлно. (Зарим номд <span class="math inline">\(\chi_E\)</span>-ийг <span class="math inline">\(1_E\)</span> гэж бичдэг ба <strong>индикатор функц</strong> гэж нэрлэдэг.) Тэгвэл <span class="math inline">\(\chi_E\)</span> нь хэмжигдэх функц (яагаад?) ба энгийн функц, учир нь <span class="math inline">\(\chi_E(\Omega)\)</span> дүрс нь <span class="math inline">\(\{0,1\}\)</span> (<span class="math inline">\(E\)</span> хоосон бол <span class="math inline">\(\{0\}\)</span>, <span class="math inline">\(E = \Omega\)</span> бол <span class="math inline">\(\{1\}\)</span>).</p>
+</div>
+</div>
+<p>Энгийн функцүүдийн гурван үндсэн шинж чанарыг тэмдэглэе: тэдгээр нь вектор огторгуй болдог, шинж чанарын функцүүдийн шугаман хослол болдог, мөн хэмжигдэх функцүүдийг ойролцоолдог. Илүү нарийн хэлбэл, бидэнд дараах гурван лемм бий:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.1.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \Omega \to \mathbf{R}\)</span> нь энгийн функцүүд байг. Тэгвэл <span class="math inline">\(f+g\)</span> ч мөн энгийн функц. Мөн дурын скаляр <span class="math inline">\(c \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(cf\)</span> функц ч мөн энгийн функц.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.1.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь энгийн функц байг. Тэгвэл <span class="math inline">\(f = \sum_{i=1}^N c_i\chi_{E_i}\)</span> байх <span class="math inline">\(c_1,\ldots,c_N\)</span> төгсгөлөг бодит тоонууд ба <span class="math inline">\(\Omega\)</span> дэх <span class="math inline">\(E_1,E_2,\ldots,E_N\)</span> төгсгөлөг тооны огтлолцохгүй хэмжигдэх олонлогууд оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.1.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to [0,+\infty]\)</span> нь хэмжигдэх функц байг. Тэгвэл <span class="math inline">\(f_n : \Omega \to \mathbf{R}\)</span> энгийн функцүүдийн <span class="math inline">\(f_1,f_2,f_3,\ldots\)</span> дараалал оршин байх ба <span class="math inline">\(f_n\)</span> нь сөрөг бус, өсөх <span class="math display">\[0 \le f_1(x) \le f_2(x) \le f_3(x) \le \cdots \quad \text{бүх } x \in \Omega\text{-ийн хувьд}\]</span> ба <span class="math inline">\(f\)</span> руу цэгэн байдлаар нийлнэ: <span class="math display">\[\lim_{n\to\infty} f_n(x) = f(x) \quad \text{бүх } x \in \Omega\text{-ийн хувьд}.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.1.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид энгийн функцүүдийг хэрхэн интегралчлахыг харуулна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.1.6 (Энгийн функцүүдийн Лебегийн интеграл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь сөрөг бус энгийн функц байг; ө.х. <span class="math inline">\(f\)</span> хэмжигдэх ба <span class="math inline">\(f(\Omega)\)</span> дүрс нь төгсгөлөг, <span class="math inline">\([0,\infty)\)</span>-д агуулагдана. Тэгвэл <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(\Omega\)</span> дээрх <strong>Лебегийн интеграл</strong> <span class="math inline">\(\int_\Omega f\)</span>-ийг <span class="math display">\[\int_\Omega f := \sum_{\lambda\in f(\Omega); \lambda&gt;0}\lambda\,m(\{x \in \Omega : f(x) = \lambda\})\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Бид заримдаа <span class="math inline">\(\int_\Omega f\)</span>-ийг Лебегийн хэмжээний <span class="math inline">\(m\)</span>-ийн үүргийг онцлохын тулд <span class="math inline">\(\int_\Omega f\,dm\)</span> гэж бичих, эсвэл <span class="math inline">\(x\)</span> зэрэг зуурмаг хувьсагч ашиглан <span class="math inline">\(\int_\Omega f(x)\,dx\)</span> гэж бичих болно.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 8.1.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\([1,2]\)</span> завсар дээр 3-тай, <span class="math inline">\((2,4)\)</span> завсар дээр 4-тэй, бусад газарт тэгтэй тэнцүү функц байг. Тэгвэл <span class="math display">\[\int_\Omega f := 3\times m([1,2])+4\times m((2,4)) = 3\times 1+4\times 2 = 11.\]</span></p>
+</div>
+</div>
+<p>Хэрэв <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\([0,\infty)\)</span> дээр 1-тэй, бусад газарт тэгтэй тэнцүү функц бол <span class="math display">\[\int_\Omega g = 1\times m([0,\infty)) = 1\times +\infty = +\infty.\]</span> Иймд энгийн функцийн энгийн интеграл нь <span class="math inline">\(+\infty\)</span>-тэй тэнцэж болно. (Энэ интегралыг сөрөг бус функцүүдээр хязгаарлаж байгаа шалтгаан нь <span class="math inline">\(+\infty+(-\infty)\)</span> гэсэн тодорхойгүй хэлбэртэй хэзээ ч тулгарахгүй байхын тулд юм.)</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.1.8.</strong> Интегралын энэ тодорхойлолт нь (ядаж сөрөг бус функцүүдийн хувьд) функцийн графикийн доорх талбай (эсвэл дээд хэмжээст бол эзлэхүүн) гэсэн зөн совингийн ойлголттой нийцэж байгааг анхаар.</p>
+</blockquote>
+<p>Сөрөг бус энгийн функцүүдийн интегралын өөр нэг томьёолол нь дараах байдалтай.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.1.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(E_1,\ldots,E_N\)</span> нь <span class="math inline">\(\Omega\)</span> дэх төгсгөлөг тооны огтлолцохгүй хэмжигдэх дэд олонлогууд байг. <span class="math inline">\(c_1,\ldots,c_N\)</span> нь сөрөг бус тоонууд (заавал ялгаатай байх албагүй) байг. Тэгвэл <span class="math display">\[\int_\Omega\sum_{j=1}^{N} c_j\chi_{E_j} = \sum_{j=1}^{N} c_jm(E_j).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(c_j\)</span>-ийн аль нэг нь тэг байвал түүнийг тэгшитгэлийн хоёр талын нийлбэрээс хасаж болох тул бүх <span class="math inline">\(c_j\)</span> тэгээс ялгаатай гэж үзэж болно. <span class="math inline">\(f := \sum_{j=1}^N c_j\chi_{E_j}\)</span> гэж үзье. Тэгвэл <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(x \in E_j\)</span> үед <span class="math inline">\(c_j\)</span>-ийн аль нэгтэй, <span class="math inline">\(x \notin \bigcup_{j=1}^N E_j\)</span> үед 0-тэй тэнцүү. Иймд <span class="math inline">\(f\)</span> нь энгийн функц ба <span class="math inline">\(f(\Omega) \subseteq \{0\}\cup\{c_j : 1 \le j \le N\}\)</span>. Тодорхойлолтоор <span class="math display">\[
+\begin{aligned}
+\int_\Omega f &amp;= \sum_{\lambda\in\{c_j:1\le j\le N\}}\lambda\,m(\{x \in \Omega : f(x) = \lambda\}) \\
+&amp;= \sum_{\lambda\in\{c_j:1\le j\le N\}}\lambda\,m\left(\bigcup_{1\le j\le N: c_j=\lambda} E_j\right).
+\end{aligned}
+\]</span> Гэхдээ Лебегийн хэмжээний төгсгөлөг нэмэгдэх чанараар энэ нь <span class="math display">\[
+\begin{aligned}
+&amp;= \sum_{\lambda\in\{c_j:1\le j\le N\}}\lambda\sum_{1\le j\le N: c_j=\lambda} m(E_j) \\
+&amp;= \sum_{\lambda\in\{c_j:1\le j\le N\}}\sum_{1\le j\le N: c_j=\lambda} c_jm(E_j)
+\end{aligned}
+\]</span> -тэй тэнцүү. <span class="math inline">\(c_j\)</span> нь зөвхөн нэг <span class="math inline">\(\lambda\)</span> утгатай тэнцүү тул <span class="math inline">\(j\)</span> бүр энэ нийлбэрт яг нэг удаа орно. Иймд дээрх илэрхийлэл нь <span class="math inline">\(\sum_{1\le j\le N} c_jm(E_j)\)</span>-тэй тэнцүү; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Сөрөг бус энгийн функцүүдийн Лебегийн интегралын зарим үндсэн шинж чанарууд:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.1.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь хэмжигдэх олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \Omega \to \mathbf{R}\)</span> нь сөрөг бус энгийн функцүүд байг.</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(0 \le \int_\Omega f \le \infty\)</span>. Цаашилбал, <span class="math inline">\(\int_\Omega f = 0\)</span> байх нь <span class="math inline">\(m(\{x \in \Omega : f(x) \ne 0\}) = 0\)</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй.</li>
+<li><strong>(б)</strong> <span class="math inline">\(\int_\Omega(f+g) = \int_\Omega f+\int_\Omega g\)</span>.</li>
+<li><strong>(в)</strong> Дурын эерэг <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(\int_\Omega cf = c\int_\Omega f\)</span>.</li>
+<li><strong>(г)</strong> Хэрэв бүх <span class="math inline">\(x \in \Omega\)</span>-ийн хувьд <span class="math inline">\(f(x) \le g(x)\)</span> бол <span class="math inline">\(\int_\Omega f \le \int_\Omega g\)</span>.</li>
+</ul>
+</div>
+</div>
+<p>Бид маш тохиромжтой нэг тэмдэглэгээний конвенц хийнэ: хэрэв <span class="math inline">\(P(x)\)</span> шинж чанар нь <span class="math inline">\(\Omega\)</span>-ийн бүх цэг дээр, зөвхөн тэг хэмжээтэй олонлогийг эс тооцвол биелдэг бол <span class="math inline">\(P\)</span> нь <span class="math inline">\(\Omega\)</span>-ийн <strong>бараг хаа сайгүй</strong> биелдэг гэж хэлнэ. Иймд (а) нь <span class="math inline">\(\int_\Omega f = 0\)</span> байх нь <span class="math inline">\(f\)</span> бараг хаа сайгүй тэг байхтай зайлшгүй бөгөөд хүрэлцээтэй гэж баталж байна.</p>
+<p><strong>Баталгаа.</strong> Лемм 8.1.4-өөс, эсвэл <span class="math display">\[f = \sum_{\lambda\in f(\Omega)\setminus\{0\}}\lambda\chi_{\{x\in\Omega: f(x)=\lambda\}}\]</span> томьёоноос бид <span class="math inline">\(f\)</span>-ийг шинж чанарын функцүүдийн хослол хэлбэрээр <span class="math display">\[f = \sum_{j=1}^{N} c_j\chi_{E_j}\]</span> гэж бичиж болно; энд <span class="math inline">\(E_1,\ldots,E_N\)</span> нь <span class="math inline">\(\Omega\)</span>-ийн огтлолцохгүй дэд олонлогууд, <span class="math inline">\(c_j\)</span> нь эерэг тоонууд. Үүнтэй адилаар <span class="math display">\[g = \sum_{k=1}^{M} d_k\chi_{F_k}\]</span> гэж бичиж болно; энд <span class="math inline">\(F_1,\ldots,F_M\)</span> нь <span class="math inline">\(\Omega\)</span>-ийн огтлолцохгүй дэд олонлогууд, <span class="math inline">\(d_k\)</span> нь эерэг тоонууд.</p>
+<ul>
+<li>(а) <span class="math inline">\(\int_\Omega f = \sum_{j=1}^N c_jm(E_j)\)</span> тул интеграл 0 ба хязгааргүйн хооронд байх нь тодорхой. Хэрэв <span class="math inline">\(f\)</span> бараг хаа сайгүй тэг бол бүх <span class="math inline">\(E_j\)</span> нь тэг хэмжээтэй байх ёстой (яагаад?), улмаар <span class="math inline">\(\int_\Omega f = 0\)</span>. Эсрэгээрээ, хэрэв <span class="math inline">\(\int_\Omega f = 0\)</span> бол <span class="math inline">\(\sum_{j=1}^N c_jm(E_j) = 0\)</span>; бүх <span class="math inline">\(c_j\)</span> эерэг тул энэ нь бүх <span class="math inline">\(m(E_j)\)</span> тэг байх үед л боломжтой. Гэхдээ тэгвэл <span class="math inline">\(\bigcup_{j=1}^N E_j\)</span> нь тэг хэмжээтэй, улмаар <span class="math inline">\(f\)</span> нь <span class="math inline">\(\Omega\)</span>-ийн бараг хаа сайгүй тэг байна.</li>
+<li>(б) <span class="math inline">\(E_0 := \Omega\setminus\bigcup_{j=1}^N E_j\)</span>, <span class="math inline">\(c_0 := 0\)</span> гэж бичвэл <span class="math inline">\(\Omega = E_0\cup E_1\cup\cdots\cup E_N\)</span> ба <span class="math display">\[f = \sum_{j=0}^{N} c_j\chi_{E_j}\]</span> болно. Үүнтэй адилаар <span class="math inline">\(F_0 := \Omega\setminus\bigcup_{k=1}^M F_k\)</span>, <span class="math inline">\(d_0 := 0\)</span> гэж бичвэл <span class="math display">\[g = \sum_{k=0}^{M} d_k\chi_{F_k}\]</span> болно. <span class="math inline">\(\Omega = E_0\cup\cdots\cup E_N = F_0\cup\cdots\cup F_M\)</span> тул <span class="math display">\[f = \sum_{j=0}^{N}\sum_{k=0}^{M} c_j\chi_{E_j\cap F_k}\]</span> ба <span class="math display">\[g = \sum_{k=0}^{M}\sum_{j=0}^{N} d_k\chi_{E_j\cap F_k},\]</span> улмаар <span class="math display">\[f+g = \sum_{0\le j\le N; 0\le k\le M}(c_j+d_k)\chi_{E_j\cap F_k}.\]</span> Лемм 8.1.9-ээр <span class="math display">\[\int_\Omega(f+g) = \sum_{0\le j\le N; 0\le k\le M}(c_j+d_k)m(E_j\cap F_k).\]</span> Нөгөө талаас, <span class="math display">\[\int_\Omega f = \sum_{0\le j\le N} c_jm(E_j) = \sum_{0\le j\le N; 0\le k\le M} c_jm(E_j\cap F_k)\]</span> ба үүнтэй адилаар <span class="math display">\[\int_\Omega g = \sum_{0\le k\le M} d_km(F_k) = \sum_{0\le j\le N; 0\le k\le M} d_km(E_j\cap F_k),\]</span> улмаар (б) мэдэгдэл биелнэ.</li>
+<li>(в) <span class="math inline">\(cf = \sum_{j=1}^N cc_j\chi_{E_j}\)</span> тул <span class="math inline">\(\int_\Omega cf = \sum_{j=1}^N cc_jm(E_j)\)</span>. <span class="math inline">\(\int_\Omega f = \sum_{j=1}^N c_jm(E_j)\)</span> тул мэдэгдэл биелнэ.</li>
+<li>(г) <span class="math inline">\(h := g-f\)</span> гэж бичье. Тэгвэл <span class="math inline">\(h\)</span> нь энгийн ба сөрөг бус, <span class="math inline">\(g = f+h\)</span>, улмаар (б)-ээр <span class="math inline">\(\int_\Omega g = \int_\Omega f+\int_\Omega h\)</span>. Гэхдээ (а)-аар <span class="math inline">\(\int_\Omega h \ge 0\)</span> тул мэдэгдэл биелнэ.</li>
+</ul>
+<p><span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 8.1.1.</strong> Лемм 8.1.3-ыг батал.</li>
+<li><strong>Дасгал 8.1.2.</strong> Лемм 8.1.4-ийг батал.</li>
+<li><strong>Дасгал 8.1.3.</strong> Лемм 8.1.5-ыг батал. (Зөвлөмж: <span class="math display">\[f_n(x) := \sup\left\{\frac{j}{2^n} : j \in \mathbf{Z}, \frac{j}{2^n} \le \min(f(x),2^n)\right\}\]</span> гэж тодорхойл; ө.х. <span class="math inline">\(f_n(x)\)</span> нь <span class="math inline">\(f(x)\)</span> эсвэл <span class="math inline">\(2^n\)</span>-ээс хэтрэхгүй <span class="math inline">\(2^{-n}\)</span>-ийн хамгийн их бүхэл үржвэр. <span class="math inline">\(f_1,f_2,f_3,\ldots\)</span> хэрхэн ажилладагийг харахын тулд зураг зурж болно. Дараа нь <span class="math inline">\(f_n\)</span> шаардлагатай бүх шинж чанарыг хангадгийг батал.)</li>
+</ul>
+</section>
+</section>
+<section id="сөрөг-биш-хэмжигдэх-функцүүдийн-интеграл" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="сөрөг-биш-хэмжигдэх-функцүүдийн-интеграл"><span class="header-section-number">9.2</span> Сөрөг биш хэмжигдэх функцүүдийн интеграл</h2>
+<p>Одоо бид сөрөг бус энгийн функцүүдийн интегралчлалаас сөрөг бус хэмжигдэх функцүүдийн интегралчлал руу шилжинэ. Бид хэмжигдэх функцүүдээ заримдаа <span class="math inline">\(+\infty\)</span> утга авч болохыг зөвшөөрнө.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.2.1 (Мажоризаци)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \Omega \to \mathbf{R}\)</span> нь функцүүд байг. Хэрэв бүх <span class="math inline">\(x \in \Omega\)</span>-ийн хувьд <span class="math inline">\(f(x) \ge g(x)\)</span> бол бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span>-ийг <strong>мажоризацилагна</strong>, эсвэл <span class="math inline">\(g\)</span> нь <span class="math inline">\(f\)</span>-ийг <strong>миноризацилагна</strong> гэнэ.</p>
+</div>
+</div>
+<p>Заримдаа бид “<span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span>-ийг мажоризацилагна” гэхийн оронд “<span class="math inline">\(f\)</span> нь <span class="math inline">\(g\)</span>-ийг давамгайлна” гэсэн хэллэг ашиглана.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.2.2 (Сөрөг бус функцүүдийн Лебегийн интеграл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to [0,\infty]\)</span> нь хэмжигдэх ба сөрөг бус функц байг. Тэгвэл <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(\Omega\)</span> дээрх <strong>Лебегийн интеграл</strong> <span class="math inline">\(\int_\Omega f\)</span>-ийг <span class="math display">\[\int_\Omega f := \sup\left\{\int_\Omega s : s \text{ нь энгийн ба сөрөг бус, мөн } f\text{-ийг миноризацилагна}\right\}\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.2.3.</strong> Уншигч энэ ойлголтыг 11.3.2-р тодорхойлолт дахь доод Риманы интегралтай харьцуулах хэрэгтэй. Сонирхолтой нь, бид энд энэ доод интегралыг дээд интегралтай тааруулах шаардлагагүй.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.2.4.</strong> <span class="math inline">\(\Omega'\)</span> нь <span class="math inline">\(\Omega\)</span>-ийн дурын хэмжигдэх дэд олонлог бол <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(\Omega'\)</span> дээр хязгаарласнаар <span class="math inline">\(\int_{\Omega'} f\)</span>-ийг ч мөн тодорхойлж болохыг анхаар; ө.х. <span class="math inline">\(\int_{\Omega'} f := \int_{\Omega'} f|_{\Omega'}\)</span>.</p>
+</blockquote>
+<p>Энэ тодорхойлолт нь сөрөг бус энгийн функцүүдийн Лебегийн интегралын өмнөх ойлголттой нийцэж байгаа эсэхийг шалгах хэрэгтэй; өөрөөр хэлбэл хэрэв <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь сөрөг бус энгийн функц бол энэ тодорхойлолтоор <span class="math inline">\(\int_\Omega f\)</span>-ийн утга өмнөх тодорхойлолтоор өгөгдсөн утгатай ижил байх ёстой. Гэхдээ <span class="math inline">\(f\)</span> нь өөрийгөө миноризацилагдах нь тодорхой бөгөөд <span class="math inline">\(f\)</span>-ийг миноризацилагдах бусад сөрөг бус энгийн <span class="math inline">\(s\)</span> функцийн <span class="math inline">\(\int_\Omega s\)</span> интеграл нь Өгүүлбэр 8.1.10(г)-ийн ачаар <span class="math inline">\(\int_\Omega f\)</span>-ээс бага буюу тэнцүү байх тул энэ нь тодорхой.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.2.5.</strong> <span class="math inline">\(\int_\Omega f\)</span> нь үргэлж 0-ээс багагүй байна, учир нь 0 нь энгийн, сөрөг бус бөгөөд <span class="math inline">\(f\)</span>-ийг миноризацилагна. Мэдээж <span class="math inline">\(\int_\Omega f\)</span> нь <span class="math inline">\(+\infty\)</span>-тэй тэнцэж болно.</p>
+</blockquote>
+<p>Сөрөг бус хэмжигдэх функцүүдийн Лебегийн интегралын зарим үндсэн шинж чанарууд (Өгүүлбэр 8.1.10-ыг орлуулна):</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.2.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь хэмжигдэх олонлог, <span class="math inline">\(f : \Omega \to [0,\infty]\)</span> ба <span class="math inline">\(g : \Omega \to [0,\infty]\)</span> нь сөрөг бус хэмжигдэх функцүүд байг.</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(0 \le \int_\Omega f \le \infty\)</span>. Цаашилбал, <span class="math inline">\(\int_\Omega f = 0\)</span> байх нь <span class="math inline">\(x \in \Omega\)</span> бараг бүрийн хувьд <span class="math inline">\(f(x) = 0\)</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй.</li>
+<li><strong>(б)</strong> Дурын эерэг <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(\int_\Omega cf = c\int_\Omega f\)</span>.</li>
+<li><strong>(в)</strong> Хэрэв бүх <span class="math inline">\(x \in \Omega\)</span>-ийн хувьд <span class="math inline">\(f(x) \le g(x)\)</span> бол <span class="math inline">\(\int_\Omega f \le \int_\Omega g\)</span>.</li>
+<li><strong>(г)</strong> Хэрэв <span class="math inline">\(x \in \Omega\)</span> бараг бүрийн хувьд <span class="math inline">\(f(x) = g(x)\)</span> бол <span class="math inline">\(\int_\Omega f = \int_\Omega g\)</span>.</li>
+<li><strong>(д)</strong> Хэрэв <span class="math inline">\(\Omega' \subseteq \Omega\)</span> хэмжигдэх бол <span class="math inline">\(\int_\Omega f = \int_\Omega f\chi_{\Omega'} \le \int_\Omega f\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.2.7.</strong> Өгүүлбэр 8.2.6(г) нь нэлээд сонирхолтой; энэ нь функция өөрийн утгыг ямар ч тэг хэмжээтэй олонлог дээр өөрчилж болно (жишээлбэл, функцийг рационал тоо бүр дээр өөрчилж болно), интегралд нь огт нөлөөлөхгүй гэж хэлдэг. Энэ нь бие даасан нэг цэг, эсвэл тэг хэмжээтэй олон цэг ч функцийн интегралд ямар нэг “санал өгөх эрхгүй” мэт; зөвхөн цэгүүдийн нийт олонлог л интегралд нөлөөлдөг.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.2.8.</strong> Бид нийлбэр ба интегралыг солихыг одоохондоо оролдохгүй байгааг анхаар. Тодорхойлолтоос <span class="math inline">\(\int_\Omega(f+g) \ge \int_\Omega f+\int_\Omega g\)</span> гэдгийг батлахад нэлээд хялбар (Дасгал 8.2.2), гэхдээ тэнцүү байдлыг батлахад илүү их ажил шаардагдах бөгөөд үүнийг дараа хийх болно.</p>
+</blockquote>
+<p>Өмнөх бүлгүүдэд харснаар бид интегралыг хязгаартай (эсвэл супремум зэрэг хязгаартай төстэй ойлголттой) үргэлж сольж чаддаггүй. Гэхдээ Лебегийн интегралын хувьд функцүүд өсөж байвал үүнийг хийх боломжтой:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 8.2.9 (Лебегийн монотон нийлэлтийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\((f_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(\Omega\)</span>-ээс <span class="math inline">\([0,+\infty]\)</span> руу чиглэсэн сөрөг бус хэмжигдэх функцүүдийн дараалал бөгөөд <span class="math display">\[0 \le f_1(x) \le f_2(x) \le f_3(x) \le \cdots \quad \text{бүх } x \in \Omega\text{-ийн хувьд}\]</span> утгаар өсөж байг. (<span class="math inline">\(f_n(x)\)</span> нь <span class="math inline">\(n\)</span>-ийн хувьд өсөж байна гэж үзэж байгааг анхаар; энэ нь <span class="math inline">\(f_n(x)\)</span> нь <span class="math inline">\(x\)</span>-ийн хувьд өсөх гэсэн ойлголтоос өөр.) Тэгвэл <span class="math display">\[0 \le \int_\Omega f_1 \le \int_\Omega f_2 \le \int_\Omega f_3 \le \cdots\]</span> ба <span class="math display">\[\int_\Omega\sup_n f_n = \sup_n\int_\Omega f_n.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхний дүгнэлт Өгүүлбэр 8.2.6(в)-аас тодорхой. Одоо хоёр дахь дүгнэлтийг баталъя. Өгүүлбэр 8.2.6(в)-аас дахин <span class="math display">\[\int_\Omega\sup_m f_m \ge \int_\Omega f_n\]</span> бүх <span class="math inline">\(n\)</span>-ийн хувьд; <span class="math inline">\(n\)</span>-ийн хувьд супремум авбал <span class="math display">\[\int_\Omega\sup_m f_m \ge \sup_n\int_\Omega f_n\]</span> гарна; энэ нь хүссэн дүгнэлтийн нэг хагас. Баталгааг дуусгахын тулд <span class="math display">\[\int_\Omega\sup_m f_m \le \sup_n\int_\Omega f_n\]</span> гэдгийг харуулах хэрэгтэй. <span class="math inline">\(\int_\Omega\sup_m f_m\)</span>-ийн тодорхойлолтоос <span class="math inline">\(\sup_m f_m\)</span>-ийг миноризацилагдах бүх сөрөг бус энгийн функцийн хувьд <span class="math display">\[\int_\Omega s \le \sup_n\int_\Omega f_n\]</span> гэдгийг харуулахад хангалттай. <span class="math inline">\(s\)</span>-ийг тогтооё. Бид <span class="math display">\[(1-\varepsilon)\int_\Omega s \le \sup_n\int_\Omega f_n\]</span> гэдгийг <span class="math inline">\(0 &lt; \varepsilon &lt; 1\)</span> бүрийн хувьд харуулах ба дараа нь <span class="math inline">\(\varepsilon \to 0\)</span> үед хязгаар авч мэдэгдэл гарна. <span class="math inline">\(\varepsilon\)</span>-ийг тогтооё. <span class="math inline">\(s\)</span>-ийн бүтээцээр <span class="math display">\[s(x) \le \sup_n f_n(x)\]</span> бүх <span class="math inline">\(x \in \Omega\)</span>-ийн хувьд. Иймд <span class="math inline">\(x \in \Omega\)</span> бүрийн хувьд <span class="math display">\[f_N(x) \ge (1-\varepsilon)s(x)\]</span> байх <span class="math inline">\(N\)</span> (<span class="math inline">\(x\)</span>-ээс хамаарах) оршин байна. <span class="math inline">\(f_n\)</span> өсөж байгаа тул энэ нь бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(f_n(x) \ge (1-\varepsilon)s(x)\)</span> гэдгийг илэрхийлнэ. Иймд <span class="math display">\[E_n := \{x \in \Omega : f_n(x) \ge (1-\varepsilon)s(x)\}\]</span> гэж тодорхойлбол <span class="math inline">\(E_1 \subseteq E_2 \subseteq E_3 \subseteq \cdots\)</span> ба <span class="math inline">\(\bigcup_{n=1}^\infty E_n = \Omega\)</span> болно. Бүх <span class="math inline">\(E_n\)</span> хэмжигдэхийг шалгахад хэцүү биш. Өгүүлбэр 8.2.6(б), (в), (д)-ээс <span class="math display">\[(1-\varepsilon)\int_{E_n} s = \int_{E_n}(1-\varepsilon)s \le \int_{E_n} f_n \le \int_\Omega f_n\]</span> байна. Аргументыг дуусгахын тулд <span class="math display">\[\sup_n\int_{E_n} s = \int_\Omega s\]</span> гэдгийг харуулахад хангалттай. <span class="math inline">\(s\)</span> нь энгийн функц тул <span class="math inline">\(s = \sum_{j=1}^N c_j\chi_{F_j}\)</span> гэж бичиж болно; энд <span class="math inline">\(F_j\)</span> нь хэмжигдэх, <span class="math inline">\(c_j\)</span> нь эерэг. Мөн <span class="math display">\[\int_\Omega s = \sum_{j=1}^{N} c_jm(F_j)\]</span> ба <span class="math display">\[\int_{E_n} s = \int_{E_n}\sum_{j=1}^{N} c_j\chi_{F_j\cap E_n} = \sum_{j=1}^{N} c_jm(F_j\cap E_n)\]</span> тул <span class="math display">\[\sup_n m(F_j\cap E_n) = m(F_j)\]</span> гэдгийг <span class="math inline">\(j\)</span> бүрийн хувьд харуулахад хангалттай. Гэхдээ энэ нь Дасгал 7.2.3(а)-аас гарна. <span class="math inline">\(\square\)</span></p>
+<p>Энэ теорем нь маш хэрэгтэй. Жишээлбэл, бид одоо нэмэх ба интегралчлалыг сольж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.2.10 (Нэмэх ба интегралчлалын солилцоо)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to [0,\infty]\)</span> ба <span class="math inline">\(g : \Omega \to [0,\infty]\)</span> нь хэмжигдэх функцүүд байг. Тэгвэл <span class="math inline">\(\int_\Omega(f+g) = \int_\Omega f+\int_\Omega g\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Лемм 8.1.5-аар <span class="math inline">\(0 \le s_1 \le s_2 \le \cdots \le f\)</span> ба <span class="math inline">\(\sup_n s_n = f\)</span> байх энгийн функцүүдийн <span class="math inline">\(s_n\)</span> дараалал, мөн үүнтэй адилаар <span class="math inline">\(0 \le t_1 \le t_2 \le \cdots \le g\)</span> ба <span class="math inline">\(\sup_n t_n = g\)</span> байх <span class="math inline">\(t_n\)</span> дараалал оршин байна. <span class="math inline">\(s_n\)</span> ба <span class="math inline">\(t_n\)</span> өсөж байгаа тул <span class="math inline">\(s_n+t_n\)</span> ч мөн өсөж байгаа ба <span class="math inline">\(\sup_n(s_n+t_n) = f+g\)</span> гэдгийг шалгахад хялбар (яагаад?). Монотон нийлэлтийн теоремоор (Теорем 8.2.9) <span class="math display">\[
+\begin{aligned}
+\int_\Omega f &amp;= \sup_n\int_\Omega s_n, \\
+\int_\Omega g &amp;= \sup_n\int_\Omega t_n, \\
+\int_\Omega(f+g) &amp;= \sup_n\int_\Omega(s_n+t_n).
+\end{aligned}
+\]</span> Гэхдээ Өгүүлбэр 8.1.10(б)-ээр <span class="math inline">\(\int_\Omega(s_n+t_n) = \int_\Omega s_n+\int_\Omega t_n\)</span>. Өгүүлбэр 8.1.9(г)-ээр <span class="math inline">\(\int_\Omega s_n\)</span> ба <span class="math inline">\(\int_\Omega t_n\)</span> хоёулаа <span class="math inline">\(n\)</span>-ийн хувьд өсөж байгаа тул <span class="math display">\[\sup_n\left(\int_\Omega s_n+\int_\Omega t_n\right) = \left(\sup_n\int_\Omega s_n\right)+\left(\sup_n\int_\Omega t_n\right)\]</span> ба мэдэгдэл биелнэ. <span class="math inline">\(\square\)</span></p>
+<p>Мэдээж хүн хоёр функцийн нийлбэртэй интегралыг сольж чаддаг бол индукцаар хязгааргүй тооны функцийн нийлбэртэй ч сольж чадна. Бүр гайхмаар нь хязгааргүй нийлбэрүүдтэй ч сольж болно, хэрэв бүх функц сөрөг бус бол:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 8.2.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(g_1,g_2,\ldots\)</span> нь <span class="math inline">\(\Omega\)</span>-ээс <span class="math inline">\([0,\infty]\)</span> руу чиглэсэн сөрөг бус хэмжигдэх функцүүдийн дараалал байг. Тэгвэл <span class="math display">\[\int_\Omega\sum_{n=1}^{\infty} g_n = \sum_{n=1}^{\infty}\int_\Omega g_n.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.2.12.</strong> Дээрх нийлбэрүүдийн нийлэлтийн тухай юу ч үзэх шаардлагагүйг анхаар; хоёр тал <span class="math inline">\(+\infty\)</span>-тэй тэнцэж болно. Гэхдээ бид <strong>сөрөг бус</strong> байхыг шаардах хэрэгтэй; Дасгал 8.3.4-ийг үзнэ үү.</p>
+</blockquote>
+<p>Хязгаар ба интегралыг сольж болох эсэхийг ч асууж болно; өөрөөр хэлбэл <span class="math display">\[\int_\Omega\lim_{n\to\infty} f_n = \lim_{n\to\infty}\int_\Omega f_n\]</span> гэдэг нь үнэн үү? Харамсалтай нь дараах “хөдөлж буй бөмбөрцөг” жишээнээс харвал энэ нь үнэн биш. <span class="math inline">\(n = 1,2,3,\ldots\)</span> бүрийн хувьд <span class="math inline">\(f_n : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f_n = \chi_{[n,n+1)}\)</span> функц байг. Тэгвэл <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(\lim_{n\to\infty} f_n(x) = 0\)</span>, гэхдээ <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(\int_{\mathbf{R}} f_n = 1\)</span>, улмаар <span class="math inline">\(\lim_{n\to\infty}\int_{\mathbf{R}} f_n = 1 \ne 0\)</span>. Өөрөөр хэлбэл, хязгаар функц <span class="math inline">\(\lim_{n\to\infty} f_n\)</span> нь анхны интегралуудын аль нэгээс хамаагүй бага интегралтай болж чадна. Гэхдээ Фатугийн дараах маш хэрэгтэй лемм нь эсрэгээрээ, ө.х. хязгаар функцийн интеграл анхны интегралуудын (хязгаараас) илүү том байх ямар ч арга байхгүйг харуулна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.2.13 (Фатугийн лемм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f_1,f_2,\ldots\)</span> нь <span class="math inline">\(\Omega\)</span>-ээс <span class="math inline">\([0,\infty]\)</span> руу чиглэсэн сөрөг бус функцүүдийн дараалал байг. Тэгвэл <span class="math display">\[\int_\Omega\liminf_{n\to\infty} f_n \le \liminf_{n\to\infty}\int_\Omega f_n.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эргэн санавал <span class="math display">\[\liminf_{n\to\infty} f_n = \sup_n\left(\inf_{m\ge n} f_m\right)\]</span> байх тул монотон нийлэлтийн теоремоор <span class="math display">\[\int_\Omega\liminf_{n\to\infty} f_n = \sup_n\int_\Omega\left(\inf_{m\ge n} f_m\right).\]</span> Өгүүлбэр 8.2.6(в)-аар <span class="math display">\[\int_\Omega\left(\inf_{m\ge n} f_m\right) \le \int_\Omega f_j\]</span> бүх <span class="math inline">\(j \ge n\)</span>-ийн хувьд; <span class="math inline">\(j\)</span>-ийн хувьд инфимум авбал <span class="math display">\[\int_\Omega\left(\inf_{m\ge n} f_m\right) \le \inf_{j\ge n}\int_\Omega f_j\]</span> гарна. Иймд <span class="math display">\[\int_\Omega\liminf_{n\to\infty} f_n \le \sup_n\inf_{j\ge n}\int_\Omega f_j = \liminf_{n\to\infty}\int_\Omega f_n\]</span> болно; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Бид функцүүдээ зарим цэг дээр <span class="math inline">\(+\infty\)</span> утга авч болохыг зөвшөөрч байгааг анхаар. Функц <span class="math inline">\(+\infty\)</span> утга авсан ч төгсгөлөг интегралтай байх боломжтой; жишээлбэл, <span class="math inline">\(E\)</span> нь тэг хэмжээтэй олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь <span class="math inline">\(E\)</span> дээр <span class="math inline">\(+\infty\)</span>, бусад газарт 0-тэй тэнцүү бол Өгүүлбэр 8.2.6(а)-аар <span class="math inline">\(\int_\Omega f = 0\)</span>. Гэхдээ хэрэв интеграл төгсгөлөг бол функц бараг хаа сайгүй төгсгөлөг байх ёстой:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.2.14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to [0,\infty]\)</span> нь <span class="math inline">\(\int_\Omega f\)</span> төгсгөлөг байх сөрөг бус хэмжигдэх функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь бараг хаа сайгүй төгсгөлөг (ө.х. <span class="math inline">\(\{x \in \Omega : f(x) = +\infty\}\)</span> олонлог тэг хэмжээтэй).</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Мөрдөлгөө 8.2.11 ба Лемм 8.2.14-өөс нэг хэрэгтэй лемм гарна:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.2.15 (Борель–Кантеллийн лемм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega_1,\Omega_2,\ldots\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн, <span class="math inline">\(\sum_{n=1}^\infty m(\Omega_n)\)</span> төгсгөлөг байх хэмжигдэх дэд олонлогууд байг. Тэгвэл <span class="math display">\[\{x \in \mathbf{R}^n : x \in \Omega_n \text{ хязгааргүй олон } n\text{-ийн хувьд}\}\]</span> олонлог нь тэг хэмжээтэй. Өөрөөр хэлбэл, бараг бүх цэг зөвхөн төгсгөлөг тооны <span class="math inline">\(\Omega_n\)</span>-д харьяалагдана.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.2.5-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><p><strong>Дасгал 8.2.1.</strong> Өгүүлбэр 8.2.6-г батал. (Зөвлөмж: Өгүүлбэр 8.1.10-ын баталгааг дуурайхыг бүү оролд; харин Өгүүлбэр 8.1.10 ба Тодорхойлолт 8.2.2-ыг ашиглахыг оролд. (а)-ийн нэг чиглэлийн хувьд <span class="math inline">\(\int_\Omega f = 0\)</span> гэдгээс эхэлж, <span class="math inline">\(n = 1,2,3,\ldots\)</span> бүрийн хувьд <span class="math inline">\(m(\{x \in \Omega : f(x) &gt; 1/n\}) = 0\)</span> гэж дүгнэ, дараа нь тооллогдох дэд нэмэгдэх чанарыг ашигла. (д)-ийг батлахын тулд эхлээд энгийн функцүүдийн хувьд батал.)</p></li>
+<li><p><strong>Дасгал 8.2.2.</strong> <span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to [0,+\infty]\)</span> ба <span class="math inline">\(g : \Omega \to [0,+\infty]\)</span> нь хэмжигдэх функцүүд байг. Теорем 8.2.9 эсвэл Лемм 8.2.10-ыг ашиглахгүйгээр <span class="math inline">\(\int_\Omega(f+g) \ge \int_\Omega f+\int_\Omega g\)</span> гэдгийг батал.</p></li>
+<li><p><strong>Дасгал 8.2.3.</strong> Мөрдөлгөө 8.2.11-ийг батал. (Зөвлөмж: <span class="math inline">\(f_N := \sum_{n=1}^N g_n\)</span> гэж үзээд монотон нийлэлтийн теоремыг ашигла.)</p></li>
+<li><p><strong>Дасгал 8.2.4.</strong> Лемм 8.2.14-ийг батал.</p></li>
+<li><p><strong>Дасгал 8.2.5.</strong> Мөрдөлгөө 8.2.11 ба Лемм 8.2.14-ийг ашиглан Лемм 8.2.15-ыг батал. (Зөвлөмж: <span class="math inline">\(\chi_{\Omega_n}\)</span> индикатор функцүүдийг ашигла.)</p></li>
+<li><p><strong>Дасгал 8.2.6.</strong> <span class="math inline">\(p &gt; 2\)</span> ба <span class="math inline">\(c &gt; 0\)</span> байг. Борель–Кантеллийн леммийг ашиглан <span class="math display">\[\left\{x \in [0,1] : \left|x-\frac{a}{q}\right| \le \frac{c}{q^p} \text{ хязгааргүй олон эерэг бүхэл } a,q\text{-ийн хувьд}\right\}\]</span> олонлог тэг хэмжээтэй гэдгийг харуул. (Зөвлөмж: зөвхөн <span class="math inline">\(0 \le a \le q\)</span> мужид байх <span class="math inline">\(a\)</span> бүхэл тоонуудыг авч үзэхэд хангалттай (яагаад?). Мөрдөлгөө 11.6.5-ыг ашиглан <span class="math inline">\(\sum_{q=1}^\infty \frac{c(q+1)}{q^p}\)</span> нийлбэр төгсгөлөг гэдгийг харуул.)</p></li>
+<li><p><strong>Дасгал 8.2.7.</strong> Бодит <span class="math inline">\(x \in \mathbf{R}\)</span> тоог, хэрэв тэгээс ялгаатай бүх бүхэл <span class="math inline">\(q\)</span> ба бүх бүхэл <span class="math inline">\(a\)</span>-ийн хувьд <span class="math inline">\(|x-a/q| &gt; C/|q|^p\)</span> байх <span class="math inline">\(p,C &gt; 0\)</span> бодит тоонууд оршин байвал <strong>диофант</strong> гэнэ. Дасгал 8.2.6-г ашиглан бараг бүх бодит тоо диофант гэдгийг харуул. (Зөвлөмж: эхлээд <span class="math inline">\([0,1]\)</span> завсар дээр ажилла. <span class="math inline">\(p\)</span> ба <span class="math inline">\(C\)</span>-г рационал гэж авч болох ба <span class="math inline">\(p &gt; 2\)</span> гэж авч болохыг харуул. Дараа нь тэг хэмжээтэй олонлогуудын тооллогдох нэгдэл тэг хэмжээтэй гэдгийг ашигла.)</p></li>
+<li><p><strong>Дасгал 8.2.8.</strong> Эерэг бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f_n : \mathbf{R} \to [0,\infty)\)</span> нь <span class="math display">\[\int_{\mathbf{R}} f_n \le \frac{1}{4^n}\]</span> байх сөрөг бус хэмжигдэх функц байг. <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(m(E) \le \varepsilon\)</span> байх, бүх <span class="math inline">\(x \in \mathbf{R}\setminus E\)</span>-ийн хувьд <span class="math inline">\(f_n(x)\)</span> цэгэн байдлаар тэг рүү нийлэх Лебегийн хэмжээтэй <span class="math inline">\(E\)</span> олонлог оршин байна гэдгийг харуул. (Зөвлөмж: эхлээд бүх <span class="math inline">\(n = 1,2,3,\ldots\)</span>-ийн хувьд <span class="math inline">\(m(\{x \in \mathbf{R} : f_n(x) &gt; \frac{1}{\varepsilon 2^n}\}) \le \frac{\varepsilon}{2^n}\)</span> гэдгийг батал, дараа нь <span class="math inline">\(\{x \in \mathbf{R} : f_n(x) &gt; \frac{1}{\varepsilon 2^n}\}\)</span> олонлогуудын нэгдлийг авч үз.)</p></li>
+<li><p><strong>Дасгал 8.2.9.</strong> Эерэг бүхэл <span class="math inline">\(n\)</span> бүрийн хувьд <span class="math inline">\(f_n : [0,1] \to [0,\infty)\)</span> нь цэгэн байдлаар тэг рүү нийлэх сөрөг бус хэмжигдэх функц байг. <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд Лебегийн хэмжээ <span class="math inline">\(m(E) \le \varepsilon\)</span> байх, бүх <span class="math inline">\(x \in [0,1]\setminus E\)</span>-ийн хувьд <span class="math inline">\(f_n(x)\)</span> тэг рүү <strong>жигд</strong> нийлэх <span class="math inline">\(E\)</span> олонлог оршин байна гэдгийг харуул. (Энэ нь <strong>Егоровын теорем</strong>-ын тусгай тохиолдол. Үүнийг батлахын тулд эхлээд дурын эерэг бүхэл <span class="math inline">\(m\)</span>-ийн хувьд <span class="math inline">\(m(\{x \in [0,1] : f_n(x) &gt; 1/m \text{ бүх } n \ge N\text{-ийн хувьд}\}) \le \varepsilon/2^m\)</span> байх <span class="math inline">\(N &gt; 0\)</span> олддогийг харуул. Хэрэв <span class="math inline">\([0,1]\)</span>-ийг <span class="math inline">\(\mathbf{R}\)</span>-ээр сольвол мэдэгдэл үнэн хэвээр байх уу?)</p></li>
+<li><p><strong>Дасгал 8.2.10.</strong> <span class="math inline">\(\sum_{m=1}^\infty f(n,m)\)</span> нь <span class="math inline">\(n\)</span> бүрийн хувьд нийлэх, <span class="math inline">\(\lim_{n\to\infty} f(n,m)\)</span> нь <span class="math inline">\(m\)</span> бүрийн хувьд оршин байх, гэхдээ <span class="math display">\[\lim_{n\to\infty}\sum_{m=1}^{\infty} f(n,m) \ne \sum_{m=1}^{\infty}\lim_{n\to\infty} f(n,m)\]</span> байх, <span class="math inline">\(\mathbf{N}\times\mathbf{N}\)</span>-ээс <span class="math inline">\(\mathbf{R}^+\)</span> руу чиглэсэн зааглагдсан сөрөг бус <span class="math inline">\(f\)</span> функцийн жишээ өг. (Зөвлөмж: хөдөлж буй бөмбөрцөг жишээг өөрчил. Зөвхөн 0 ба 1 утга авдаг <span class="math inline">\(f\)</span> функцийг ашиглаж ч болно.) Энэ нь хязгаар ба хязгааргүй нийлбэрийг солих нь аюултай гэдгийг харуулна.</p></li>
+</ul>
+</section>
+</section>
+<section id="абсолют-интегралчлагдах-функцүүдийн-интегралчлал" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="абсолют-интегралчлагдах-функцүүдийн-интегралчлал"><span class="header-section-number">9.3</span> Абсолют интегралчлагдах функцүүдийн интегралчлал</h2>
+<p>Бид сөрөг бус функцүүдийн Лебегийн интегралын онолыг одоо дуусгалаа. Одоо эерэг ба сөрөг утга хоёуланг авч болох функцүүдийг хэрхэн интегралчлахыг авч үзье. Гэхдээ бид <span class="math inline">\(+\infty+(-\infty)\)</span> гэсэн тодорхойгүй илэрхийллээс зайлсхийхийг хүсч байгаа тул анхаарлаа хэмжигдэх функцүүдийн нэг дэд класс болох <strong>абсолют интегралчлагдах функцүүд</strong>-д хязгаарлана.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.3.1 (Абсолют интегралчлагдах функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог байг. Хэмжигдэх <span class="math inline">\(f : \Omega \to \mathbf{R}^*\)</span> функцийг, хэрэв <span class="math inline">\(\int_\Omega |f|\)</span> интеграл төгсгөлөг бол <strong>абсолют интегралчлагдах</strong> гэнэ.</p>
+</div>
+</div>
+<p>Мэдээж <span class="math inline">\(|f|\)</span> нь үргэлж сөрөг бус тул <span class="math inline">\(f\)</span> тэмдэгээ сольсон ч энэ тодорхойлолт утга учиртай. Абсолют интегралчлагдах функцүүдийг <strong><span class="math inline">\(L^1(\Omega)\)</span> функцүүд</strong> гэж ч нэрлэдэг.</p>
+<p>Хэрэв <span class="math inline">\(f : \Omega \to \mathbf{R}^*\)</span> нь функц бол <strong>эерэг хэсэг</strong> <span class="math inline">\(f^+ : \Omega \to [0,\infty]\)</span> ба <strong>сөрөг хэсэг</strong> <span class="math inline">\(f^- : \Omega \to [0,\infty]\)</span>-ийг <span class="math display">\[f^+ := \max(f,0); \qquad f^- := -\min(f,0)\]</span> томьёогоор тодорхойлно. Мөрдөлгөө 7.5.6-аас (<span class="math inline">\(\mathbf{R}^*\)</span>-д утга авдаг функцүүд рүү хялбархан өргөтгөж болно) <span class="math inline">\(f^+\)</span> ба <span class="math inline">\(f^-\)</span> хэмжигдэхийг мэднэ. Мөн <span class="math inline">\(f^+\)</span> ба <span class="math inline">\(f^-\)</span> нь сөрөг бус, <span class="math inline">\(f = f^+-f^-\)</span>, <span class="math inline">\(|f| = f^++f^-\)</span> гэдгийг ажигла (яагаад?).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.3.2 (Лебегийн интеграл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \Omega \to \mathbf{R}^*\)</span> нь абсолют интегралчлагдах функц байг. <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(\Omega\)</span> дээрх <strong>Лебегийн интеграл</strong> <span class="math inline">\(\int_\Omega f\)</span>-ийг <span class="math display">\[\int_\Omega f := \int_\Omega f^+-\int_\Omega f^-\]</span> хэмжигдэхүүнээр тодорхойлно.</p>
+</div>
+</div>
+<p><span class="math inline">\(f\)</span> абсолют интегралчлагдах тул <span class="math inline">\(\int_\Omega f^+\)</span> ба <span class="math inline">\(\int_\Omega f^-\)</span> нь <span class="math inline">\(\int_\Omega |f|\)</span>-ээс бага буюу тэнцүү, улмаар төгсгөлөг гэдгийг анхаар. Иймд <span class="math inline">\(\int_\Omega f\)</span> нь үргэлж төгсгөлөг; бид <span class="math inline">\(+\infty-(+\infty)\)</span> гэсэн тодорхойгүй хэлбэртэй хэзээ ч тулгарахгүй.</p>
+<p>Энэ тодорхойлолт нь сөрөг бус функцүүдийн Лебегийн интегралын өмнөх тодорхойлолттой нийцэж байгааг анхаар, учир нь хэрэв <span class="math inline">\(f\)</span> сөрөг бус бол <span class="math inline">\(f^+ = f\)</span>, <span class="math inline">\(f^- = 0\)</span>. Мөн бидэнд хэрэгтэй <strong>гурвалжны тэнцэтгэлгүй байдал</strong> <span class="math display">\[\left|\int_\Omega f\right| \le \int_\Omega f^++\int_\Omega f^- = \int_\Omega |f| \tag{8.1}\]</span> бий (Дасгал 8.3.1).</p>
+<p>Лебегийн интегралын өөр хэд хэдэн шинж чанар:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.3.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь хэмжигдэх олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \Omega \to \mathbf{R}\)</span> нь абсолют интегралчлагдах функцүүд байг.</p>
+<ul>
+<li><strong>(а)</strong> Дурын бодит <span class="math inline">\(c\)</span> тооны (эерэг, тэг эсвэл сөрөг) хувьд <span class="math inline">\(cf\)</span> нь абсолют интегралчлагдах ба <span class="math inline">\(\int_\Omega cf = c\int_\Omega f\)</span>.</li>
+<li><strong>(б)</strong> <span class="math inline">\(f+g\)</span> нь абсолют интегралчлагдах ба <span class="math inline">\(\int_\Omega(f+g) = \int_\Omega f+\int_\Omega g\)</span>.</li>
+<li><strong>(в)</strong> Хэрэв бүх <span class="math inline">\(x \in \Omega\)</span>-ийн хувьд <span class="math inline">\(f(x) \le g(x)\)</span> бол <span class="math inline">\(\int_\Omega f \le \int_\Omega g\)</span>.</li>
+<li><strong>(г)</strong> Хэрэв <span class="math inline">\(x \in \Omega\)</span> бараг бүрийн хувьд <span class="math inline">\(f(x) = g(x)\)</span> бол <span class="math inline">\(\int_\Omega f = \int_\Omega g\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 8.3.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Өмнөх хэсэгт дурдсанчлан хязгаар ба интегралыг заавал сольж болохгүй, <span class="math inline">\(\lim\int f_n = \int\lim f_n\)</span> байх албагүй; хөдөлж буй бөмбөрцөг жишээ үүнийг харуулсан. Гэхдээ хэрэв <span class="math inline">\(f_n\)</span> функцүүд бүгд нэг абсолют интегралчлагдах функцээр мажоризацилагдаж байгааг мэдвэл хөдөлж буй бөмбөрцөг жишээг хасаж, хязгаар ба интегралыг амжилттай сольж болно. Энэ чухал теоремыг <strong>Лебегийн давамгайлсан нийлэлтийн теорем</strong> гэдэг бөгөөд маш хэрэгтэй:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 8.3.4 (Лебегийн давамгайлсан нийлэлтийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f_1,f_2,\ldots\)</span> нь <span class="math inline">\(\Omega\)</span>-ээс <span class="math inline">\(\mathbf{R}^*\)</span> руу чиглэсэн, цэгэн байдлаар нийлэх хэмжигдэх функцүүдийн дараалал байг. Мөн бүх <span class="math inline">\(x \in \Omega\)</span> ба <span class="math inline">\(n = 1,2,3,\ldots\)</span>-ийн хувьд <span class="math inline">\(|f_n(x)| \le F(x)\)</span> байх абсолют интегралчлагдах <span class="math inline">\(F : \Omega \to [0,\infty]\)</span> функц оршин байг. Тэгвэл <span class="math display">\[\int_\Omega\lim_{n\to\infty} f_n = \lim_{n\to\infty}\int_\Omega f_n.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Хэрэв <span class="math inline">\(F\)</span> нь эерэг хэмжээтэй олонлог дээр төгсгөлгүй байсан бол <span class="math inline">\(F\)</span> абсолют интегралчлагдахгүй байх байсан; иймд <span class="math inline">\(F\)</span> төгсгөлгүй байх олонлог нь тэг хэмжээтэй. Бид энэ олонлогийг <span class="math inline">\(\Omega\)</span>-ээс хасаж болно (энэ нь интегралуудад нөлөөлөхгүй), улмаар ерөнхий байдлыг алдалгүйгээр <span class="math inline">\(F(x)\)</span> нь <span class="math inline">\(x \in \Omega\)</span> бүрийн хувьд төгсгөлөг гэж үзэж болно; энэ нь <span class="math inline">\(f_n(x)\)</span>-ийн хувьд ч мөн адил мэдэгдэл юм.</p>
+<p><span class="math inline">\(f : \Omega \to \mathbf{R}^*\)</span> нь <span class="math inline">\(f(x) := \lim_{n\to\infty} f_n(x)\)</span> функц байг; энэ функц таамаглалаар оршин байна. Лемм 7.5.10-аар <span class="math inline">\(f\)</span> хэмжигдэнэ. Мөн бүх <span class="math inline">\(n\)</span> ба <span class="math inline">\(x \in \Omega\)</span>-ийн хувьд <span class="math inline">\(|f_n(x)| \le F(x)\)</span> тул <span class="math inline">\(f_n\)</span> бүр абсолют интегралчлагдах ба хязгаар авбал <span class="math inline">\(x \in \Omega\)</span> бүрийн хувьд <span class="math inline">\(|f(x)| \le F(x)\)</span> гарна, улмаар <span class="math inline">\(f\)</span> ч мөн абсолют интегралчлагдана. Бидний зорилго <span class="math inline">\(\lim_{n\to\infty}\int_\Omega f_n = \int_\Omega f\)</span> гэдгийг харуулах юм.</p>
+<p><span class="math inline">\(F+f_n\)</span> функцүүд сөрөг бус бөгөөд <span class="math inline">\(F+f\)</span> руу цэгэн байдлаар нийлнэ. Иймд Фатугийн лемм (Лемм 8.2.13)-ээр <span class="math display">\[\int_\Omega F+f \le \liminf_{n\to\infty}\int_\Omega F+f_n,\]</span> улмаар <span class="math display">\[\int_\Omega f \le \liminf_{n\to\infty}\int_\Omega f_n.\]</span> Гэхдээ <span class="math inline">\(F-f_n\)</span> функцүүд ч мөн сөрөг бус бөгөөд <span class="math inline">\(F-f\)</span> руу цэгэн байдлаар нийлнэ. Дахин Фатугийн леммээр <span class="math display">\[\int_\Omega F-f \le \liminf_{n\to\infty}\int_\Omega F-f_n.\]</span> Баруун гар тал нь <span class="math inline">\(\int_\Omega F-\limsup_{n\to\infty}\int_\Omega f_n\)</span> (яагаад lim inf нь lim sup болсон бэ?), иймд <span class="math display">\[\int_\Omega f \ge \limsup_{n\to\infty}\int_\Omega f_n.\]</span> Ийнхүү <span class="math inline">\(\int_\Omega f_n\)</span>-ийн lim inf ба lim sup хоёулаа <span class="math inline">\(\int_\Omega f\)</span>-тэй тэнцүү; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Эцэст нь бид өөрөө тийм ч сонирхолтой биш боловч дараа нь хэрэгтэй үр дагаваруудтай нэг леммийг тэмдэглэе.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 8.3.5 (Дээд ба доод Лебегийн интеграл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь функц (заавал хэмжигдэх албагүй) байг. <strong>Дээд Лебегийн интеграл</strong> <span class="math inline">\(\overline{\int}_\Omega f\)</span>-ийг <span class="math display">\[\overline{\int}_\Omega f := \inf\left\{\int_\Omega g : g \text{ нь } \Omega\text{-ээс } \mathbf{R}\text{ руу чиглэсэн, } f\text{-ийг мажоризацилагдах абсолют интегралчлагдах функц}\right\}\]</span> гэж, <strong>доод Лебегийн интеграл</strong> <span class="math inline">\(\underline{\int}_\Omega f\)</span>-ийг <span class="math display">\[\underline{\int}_\Omega f := \sup\left\{\int_\Omega g : g \text{ нь } \Omega\text{-ээс } \mathbf{R}\text{ руу чиглэсэн, } f\text{-ийг миноризацилагдах абсолют интегралчлагдах функц}\right\}\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p><span class="math inline">\(\underline{\int}_\Omega f \le \overline{\int}_\Omega f\)</span> гэдгийг харахад хялбар (яагаад? Өгүүлбэр 8.3.3(в)-ийг ашигла). <span class="math inline">\(f\)</span> абсолют интегралчлагдах үед тэнцүү байх нь тодорхой (яагаад?). Эсрэг нь ч мөн үнэн:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 8.3.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f : \Omega \to \mathbf{R}\)</span> нь функц (заавал хэмжигдэх албагүй) байг. <span class="math inline">\(A\)</span> нь бодит тоо бөгөөд <span class="math inline">\(\overline{\int}_\Omega f = \underline{\int}_\Omega f = A\)</span> гэж үзье. Тэгвэл <span class="math inline">\(f\)</span> абсолют интегралчлагдах ба <span class="math display">\[\int_\Omega f = \overline{\int}_\Omega f = \underline{\int}_\Omega f = A.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дээд Лебегийн интегралын тодорхойлолтоор бүхэл <span class="math inline">\(n \ge 1\)</span> бүрийн хувьд <span class="math inline">\(f\)</span>-ийг мажоризацилагдах, <span class="math inline">\(\int_\Omega f_n^+ \le A+1/n\)</span> байх абсолют интегралчлагдах <span class="math inline">\(f_n^+ : \Omega \to \mathbf{R}\)</span> функцийг олж болно. Үүнтэй адилаар <span class="math inline">\(f\)</span>-ийг миноризацилагдах, <span class="math inline">\(\int_\Omega f_n^- \ge A-1/n\)</span> байх абсолют интегралчлагдах <span class="math inline">\(f_n^- : \Omega \to \mathbf{R}\)</span> функцийг олж болно.</p>
+<p><span class="math inline">\(F^+ := \inf_n f_n^+\)</span>, <span class="math inline">\(F^- := \sup_n f_n^-\)</span> гэж үзье. Тэгвэл <span class="math inline">\(F^+\)</span> ба <span class="math inline">\(F^-\)</span> нь хэмжигдэх (Лемм 7.5.10-аар) ба абсолют интегралчлагдах (учир нь жишээлбэл <span class="math inline">\(f_1^+\)</span> ба <span class="math inline">\(f_1^-\)</span> абсолют интегралчлагдах функцүүдийн хооронд шахагдсан). Мөн <span class="math inline">\(F^+\)</span> нь <span class="math inline">\(f\)</span>-ийг мажоризацилагдах, <span class="math inline">\(F^-\)</span> нь <span class="math inline">\(f\)</span>-ийг миноризацилагдах. Эцэст нь <span class="math display">\[\int_\Omega F^+ \le \int_\Omega f_n^+ \le A+\frac{1}{n}\]</span> бүх <span class="math inline">\(n\)</span>-ийн хувьд, улмаар <span class="math display">\[\int_\Omega F^+ \le A.\]</span> Үүнтэй адилаар <span class="math display">\[\int_\Omega F^- \ge A.\]</span> Гэхдээ <span class="math inline">\(F^+\)</span> нь <span class="math inline">\(F^-\)</span>-ийг мажоризацилагдах тул <span class="math inline">\(\int_\Omega F^+ \ge \int_\Omega F^-\)</span>. Иймд заавал <span class="math display">\[\int_\Omega F^+ = \int_\Omega F^- = A.\]</span> Ялангуяа <span class="math display">\[\int_\Omega F^+-F^- = 0.\]</span> Өгүүлбэр 8.2.6(а)-аар бараг бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(F^+(x) = F^-(x)\)</span>. Гэхдээ <span class="math inline">\(f\)</span> нь <span class="math inline">\(F^-\)</span> ба <span class="math inline">\(F^+\)</span>-ийн хооронд шахагдсан тул бараг бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(f(x) = F^+(x) = F^-(x)\)</span>. Ялангуяа <span class="math inline">\(f\)</span> нь абсолют интегралчлагдах <span class="math inline">\(F^+\)</span> функцээс зөвхөн тэг хэмжээтэй олонлог дээр л ялгаатай тул хэмжигдэх (Дасгал 7.5.5-ыг үзнэ үү) ба абсолют интегралчлагдах бөгөөд <span class="math display">\[\int_\Omega f = \int_\Omega F^+ = \int_\Omega F^- = A\]</span> болно; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 8.3.1.</strong> <span class="math inline">\(\Omega\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн хэмжигдэх дэд олонлог, <span class="math inline">\(f\)</span> нь абсолют интегралчлагдах функц байх бүрд (8.1)-ийг батал.</li>
+<li><strong>Дасгал 8.3.2.</strong> Өгүүлбэр 8.3.3-ыг батал. (Зөвлөмж: (б)-ийн хувьд <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span>, <span class="math inline">\(f+g\)</span>-ийг эерэг ба сөрөг хэсгүүдэд задалж, бүх зүйлийг зөвхөн сөрөг бус функцүүдийн интегралаар илэрхийлэхийг оролд; Лемм 8.2.10-ыг ашигла.)</li>
+<li><strong>Дасгал 8.3.3.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь абсолют интегралчлагдах хэмжигдэх функцүүд бөгөөд бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f(x) \le g(x)\)</span>, <span class="math inline">\(\int_{\mathbf{R}} f = \int_{\mathbf{R}} g\)</span> байг. Бараг бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f(x) = g(x)\)</span> (ө.х. тэг хэмжээтэй олонлогийг эс тооцвол бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f(x) = g(x)\)</span>) гэдгийг харуул.</li>
+<li><strong>Дасгал 8.3.4.</strong> <span class="math inline">\(n = 1,2,3,\ldots\)</span> бүрийн хувьд <span class="math inline">\(f_n : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f_n = \chi_{[n,n+1)}-\chi_{[n+1,n+2)}\)</span> функц байг; ө.х. <span class="math inline">\(x \in [n,n+1)\)</span> үед <span class="math inline">\(f_n(x)\)</span> нь <span class="math inline">\(+1\)</span>, <span class="math inline">\(x \in [n+1,n+2)\)</span> үед <span class="math inline">\(-1\)</span>, бусад газарт 0 байна. Тэгвэл <span class="math display">\[\int_{\mathbf{R}}\sum_{n=1}^{\infty} f_n \ne \sum_{n=1}^{\infty}\int_{\mathbf{R}} f_n\]</span> гэдгийг харуул. Энэ нь Мөрдөлгөө 8.2.11-тэй яагаад зөрчилдөхгүй байгааг тайлбарла.</li>
+</ul>
+</section>
+</section>
+<section id="риманы-интегралтай-харьцуулалт" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="риманы-интегралтай-харьцуулалт"><span class="header-section-number">9.4</span> Риманы интегралтай харьцуулалт</h2>
+<p>Бид Лебегийн интегралыг байгуулахад их хүчин чармайлт гаргасан боловч Лебегийн интегралыг хэрхэн бодитоор тооцох, мөн Лебегийн интегралчлал нь Риманы интегралчлалаас (нэг хэмжээст интегралуудын хувьд гэхэд) ялгаатай эсэхийг хараахан авч үзээгүй. Одоо бид Лебегийн интеграл нь Риманы интегралын ерөнхийлөл болохыг харуулна. Дараах хэлэлцүүлгийг тодорхой болгохын тулд бид Риманы интегралыг Лебегийн интегралаас түр зуур ялгахын тулд Риманы интеграл <span class="math inline">\(\int_I f\)</span>-ийг <span class="math inline">\(R.\int_I f\)</span> гэж бичнэ.</p>
+<p>Энд бидний зорилго дараахь зүйлийг батлах юм:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 8.4.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(I \subseteq \mathbf{R}\)</span> нь зааглагдсан завсар, <span class="math inline">\(f : I \to \mathbf{R}\)</span> нь Риман интегралчлагдах функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь абсолют интегралчлагдах ба <span class="math inline">\(\int_I f = R.\int_I f\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(A := R.\int_I f\)</span> гэж бичье. <span class="math inline">\(f\)</span> Риман интегралчлагдах тул дээд ба доод Риманы интегралууд <span class="math inline">\(A\)</span>-тэй тэнцүү. Иймд <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(I\)</span>-ийг жижиг <span class="math inline">\(J\)</span> завсруудад хуваах <span class="math inline">\(\mathbf{P}\)</span> хуваалт оршин байх ба <span class="math display">\[A-\varepsilon \le \sum_{J\in\mathbf{P}}|J|\inf_{x\in J} f(x) \le A \le \sum_{J\in\mathbf{P}}|J|\sup_{x\in J} f(x) \le A+\varepsilon,\]</span> энд <span class="math inline">\(|J|\)</span> нь <span class="math inline">\(J\)</span>-ийн урт. <span class="math inline">\(J\)</span> нь хайрцаг тул <span class="math inline">\(|J|\)</span> нь <span class="math inline">\(m(J)\)</span>-тэй ижил гэдгийг анхаар.</p>
+<p><span class="math inline">\(f_\varepsilon^- : I \to \mathbf{R}\)</span> ба <span class="math inline">\(f_\varepsilon^+ : I \to \mathbf{R}\)</span> нь <span class="math display">\[f_\varepsilon^-(x) = \sum_{J\in\mathbf{P}}\inf_{x\in J} f(x)\chi_J(x)\]</span> ба <span class="math display">\[f_\varepsilon^+(x) = \sum_{J\in\mathbf{P}}\sup_{x\in J} f(x)\chi_J(x)\]</span> функцүүд байг; эдгээр нь энгийн функцүүд тул хэмжигдэх ба абсолют интегралчлагдана. Лемм 8.1.9-ээр <span class="math display">\[\int_I f_\varepsilon^- = \sum_{J\in\mathbf{P}}|J|\inf_{x\in J} f(x)\]</span> ба <span class="math display">\[\int_I f_\varepsilon^+ = \sum_{J\in\mathbf{P}}|J|\sup_{x\in J} f(x),\]</span> улмаар <span class="math display">\[A-\varepsilon \le \int_I f_\varepsilon^- \le A \le \int_I f_\varepsilon^+ \le A+\varepsilon.\]</span> <span class="math inline">\(f_\varepsilon^+\)</span> нь <span class="math inline">\(f\)</span>-ийг мажоризацилагдах, <span class="math inline">\(f_\varepsilon^-\)</span> нь <span class="math inline">\(f\)</span>-ийг миноризацилагдах тул <span class="math display">\[A-\varepsilon \le \underline{\int}_I f \le \overline{\int}_I f \le A+\varepsilon\]</span> бүх <span class="math inline">\(\varepsilon\)</span>-ийн хувьд, улмаар <span class="math display">\[\underline{\int}_I f = \overline{\int}_I f = A.\]</span> Иймд Лемм 8.3.6-аар <span class="math inline">\(f\)</span> нь абсолют интегралчлагдах ба <span class="math inline">\(\int_I f = A\)</span>; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Ийнхүү Риман интегралчлагдах функц бүр ядаж зааглагдсан завсар дээр Лебегийн интегралчлагдах бөгөөд бидэнд <span class="math inline">\(R.\int_I f\)</span> гэсэн тэмдэглэгээ дахин хэрэггүй. Гэхдээ эсрэг нь үнэн биш. Жишээлбэл, <span class="math inline">\(f : [0,1] \to \mathbf{R}\)</span> нь <span class="math inline">\(x\)</span> рационал үед <span class="math inline">\(f(x) := 1\)</span>, <span class="math inline">\(x\)</span> иррационал үед <span class="math inline">\(f(x) := 0\)</span> байх функц байг. Тэгвэл Өгүүлбэр 11.7.1-ээс <span class="math inline">\(f\)</span> нь Риман интегралчлагдахгүй гэдгийг мэднэ. Нөгөө талаас, <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{Q}\cap[0,1]\)</span> олонлогийн шинж чанарын функц бөгөөд энэ олонлог тооллогдох тул хэмжээ нь тэг. Иймд <span class="math inline">\(f\)</span> нь Лебегийн интегралчлагдах ба <span class="math inline">\(\int_{[0,1]} f = 0\)</span>. Ийнхүү Лебегийн интеграл нь Риманы интегралаас илүү олон функцийг зохицуулж чадна; энэ нь анализд Лебегийн интегралыг ашиглах үндсэн шалтгаануудын нэг юм. (Нөгөө шалтгаан нь Лебегийн интеграл хязгаартай сайн харилцдаг явдал; үүнийг Лебегийн монотон нийлэлтийн теорем, Фатугийн лемм, Лебегийн давамгайлсан нийлэлтийн теорем аль хэдийн харуулсан. Риманы интегралд ийм төсөөтэй теоремууд байхгүй.)</p>
+</section>
+<section id="фубинигийн-теорем" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="фубинигийн-теорем"><span class="header-section-number">9.5</span> Фубинигийн теорем</h2>
+<p>Нэг хэмжээст бид Лебегийн интеграл Риманы интегралтай холбогддогийг харуулсан. Одоо бид дээд хэмжээст энэ холбоог ойлгохыг хичээнэ. Хэлэлцүүлгийг хялбарчлахын тулд бид зөвхөн хоёр хэмжээст интегралуудыг судлах боловч энд өгсөн үндэслэлүүдийг дээд хэмжээс рүү хялбархан өргөтгөж болно.</p>
+<p>Бид <span class="math inline">\(\int_{\mathbf{R}^2} f\)</span> хэлбэрийн интегралуудыг судлана. <span class="math inline">\(\mathbf{R}^2\)</span> дээр хэрхэн интегралчлахыг мэдсэний дараа <span class="math inline">\(\mathbf{R}^2\)</span>-ийн хэмжигдэх <span class="math inline">\(\Omega\)</span> дэд олонлогууд дээр интегралчилж болохыг анхаар, учир нь <span class="math inline">\(\int_\Omega f\)</span>-ийг <span class="math inline">\(\int_{\mathbf{R}^2} f\chi_\Omega\)</span> гэж дахин бичиж болно.</p>
+<p><span class="math inline">\(f(x,y)\)</span> нь хоёр хувьсагчийн функц байг. Зарчмын хувьд бидэнд <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(\mathbf{R}^2\)</span> дээр интегралчлах гурван өөр арга бий. Эхлээд хоёр хэмжээст Лебегийн интегралыг ашиглан <span class="math inline">\(\int_{\mathbf{R}^2} f\)</span>-ийг олж болно. Хоёрдугаарт, <span class="math inline">\(x\)</span>-ийг тогтмол барьж, <span class="math inline">\(y\)</span>-ийн нэг хэмжээст интегралыг тооцож, дараа нь тэр хэмжигдэхүүнийг <span class="math inline">\(x\)</span>-ээр интегралчилж <span class="math inline">\(\int_{\mathbf{R}}\left(\int_{\mathbf{R}} f(x,y)\,dy\right)dx\)</span>-ийг олж болно. Гуравдугаарт, <span class="math inline">\(y\)</span>-ийг тогтмол барьж, <span class="math inline">\(x\)</span>-ээр интегралчилж, дараа нь <span class="math inline">\(y\)</span>-ээр интегралчилж <span class="math inline">\(\int_{\mathbf{R}}\left(\int_{\mathbf{R}} f(x,y)\,dx\right)dy\)</span>-ийг олж болно.</p>
+<p>Азаар хэрэв <span class="math inline">\(f\)</span> функц абсолют интегралчлагдах бол эдгээр гурван интеграл тэнцүү:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 8.5.1 (Фубинигийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> нь абсолют интегралчлагдах функц байг. Тэгвэл бараг бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(f(x,y)\)</span> нь <span class="math inline">\(y\)</span>-ийн хувьд абсолют интегралчлагдах ба <span class="math display">\[F(x) = \int_{\mathbf{R}} f(x,y)\,dy\]</span> байх абсолют интегралчлагдах <span class="math inline">\(F : \mathbf{R} \to \mathbf{R}\)</span> функц, мөн бараг бүх <span class="math inline">\(y\)</span>-ийн хувьд <span class="math inline">\(f(x,y)\)</span> нь <span class="math inline">\(x\)</span>-ийн хувьд абсолют интегралчлагдах ба <span class="math display">\[G(y) = \int_{\mathbf{R}} f(x,y)\,dx\]</span> байх абсолют интегралчлагдах <span class="math inline">\(G : \mathbf{R} \to \mathbf{R}\)</span> функц оршин байна. Эцэст нь <span class="math display">\[\int_{\mathbf{R}} F(x)\,dx = \int_{\mathbf{R}^2} f = \int_{\mathbf{R}} G(y)\,dy.\]</span></p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 8.5.2.</strong> Маш бүдүүлэг хэлбэл, Фубинигийн теорем <span class="math display">\[\int_{\mathbf{R}}\left(\int_{\mathbf{R}} f(x,y)\,dy\right)dx = \int_{\mathbf{R}^2} f = \int_{\mathbf{R}}\left(\int_{\mathbf{R}} f(x,y)\,dx\right)dy\]</span> гэж хэлдэг. Энэ нь хоёр хэмжээст интегралыг хоёр нэг хэмжээст интеграл болгон хувааж тооцох боломж олгодог. Гэхдээ бид Фубинигийн теоремыг яагаад энэ хэлбэрээр бичдэггүй вэ гэвэл <span class="math inline">\(\int_{\mathbf{R}} f(x,y)\,dy\)</span> интеграл <span class="math inline">\(x\)</span> бүрийн хувьд оршин байх албагүй, мөн <span class="math inline">\(\int_{\mathbf{R}} f(x,y)\,dx\)</span> интеграл <span class="math inline">\(y\)</span> бүрийн хувьд оршин байх албагүй; Фубинигийн теорем эдгээр интегралууд зөвхөн <strong>бараг бүх</strong> <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийн хувьд оршин байна гэж л баталдаг. Жишээлбэл, <span class="math inline">\(f(x,y)\)</span> нь <span class="math inline">\(y &gt; 0\)</span> ба <span class="math inline">\(x = 0\)</span> үед 1, <span class="math inline">\(y &lt; 0\)</span> ба <span class="math inline">\(x = 0\)</span> үед <span class="math inline">\(-1\)</span>, бусад үед 0 байх функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}^2\)</span> дээр абсолют интегралчлагдах ба <span class="math inline">\(\int_{\mathbf{R}^2} f = 0\)</span> (<span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}^2\)</span> дээр бараг хаа сайгүй тэг тул), гэхдээ <span class="math inline">\(x = 0\)</span> үед <span class="math inline">\(\int_{\mathbf{R}} f(x,y)\,dy\)</span> нь абсолют интегралчлагдахгүй (бусад <span class="math inline">\(x\)</span> бүрийн хувьд абсолют интегралчлагдана).</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Фубинигийн теоремын баталгаа нэлээд төвөгтэй тул бид энд зөвхөн тоймыг өгнө. Бид хэд хэдэн хялбарчлалаас эхэлнэ.</p>
+<p>Бүдүүлэг хэлбэл (тэг хэмжээтэй олонлогуудтай холбоотой асуудлуудыг үл тоомсорловол) бид <span class="math display">\[\int_{\mathbf{R}}\left(\int_{\mathbf{R}} f(x,y)\,dy\right)dx = \int_{\mathbf{R}^2} f\]</span> ба <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-ийг эсрэгээр сольсон ижил тэгшитгэлийг батлах хэрэгтэй. Бид зөвхөн дээрх тэгшитгэлийг батлахад хангалттай, учир нь нөгөө нь маш төстэй.</p>
+<p>Эхлээд теоремыг сөрөг бус функцүүдийн хувьд батлахад хангалттай, учир нь ерөнхий тохиолдол нь дурын <span class="math inline">\(f\)</span>-ийг сөрөг бус <span class="math inline">\(f^+\)</span> ба <span class="math inline">\(f^-\)</span> хоёрын ялгавар <span class="math inline">\(f^+-f^-\)</span> хэлбэрээр бичиж, Фубинигийн теоремыг <span class="math inline">\(f^+\)</span> ба <span class="math inline">\(f^-\)</span>-д тус тусад нь хэрэглэснээр (мөн Өгүүлбэр 8.3.3(а), (б)-г ашиглан) гарна. Иймд бид цаашид <span class="math inline">\(f\)</span> нь сөрөг бус гэж үзнэ.</p>
+<p>Дараа нь теоремыг ямар нэг эерэг бүхэл <span class="math inline">\(N\)</span>-ийн хувьд <span class="math inline">\([-N,N]\times[-N,N]\)</span> зэрэг зааглагдсан олонлог дээр дэмжигдсэн сөрөг бус функцүүдийн хувьд батлахад хангалттай. Үнэндээ ийм функцүүдийн хувьд Фубинигийн теоремыг олж авсны дараа дурын <span class="math inline">\(f\)</span> функцийг <span class="math display">\[f = \sup_{N&gt;0} f\chi_{[-N,N]\times[-N,N]}\]</span> гэж компакт дэмжлэгтэй функцүүдийн супремум хэлбэрээр бичиж, Фубинигийн теоремыг <span class="math inline">\(f\chi_{[-N,N]\times[-N,N]}\)</span> функц бүрд тус тусад нь хэрэглээд, дараа нь монотон нийлэлтийн теоремыг ашиглан супремум авч болно. Иймд бид цаашид <span class="math inline">\(f\)</span> нь <span class="math inline">\([-N,N]\times[-N,N]\)</span> дээр дэмжигдсэн гэж үзнэ.</p>
+<p>Өөр нэг ижил төстэй үндэслэлээр теоремыг <span class="math inline">\([-N,N]\times[-N,N]\)</span> дээр дэмжигдсэн сөрөг бус <strong>энгийн</strong> функцүүдийн хувьд батлахад хангалттай, учир нь Лемм 8.1.5-ыг ашиглан <span class="math inline">\(f\)</span>-ийг энгийн функцүүдийн супремум хэлбэрээр (эдгээр нь ч мөн <span class="math inline">\([-N,N]\times[-N,N]\)</span> дээр дэмжигдсэн байх ёстой) бичиж, Фубинигийн теоремыг энгийн функц бүрд хэрэглээд, монотон нийлэлтийн теоремоор супремум авч болно. Иймд бид <span class="math inline">\(f\)</span> нь <span class="math inline">\([-N,N]\times[-N,N]\)</span> дээр дэмжигдсэн сөрөг бус энгийн функц гэж үзэж болно.</p>
+<p>Дараа нь теоремыг <span class="math inline">\([-N,N]\times[-N,N]\)</span> дээр дэмжигдсэн <strong>шинж чанарын функцүүдийн</strong> хувьд батлахад хангалттайг харна. Учир нь энгийн функц бүр шинж чанарын функцүүдийн шугаман хослол тул энгийн функцүүдийн хувьд Фубинигийн теоремыг шинж чанарын функцүүдийн хувьд Фубинигийн теоремоос гаргаж болно. Иймд бид ямар нэг хэмжигдэх <span class="math inline">\(E \subseteq [-N,N]\times[-N,N]\)</span>-ийн хувьд <span class="math inline">\(f = \chi_E\)</span> гэж авч болно. Бидний зорилго (тэг хэмжээтэй олонлогуудыг үл тоомсорловол) <span class="math display">\[\int_{[-N,N]}\left(\int_{[-N,N]}\chi_E(x,y)\,dy\right)dx = m(E)\]</span> гэдгийг харуулах юм.</p>
+<p>Дээд Лебегийн интегралын үнэлгээ <span class="math display">\[\overline{\int}_{[-N,N]}\left(\overline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx \le m(E) \tag{8.2}\]</span> гэдгийг харуулахад хангалттай. Бид энэ үнэлгээг дараа нь батлана. Үүнийг олонлог <span class="math inline">\(E\)</span> бүрийн хувьд харуулсны дараа <span class="math inline">\(E\)</span>-ийг <span class="math inline">\([-N,N]\times[-N,N]\setminus E\)</span>-ээр сольж, <span class="math display">\[\overline{\int}_{[-N,N]}\left(\overline{\int}_{[-N,N]}(1-\chi_E(x,y))\,dy\right)dx \le 4N^2-m(E)\]</span> гэдгийг олж болно. Гэхдээ зүүн гар тал нь <span class="math display">\[\overline{\int}_{[-N,N]}\left(2N-\underline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx\]</span> -тэй тэнцүү бөгөөд энэ нь эргээд <span class="math display">\[4N^2-\int_{[-N,N]}\left(\underline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx\]</span> -тэй тэнцүү, улмаар <span class="math display">\[\int_{[-N,N]}\left(\underline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx \ge m(E)\]</span> гарна. Ялангуяа <span class="math display">\[\int_{[-N,N]}\left(\overline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx \ge m(E)\]</span> байх тул Лемм 8.3.6-аас <span class="math inline">\(\overline{\int}_{[-N,N]}\chi_E(x,y)\,dy\)</span> нь абсолют интегралчлагдах ба <span class="math display">\[\int_{[-N,N]}\left(\overline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx = m(E)\]</span> гэдгийг харна. Үүнтэй адил үндэслэлээр <span class="math display">\[\int_{[-N,N]}\left(\underline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx = m(E),\]</span> улмаар <span class="math display">\[\int_{[-N,N]}\left(\overline{\int}_{[-N,N]}\chi_E(x,y)\,dy-\underline{\int}_{[-N,N]}\chi_E(x,y)\,dy\right)dx = 0.\]</span> Иймд Өгүүлбэр 8.2.6(а)-аар <span class="math display">\[\underline{\int}_{[-N,N]}\chi_E(x,y)\,dy = \overline{\int}_{[-N,N]}\chi_E(x,y)\,dy\]</span> бараг бүх <span class="math inline">\(x \in [-N,N]\)</span>-ийн хувьд. Иймд <span class="math inline">\(\chi_E(x,y)\)</span> нь бараг бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(y\)</span>-ийн хувьд абсолют интегралчлагдах ба <span class="math inline">\(\int_{[-N,N]}\chi_E(x,y)\)</span> нь бараг хаа сайгүй <span class="math display">\[\int_{[-N,N]} F(x)\,dx = m(E)\]</span> байх <span class="math inline">\(F(x)\)</span> функцтэй тэнцүү; энэ нь хүссэн үр дүн.</p>
+<p>(8.2) үнэлгээг батлахад л үлдлээ. <span class="math inline">\(\varepsilon &gt; 0\)</span> нь дурын байг. <span class="math inline">\(m(E)\)</span> нь гадаад хэмжээ <span class="math inline">\(m^*(E)\)</span>-тэй ижил тул <span class="math inline">\(E \subseteq \bigcup_{j\in J} B_j\)</span> ба <span class="math display">\[\sum_{j\in J} m(B_j) \le m(E)+\varepsilon\]</span> байх хайрцгуудын хамгийн ихдээ тооллогдох <span class="math inline">\((B_j)_{j\in J}\)</span> цуглуулга оршин байна. <span class="math inline">\(B_j\)</span> хайрцаг бүрийг ямар нэг <span class="math inline">\(I_j\)</span> ба <span class="math inline">\(I_j'\)</span> завсруудын хувьд <span class="math inline">\(B_j = I_j\times I_j'\)</span> гэж бичиж болно. Дараахь зүйлийг ажигла: <span class="math display">\[
+\begin{aligned}
+m(B_j) &amp;= |I_j||I_j'| = \int_{I_j}|I_j'|\,dx = \int_{I_j}\left(\int_{I_j'}1\,dy\right)dx \\
+&amp;= \int_{[-N,N]}\left(\int_{[-N,N]}\chi_{I_j\times I_j'}(x,y)\,dx\right)dy \\
+&amp;= \int_{[-N,N]}\left(\int_{[-N,N]}\chi_{B_j}(x,y)\,dx\right)dy.
+\end{aligned}
+\]</span> Үүнийг бүх <span class="math inline">\(j \in J\)</span> дээр нэмэхэд (Мөрдөлгөө 8.2.11-ийг ашиглан) <span class="math display">\[\sum_{j\in J} m(B_j) = \int_{[-N,N]}\left(\int_{[-N,N]}\sum_{j\in J}\chi_{B_j}(x,y)\,dx\right)dy\]</span> гарна. Ялангуяа <span class="math display">\[\overline{\int}_{[-N,N]}\left(\overline{\int}_{[-N,N]}\sum_{j\in J}\chi_{B_j}(x,y)\,dx\right)dy \le m(E)+\varepsilon.\]</span> Гэхдээ <span class="math inline">\(\sum_{j\in J}\chi_{B_j}\)</span> нь <span class="math inline">\(\chi_E\)</span>-ийг мажоризацилагдах (яагаад?) тул <span class="math display">\[\overline{\int}_{[-N,N]}\left(\overline{\int}_{[-N,N]}\chi_E(x,y)\,dx\right)dy \le m(E)+\varepsilon.\]</span> <span class="math inline">\(\varepsilon\)</span> нь дурын тул (8.2) гарна. Энэ нь Фубинигийн теоремын баталгааг дуусгана. <span class="math inline">\(\square\)</span></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./7.html" class="pagination-link" aria-label="Лебегийн хэмжээ">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ref.html" class="pagination-link" aria-label="Индекс">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

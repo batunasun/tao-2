@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Метрик огторгуй дээрх тасралтгүй функцүүд – Анализ II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./3.html" rel="next">
+<link href="./1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./2.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ II</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Оршил ба агуулга</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#тасралтгүй-функцүүд" id="toc-тасралтгүй-функцүүд" class="nav-link active" data-scroll-target="#тасралтгүй-функцүүд"><span class="header-section-number">3.1</span> Тасралтгүй функцүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#тасралтгүй-байдал-ба-үржвэр-огторгуй" id="toc-тасралтгүй-байдал-ба-үржвэр-огторгуй" class="nav-link" data-scroll-target="#тасралтгүй-байдал-ба-үржвэр-огторгуй"><span class="header-section-number">3.2</span> Тасралтгүй байдал ба үржвэр огторгуй</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#тасралтгүй-байдал-ба-компакт-байдал" id="toc-тасралтгүй-байдал-ба-компакт-байдал" class="nav-link" data-scroll-target="#тасралтгүй-байдал-ба-компакт-байдал"><span class="header-section-number">3.3</span> Тасралтгүй байдал ба компакт байдал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#тасралтгүй-байдал-ба-холбоост-байдал" id="toc-тасралтгүй-байдал-ба-холбоост-байдал" class="nav-link" data-scroll-target="#тасралтгүй-байдал-ба-холбоост-байдал"><span class="header-section-number">3.4</span> Тасралтгүй байдал ба холбоост байдал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-3" id="toc-дасгалууд-3" class="nav-link" data-scroll-target="#дасгалууд-3">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#топологийн-огторгуй-сонголтоор" id="toc-топологийн-огторгуй-сонголтоор" class="nav-link" data-scroll-target="#топологийн-огторгуй-сонголтоор"><span class="header-section-number">3.5</span> Топологийн огторгуй (сонголтоор)</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-4" id="toc-дасгалууд-4" class="nav-link" data-scroll-target="#дасгалууд-4">Дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="тасралтгүй-функцүүд" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="тасралтгүй-функцүүд"><span class="header-section-number">3.1</span> Тасралтгүй функцүүд</h2>
+<p>Өмнөх бүлэгт бид нэг метрик огторгуй <span class="math inline">\((X,d)\)</span> ба түүн доторх янз бүрийн төрлийн олонлогуудыг судалсан. Энэ нь өөрөө нэлээд баялаг сэдэв боловч метрик огторгуйн онол нь зөвхөн нэг метрик огторгуй бус, харин <span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> гэсэн метрик огторгуйн хосууд, мөн тэдгээрийн хоорондын <strong>тасралтгүй функцүүд</strong> <span class="math inline">\(f : X \to Y\)</span>-ийг авч үзэх үед улам баяжиж, анализд илүү чухал болдог. Энэ ойлголтыг тодорхойлохын тулд бид 9.4.1-р тодорхойлолтыг дараах байдлаар ерөнхийлнө:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.1.1 (Тасралтгүй функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> нь метрик огторгуй, <span class="math inline">\((Y,d_Y)\)</span> нь өөр метрик огторгуй, <span class="math inline">\(f : X \to Y\)</span> нь функц байг. <span class="math inline">\(x_0 \in X\)</span> байг. Хэрэв <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(d_X(x,x_0) &lt; \delta\)</span> үед <span class="math inline">\(d_Y(f(x),f(x_0)) &lt; \varepsilon\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байвал бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр <strong>тасралтгүй</strong> гэнэ. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(X\)</span>-ийн цэг бүр дээр тасралтгүй бол бид <span class="math inline">\(f\)</span>-ийг <strong>тасралтгүй</strong> гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.2.</strong> Тасралтгүй функцийг заримдаа <strong>тасралтгүй буулгалт</strong> гэж нэрлэдэг. Математикийн хувьд эдгээр хоёр нэр томьёоны хооронд ялгаа байхгүй.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.3.</strong> Хэрэв <span class="math inline">\(f : X \to Y\)</span> тасралтгүй, <span class="math inline">\(K\)</span> нь <span class="math inline">\(X\)</span>-ийн дурын дэд олонлог бол <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(K\)</span> дээрх <span class="math inline">\(f|_K : K \to Y\)</span> хязгаарлалт ч мөн тасралтгүй (яагаад?).</p>
+</blockquote>
+<p>Одоо бид 9-р бүлгийн хэлэлцүүлгийн ихэнх хэсгийг ерөнхийлнө. Эхлээд тасралтгүй функц нийлэлтийг хадгалдаг гэдгийг ажиглая:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 2.1.4 (Тасралтгүй байдал нийлэлтийг хадгална)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй байг. <span class="math inline">\(f : X \to Y\)</span> нь функц, <span class="math inline">\(x_0 \in X\)</span> нь <span class="math inline">\(X\)</span> дахь цэг байг. Тэгвэл дараах гурван өгүүлбэр логикийн хувьд эквивалент:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр тасралтгүй.</li>
+<li><strong>(б)</strong> <span class="math inline">\(X\)</span> дэх <span class="math inline">\(x_0\)</span> руу <span class="math inline">\(d_X\)</span> метрикийн хувьд нийлэх <span class="math inline">\((x^{(n)})_{n=1}^\infty\)</span> дараалал бүрийн хувьд <span class="math inline">\((f(x^{(n)}))_{n=1}^\infty\)</span> дараалал <span class="math inline">\(d_Y\)</span> метрикийн хувьд <span class="math inline">\(f(x_0)\)</span> руу нийлнэ.</li>
+<li><strong>(в)</strong> <span class="math inline">\(f(x_0)\)</span>-ийг агуулах <span class="math inline">\(Y\)</span> дэх нээлттэй <span class="math inline">\(V\)</span> олонлог бүрийн хувьд <span class="math inline">\(x_0\)</span>-ийг агуулах, <span class="math inline">\(f(U) \subseteq V\)</span> байх <span class="math inline">\(X\)</span> дэх нээлттэй <span class="math inline">\(U\)</span> олонлог оршин байна.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.1.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Тасралтгүй функцийн өөр нэг чухал тодорхойлолт нь нээлттэй олонлогтой холбоотой.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 2.1.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> нь метрик огторгуй, <span class="math inline">\((Y,d_Y)\)</span> нь өөр метрик огторгуй, <span class="math inline">\(f : X \to Y\)</span> нь функц байг. Тэгвэл дараах дөрвөн өгүүлбэр эквивалент:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(f\)</span> тасралтгүй.</li>
+<li><strong>(б)</strong> <span class="math inline">\(X\)</span> дэх ямар нэг <span class="math inline">\(x_0 \in X\)</span> цэг руу <span class="math inline">\(d_X\)</span> метрикийн хувьд нийлэх <span class="math inline">\((x^{(n)})_{n=1}^\infty\)</span> дараалал бүрийн хувьд <span class="math inline">\((f(x^{(n)}))_{n=1}^\infty\)</span> дараалал <span class="math inline">\(d_Y\)</span> метрикийн хувьд <span class="math inline">\(f(x_0)\)</span> руу нийлнэ.</li>
+<li><strong>(в)</strong> <span class="math inline">\(Y\)</span> дэх нээлттэй <span class="math inline">\(V\)</span> олонлог бүрийн хувьд <span class="math inline">\(f^{-1}(V) := \{x \in X : f(x) \in V\}\)</span> олонлог <span class="math inline">\(X\)</span>-д нээлттэй.</li>
+<li><strong>(г)</strong> <span class="math inline">\(Y\)</span> дэх битүү <span class="math inline">\(F\)</span> олонлог бүрийн хувьд <span class="math inline">\(f^{-1}(F) := \{x \in X : f(x) \in F\}\)</span> олонлог <span class="math inline">\(X\)</span>-д битүү.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.1.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.1.6.</strong> Тасралтгүй байдал нь нээлттэй олонлогийн <strong>урвуу дүрс</strong> нээлттэй байхыг баталгаажуулдаг нь хачин санагдаж болно. Хүн эсрэгээрээ, ө.х. нээлттэй олонлогийн <strong>урагш дүрс</strong> нээлттэй байх ёстой гэж таамаглаж магадгүй; гэхдээ энэ нь үнэн биш; Дасгал 1.5.4, 1.5.5-ыг үзнэ үү.</p>
+</blockquote>
+<p>Дээрх хоёр теоремын хурдан мөрдөлгөө болгон бид дараахь зүйлийг авна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 2.1.7 (Тасралтгүй байдал композицид хадгалагдана)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span>, <span class="math inline">\((Y,d_Y)\)</span>, <span class="math inline">\((Z,d_Z)\)</span> нь метрик огторгуй байг.</p>
+<ul>
+<li><strong>(а)</strong> Хэрэв <span class="math inline">\(f : X \to Y\)</span> нь <span class="math inline">\(x_0 \in X\)</span> цэг дээр тасралтгүй, <span class="math inline">\(g : Y \to Z\)</span> нь <span class="math inline">\(f(x_0)\)</span> цэг дээр тасралтгүй бол <span class="math inline">\(g \circ f : X \to Z\)</span> (энд <span class="math inline">\(g \circ f(x) := g(f(x))\)</span>) нь <span class="math inline">\(x_0\)</span> цэг дээр тасралтгүй.</li>
+<li><strong>(б)</strong> Хэрэв <span class="math inline">\(f : X \to Y\)</span> тасралтгүй, <span class="math inline">\(g : Y \to Z\)</span> тасралтгүй бол <span class="math inline">\(g \circ f : X \to Z\)</span> ч мөн тасралтгүй.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.1.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 2.1.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f : X \to \mathbf{R}\)</span> тасралтгүй функц бол <span class="math inline">\(f^2(x) := f(x)^2\)</span> гэж тодорхойлогдсон <span class="math inline">\(f^2 : X \to \mathbf{R}\)</span> функц автоматаар тасралтгүй. Учир нь <span class="math inline">\(f^2 = g \circ f\)</span> бөгөөд <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(g(x) := x^2\)</span> квадрат функц, <span class="math inline">\(g\)</span> нь тасралтгүй функц юм.</p>
+</div>
+</div>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 2.1.1.</strong> Теорем 2.1.4-ийг батал. (Зөвлөмж: Өгүүлбэр 9.4.7-ийн баталгаагаа эргэн хар.)</li>
+<li><strong>Дасгал 2.1.2.</strong> Теорем 2.1.5-ыг батал. (Зөвлөмж: Теорем 2.1.4 нь (а) ба (б)-ийн эквивалент байдлыг аль хэдийн харуулсан.)</li>
+<li><strong>Дасгал 2.1.3.</strong> Теорем 2.1.4 ба Теорем 2.1.5-ыг ашиглан Мөрдөлгөө 2.1.7-г батал.</li>
+<li><strong>Дасгал 2.1.4.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> функцүүдийн дараах шинж чанартай жишээ өг: (а) <span class="math inline">\(f\)</span> тасралтгүй биш, гэхдээ <span class="math inline">\(g\)</span> ба <span class="math inline">\(g \circ f\)</span> тасралтгүй. (б) <span class="math inline">\(g\)</span> тасралтгүй биш, гэхдээ <span class="math inline">\(f\)</span> ба <span class="math inline">\(g \circ f\)</span> тасралтгүй. (в) <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> тасралтгүй биш, гэхдээ <span class="math inline">\(g \circ f\)</span> тасралтгүй. Эдгээр жишээ яагаад Мөрдөлгөө 2.1.7-той зөрчилдөхгүй байгааг товч тайлбарла.</li>
+<li><strong>Дасгал 2.1.5.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\((E,d|_{E\times E})\)</span> нь <span class="math inline">\((X,d)\)</span>-ийн дэд огторгуй байг. <span class="math inline">\(\iota_{E\to X} : E \to X\)</span> нь <span class="math inline">\(\iota_{E\to X}(x) := x\)</span> гэж тодорхойлогдсон агуулах буулгалт байг. <span class="math inline">\(\iota_{E\to X}\)</span> тасралтгүй гэдгийг харуул.</li>
+<li><strong>Дасгал 2.1.6.</strong> <span class="math inline">\(f : X \to Y\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функц байг. <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог (үүнд <span class="math inline">\(d_X|_{E\times E}\)</span> уламжлалт метрик өгөгдсөн), <span class="math inline">\(f|_E : E \to Y\)</span> нь <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(E\)</span> дээрх хязгаарлалт байг; ө.х. <span class="math inline">\(x \in E\)</span> үед <span class="math inline">\(f|_E(x) := f(x)\)</span>. Хэрэв <span class="math inline">\(x_0 \in E\)</span> ба <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр тасралтгүй бол <span class="math inline">\(f|_E\)</span> ч мөн <span class="math inline">\(x_0\)</span> цэг дээр тасралтгүй гэдгийг харуул. (Энэ мэдэгдлийн эсрэг нь үнэн үү? Тайлбарла.) Хэрэв <span class="math inline">\(f\)</span> тасралтгүй бол <span class="math inline">\(f|_E\)</span> тасралтгүй гэж дүгнэ. Иймд функцийн тодорхойлогдох мужийг хязгаарлах нь тасралтгүй байдлыг устгахгүй. (Зөвлөмж: Дасгал 2.1.5-ыг ашигла.)</li>
+<li><strong>Дасгал 2.1.7.</strong> <span class="math inline">\(f : X \to Y\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн функц байг. <span class="math inline">\(X\)</span>-ийн <span class="math inline">\(f(X)\)</span> дүрс нь <span class="math inline">\(Y\)</span>-ийн зарим <span class="math inline">\(E \subseteq Y\)</span> дэд олонлогт агуулагдана гэж үзье. <span class="math inline">\(g : X \to E\)</span> нь <span class="math inline">\(f\)</span>-тэй ижил, гэхдээ кодомен нь <span class="math inline">\(Y\)</span>-ээс <span class="math inline">\(E\)</span> болж хязгаарлагдсан функц байг; ө.х. бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(g(x) = f(x)\)</span>. <span class="math inline">\(E\)</span>-д <span class="math inline">\(Y\)</span>-ээс уламжлан үүссэн <span class="math inline">\(d_Y|_{E\times E}\)</span> метрик өгье. Дурын <span class="math inline">\(x_0 \in X\)</span>-ийн хувьд <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй байх нь <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй байхтай зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул. <span class="math inline">\(f\)</span> тасралтгүй байх нь <span class="math inline">\(g\)</span> тасралтгүй байхтай зайлшгүй бөгөөд хүрэлцээтэй гэж дүгнэ. (Иймд функцийн кодоменыг хязгаарлах нь тасралтгүй байдлын ойлголтод нөлөөлөхгүй.)</li>
+</ul>
+</section>
+</section>
+<section id="тасралтгүй-байдал-ба-үржвэр-огторгуй" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="тасралтгүй-байдал-ба-үржвэр-огторгуй"><span class="header-section-number">3.2</span> Тасралтгүй байдал ба үржвэр огторгуй</h2>
+<p><span class="math inline">\(f : X \to Y\)</span> ба <span class="math inline">\(g : X \to Z\)</span> гэсэн хоёр функц өгөгдвөл тэдгээрийн <strong>хослол</strong> <span class="math inline">\((f,g) : X \to Y \times Z\)</span>-ийг <span class="math inline">\((f,g)(x) := (f(x),g(x))\)</span> гэж тодорхойлж болно; ө.х. энэ нь декартын үржвэр <span class="math inline">\(Y \times Z\)</span> дээр утга авдаг, эхний координат нь <span class="math inline">\(f(x)\)</span>, хоёр дахь координат нь <span class="math inline">\(g(x)\)</span> байх функц (Дасгал 3.5.7-той харьцуул). Жишээлбэл, <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := x^2+3\)</span> функц, <span class="math inline">\(g : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(g(x) = 4x\)</span> функц бол <span class="math inline">\((f,g) : \mathbf{R} \to \mathbf{R}^2\)</span> нь <span class="math inline">\((f,g)(x) := (x^2+3,4x)\)</span> функц болно. Хослол үүсгэх үйлдэл нь тасралтгүй байдлыг хадгалдаг:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 2.2.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь функцүүд, <span class="math inline">\((f,g) : X \to \mathbf{R}^2\)</span> нь тэдгээрийн шууд нийлбэр байг. <span class="math inline">\(\mathbf{R}^2\)</span>-д Евклидийн метрик өгье.</p>
+<ul>
+<li><strong>(а)</strong> Хэрэв <span class="math inline">\(x_0 \in X\)</span> бол <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> хоёулаа <span class="math inline">\(x_0\)</span> дээр тасралтгүй байх нь <span class="math inline">\((f,g)\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй байхтай зайлшгүй бөгөөд хүрэлцээтэй.</li>
+<li><strong>(б)</strong> <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> хоёулаа тасралтгүй байх нь <span class="math inline">\((f,g)\)</span> тасралтгүй байхтай зайлшгүй бөгөөд хүрэлцээтэй.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Үүнийг ашиглахын тулд эхлээд өөр нэг тасралтгүй байдлын үр дүн хэрэгтэй:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 2.2.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((x,y) \mapsto x+y\)</span> нэмэх функц, <span class="math inline">\((x,y) \mapsto x-y\)</span> хасах функц, <span class="math inline">\((x,y) \mapsto xy\)</span> үржүүлэх функц, <span class="math inline">\((x,y) \mapsto \max(x,y)\)</span> максимум функц, <span class="math inline">\((x,y) \mapsto \min(x,y)\)</span> минимум функц нь бүгд <span class="math inline">\(\mathbf{R}^2\)</span>-оос <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн тасралтгүй функцүүд. <span class="math inline">\((x,y) \mapsto x/y\)</span> хуваах функц нь <span class="math inline">\(\mathbf{R} \times (\mathbf{R}\setminus\{0\}) = \{(x,y) \in \mathbf{R}^2 : y \ne 0\}\)</span>-ээс <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн тасралтгүй функц. Дурын бодит <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(x \mapsto cx\)</span> функц нь <span class="math inline">\(\mathbf{R}\)</span>-оос <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн тасралтгүй функц.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.2.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Эдгээр леммийг нэгтгэвэл бид дараахь зүйлийг авна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 2.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\(f : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь функцүүд байг. <span class="math inline">\(c\)</span> нь бодит тоо байг.</p>
+<ul>
+<li><strong>(а)</strong> Хэрэв <span class="math inline">\(x_0 \in X\)</span> ба <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй бол <span class="math inline">\(f+g : X \to \mathbf{R}\)</span>, <span class="math inline">\(f-g : X \to \mathbf{R}\)</span>, <span class="math inline">\(fg : X \to \mathbf{R}\)</span>, <span class="math inline">\(\max(f,g) : X \to \mathbf{R}\)</span>, <span class="math inline">\(\min(f,g) : X \to \mathbf{R}\)</span>, <span class="math inline">\(cf : X \to \mathbf{R}\)</span> функцүүд (тодорхойлолтыг 9.2.1-ээс үзнэ үү) ч мөн <span class="math inline">\(x_0\)</span> дээр тасралтгүй. Хэрэв бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(g(x) \ne 0\)</span> бол <span class="math inline">\(f/g : X \to \mathbf{R}\)</span> ч мөн тасралтгүй.</li>
+<li><strong>(б)</strong> Хэрэв <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> тасралтгүй бол <span class="math inline">\(f+g : X \to \mathbf{R}\)</span>, <span class="math inline">\(f-g : X \to \mathbf{R}\)</span>, <span class="math inline">\(fg : X \to \mathbf{R}\)</span>, <span class="math inline">\(\max(f,g) : X \to \mathbf{R}\)</span>, <span class="math inline">\(\min(f,g) : X \to \mathbf{R}\)</span>, <span class="math inline">\(cf : X \to \mathbf{R}\)</span> функцүүд ч мөн тасралтгүй. Хэрэв бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(g(x) \ne 0\)</span> бол <span class="math inline">\(f/g : X \to \mathbf{R}\)</span> ч мөн тасралтгүй.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд (а)-г баталъя. <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй тул Лемм 2.2.1-ээр <span class="math inline">\((f,g) : X \to \mathbf{R}^2\)</span> ч мөн <span class="math inline">\(x_0\)</span> дээр тасралтгүй. Нөгөө талаас, Лемм 2.2.2-оор <span class="math inline">\((x,y) \mapsto x+y\)</span> функц нь <span class="math inline">\(\mathbf{R}^2\)</span>-ийн цэг бүр дээр тасралтгүй, ялангуяа <span class="math inline">\((f,g)(x_0)\)</span> дээр тасралтгүй. Хэрэв бид эдгээр хоёр функцийг Мөрдөлгөө 2.1.7-оор бүрдүүлбэл <span class="math inline">\(f+g : X \to \mathbf{R}\)</span> тасралтгүй гэж дүгнэнэ. Үүнтэй адил үндэслэлээр <span class="math inline">\(f-g\)</span>, <span class="math inline">\(fg\)</span>, <span class="math inline">\(\max(f,g)\)</span>, <span class="math inline">\(\min(f,g)\)</span>, <span class="math inline">\(cf\)</span>-ийн тасралтгүй байдал гарна. <span class="math inline">\(f/g\)</span>-ийн мэдэгдлийг батлахын тулд эхлээд Дасгал 2.1.7-г ашиглан <span class="math inline">\(g\)</span>-ийн кодоменыг <span class="math inline">\(\mathbf{R}\)</span>-ээс <span class="math inline">\(\mathbf{R}\setminus\{0\}\)</span> болгон хязгаарлаад, дараа нь өмнөх адил үндэслэл хийж болно. (б) мэдэгдэл (а)-аас шууд гарна. <span class="math inline">\(\square\)</span></p>
+<p>Энэ мөрдөлгөө нь олон төрлийн функцүүдийн тасралтгүй байдлыг харуулах боломж олгодог; бид доор хэдэн жишээ өгөв.</p>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 2.2.1.</strong> Лемм 2.2.1-ийг батал. (Зөвлөмж: Өгүүлбэр 1.1.18 ба Теорем 2.1.4-ийг ашигла.)</li>
+<li><strong>Дасгал 2.2.2.</strong> Лемм 2.2.2-ыг батал. (Зөвлөмж: Теорем 2.1.5 ба хязгаарын хуулиудыг (Теорем 6.1.19) ашигла.)</li>
+<li><strong>Дасгал 2.2.3.</strong> Хэрэв <span class="math inline">\(f : X \to \mathbf{R}\)</span> тасралтгүй функц бол <span class="math inline">\(|f| : X \to \mathbf{R}\)</span> (энд <span class="math inline">\(|f|(x) := |f(x)|\)</span>) ч мөн тасралтгүй гэдгийг харуул.</li>
+<li><strong>Дасгал 2.2.4.</strong> <span class="math inline">\(\pi_1 : \mathbf{R}^2 \to \mathbf{R}\)</span> ба <span class="math inline">\(\pi_2 : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\(\pi_1(x,y) := x\)</span>, <span class="math inline">\(\pi_2(x,y) := y\)</span> функцүүд байг (эдгээрийг заримдаа <span class="math inline">\(\mathbf{R}^2\)</span> дээрх <strong>координат функцүүд</strong> гэдэг). <span class="math inline">\(\pi_1\)</span> ба <span class="math inline">\(\pi_2\)</span> тасралтгүй гэдгийг харуул. Хэрэв <span class="math inline">\(f : \mathbf{R} \to X\)</span> нь <span class="math inline">\((X,d)\)</span> метрик огторгуй руу чиглэсэн тасралтгүй функц бол <span class="math inline">\(g_1(x,y) := f(x)\)</span>, <span class="math inline">\(g_2(x,y) := f(y)\)</span> гэж тодорхойлогдсон <span class="math inline">\(g_1 : \mathbf{R}^2 \to X\)</span>, <span class="math inline">\(g_2 : \mathbf{R}^2 \to X\)</span> функцүүд ч мөн тасралтгүй гэж дүгнэ.</li>
+<li><strong>Дасгал 2.2.5.</strong> <span class="math inline">\(n,m \ge 0\)</span> нь бүхэл тоо байг. <span class="math inline">\(0 \le i \le n\)</span>, <span class="math inline">\(0 \le j \le m\)</span> бүрийн хувьд <span class="math inline">\(c_{ij}\)</span> бодит тоо байна гэж үзье. <span class="math inline">\(P : \mathbf{R}^2 \to \mathbf{R}\)</span> функцийг <span class="math display">\[P(x,y) := \sum_{i=0}^{n}\sum_{j=0}^{m} c_{ij}x^i y^j\]</span> гэж тодорхойлъё. (Ийм функцийг <strong>хоёр хувьсагчийн олон гишүүнт</strong> гэдэг; ийм олон гишүүнтийн ердийн жишээ нь <span class="math inline">\(P(x,y) = x^3+2xy^2-x^2+3y+6\)</span>.) <span class="math inline">\(P\)</span> тасралтгүй гэдгийг харуул. (Зөвлөмж: Дасгал 2.2.4 ба Мөрдөлгөө 2.2.3-ыг ашигла.) Хэрэв <span class="math inline">\(f : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> тасралтгүй функцүүд бол <span class="math inline">\(P(f,g)(x) := P(f(x),g(x))\)</span> гэж тодорхойлогдсон <span class="math inline">\(P(f,g) : X \to \mathbf{R}\)</span> функц ч мөн тасралтгүй гэж дүгнэ.</li>
+<li><strong>Дасгал 2.2.6.</strong> <span class="math inline">\(\mathbf{R}^m\)</span> ба <span class="math inline">\(\mathbf{R}^n\)</span> нь Евклидийн огторгуй байг. Хэрэв <span class="math inline">\(f : X \to \mathbf{R}^m\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}^n\)</span> тасралтгүй функцүүд бол <span class="math inline">\((f,g) : X \to \mathbf{R}^{m+n}\)</span> ч мөн тасралтгүй гэдгийг харуул; энд бид <span class="math inline">\(\mathbf{R}^m \times \mathbf{R}^n\)</span>-ийг <span class="math inline">\(\mathbf{R}^{m+n}\)</span>-тэй тодорхой байдлаар адилтгасан. Эсрэг мэдэгдэл үнэн үү?</li>
+<li><strong>Дасгал 2.2.7.</strong> <span class="math inline">\(k \ge 1\)</span>, <span class="math inline">\(I\)</span> нь <span class="math inline">\(\mathbf{N}^k\)</span>-ийн төгсгөлөг дэд олонлог, <span class="math inline">\(c : I \to \mathbf{R}\)</span> нь функц байг. <span class="math inline">\(P : \mathbf{R}^k \to \mathbf{R}\)</span> функцийг <span class="math display">\[P(x_1,\ldots,x_k) := \sum_{(i_1,\ldots,i_k)\in I} c(i_1,\ldots,i_k)x_1^{i_1}\cdots x_k^{i_k}\]</span> гэж тодорхойлъё. (Ийм функцийг <strong><span class="math inline">\(k\)</span> хувьсагчийн олон гишүүнт</strong> гэдэг; ийм олон гишүүнтийн ердийн жишээ нь <span class="math inline">\(P(x_1,x_2,x_3) = 3x_1^3x_2x_3^2 - x_2x_3^2 + x_1 + 5\)</span>.) <span class="math inline">\(P\)</span> тасралтгүй гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(k\)</span>-д индукц хийж, Дасгал 2.2.6, мөн Дасгал 2.2.5 эсвэл Лемм 2.2.2-ыг ашигла.)</li>
+<li><strong>Дасгал 2.2.8.</strong> <span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй байг. <span class="math inline">\(d_{X\times Y} : (X\times Y)\times(X\times Y) \to [0,\infty)\)</span> метрикийг <span class="math display">\[d_{X\times Y}((x,y),(x',y')) := d_X(x,x') + d_Y(y,y')\]</span> томьёогоор тодорхойлъё. <span class="math inline">\((X\times Y,d_{X\times Y})\)</span> метрик огторгуй гэдгийг харуул, мөн Өгүүлбэр 1.1.18 ба Лемм 2.2.1-ийн аналогыг гарга.</li>
+<li><strong>Дасгал 2.2.9.</strong> <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\(\mathbf{R}^2\)</span>-оос <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн функц байг. <span class="math inline">\((x_0,y_0)\)</span> нь <span class="math inline">\(\mathbf{R}^2\)</span> дахь цэг байг. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\((x_0,y_0)\)</span> дээр тасралтгүй бол <span class="math display">\[\lim_{x\to x_0}\limsup_{y\to y_0} f(x,y) = \lim_{y\to y_0}\limsup_{x\to x_0} f(x,y) = f(x_0,y_0)\]</span> ба <span class="math display">\[\lim_{x\to x_0}\liminf_{y\to y_0} f(x,y) = \lim_{y\to y_0}\liminf_{x\to x_0} f(x,y) = f(x_0,y_0)\]</span> гэдгийг харуул. (<span class="math inline">\(\limsup_{x\to x_0} f(x) := \inf_{r&gt;0}\sup_{|x-x_0|&lt;r} f(x)\)</span>, <span class="math inline">\(\liminf_{x\to x_0} f(x) := \sup_{r&gt;0}\inf_{|x-x_0|&lt;r} f(x)\)</span> гэдгийг эргэн сана.) Ялангуяа хоёр талын хязгаар оршин байх бүрд <span class="math display">\[\lim_{x\to x_0}\lim_{y\to y_0} f(x,y) = \lim_{y\to y_0}\lim_{x\to x_0} f(x,y)\]</span> байна. (Хязгаарууд ерөнхийдөө оршин байх албагүй; жишээлбэл <span class="math inline">\(xy \ne 0\)</span> үед <span class="math inline">\(f(x,y) = y\sin\frac{1}{x}\)</span>, бусад үед <span class="math inline">\(f(x,y)=0\)</span> байх <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> функцийг авч үз.) Энэ үр дүнг Жишээ 1.2.7-той харьцуулж хэлэлц.</li>
+<li><strong>Дасгал 2.2.10.</strong> <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> тасралтгүй функц байг. <span class="math inline">\(x \in \mathbf{R}\)</span> бүрийн хувьд <span class="math inline">\(y \mapsto f(x,y)\)</span> функц <span class="math inline">\(\mathbf{R}\)</span> дээр тасралтгүй, <span class="math inline">\(y \in \mathbf{R}\)</span> бүрийн хувьд <span class="math inline">\(x \mapsto f(x,y)\)</span> функц <span class="math inline">\(\mathbf{R}\)</span> дээр тасралтгүй гэдгийг харуул. Иймд <span class="math inline">\((x,y)\)</span>-д хамтдаа тасралтгүй байх нь <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> тус бүрээр тасралтгүй байхыг шаардана.</li>
+<li><strong>Дасгал 2.2.11.</strong> <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\((x,y) \ne (0,0)\)</span> үед <span class="math inline">\(f(x,y) := \frac{xy}{x^2+y^2}\)</span>, бусад үед <span class="math inline">\(f(x,y)=0\)</span> гэж тодорхойлогдсон функц байг. Тогтмол <span class="math inline">\(x \in \mathbf{R}\)</span> бүрийн хувьд <span class="math inline">\(y \mapsto f(x,y)\)</span> функц <span class="math inline">\(\mathbf{R}\)</span> дээр тасралтгүй, тогтмол <span class="math inline">\(y \in \mathbf{R}\)</span> бүрийн хувьд <span class="math inline">\(x \mapsto f(x,y)\)</span> функц <span class="math inline">\(\mathbf{R}\)</span> дээр тасралтгүй боловч <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\(\mathbf{R}^2\)</span> дээр тасралтгүй биш гэдгийг харуул. Энэ нь Дасгал 2.2.10-ын эсрэг нь бүтэлгүйтдэгийг харуулна; хувьсагч тус бүрээр тусдаа тасралтгүй байх нь хамтдаа тасралтгүй байхыг шаардахгүй.</li>
+<li><strong>Дасгал 2.2.12.</strong> <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\(y \ne 0\)</span> үед <span class="math inline">\(f(x,y) := x^2/y\)</span>, <span class="math inline">\(y=0\)</span> үед <span class="math inline">\(f(x,y)=0\)</span> гэж тодорхойлогдсон функц байг. <span class="math inline">\((x,y) \in \mathbf{R}^2\)</span> бүрийн хувьд <span class="math inline">\(\lim_{t\to 0} f(tx,ty) = f(0,0)\)</span> боловч <span class="math inline">\(f\)</span> нь эх цэг дээр тасралтгүй биш гэдгийг харуул. Иймд эх цэгийг дайрсан шулуун бүр дээр тасралтгүй байх нь эх цэг дээр тасралтгүй байхыг баталгаажуулахад хангалтгүй!</li>
+</ul>
+</section>
+</section>
+<section id="тасралтгүй-байдал-ба-компакт-байдал" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="тасралтгүй-байдал-ба-компакт-байдал"><span class="header-section-number">3.3</span> Тасралтгүй байдал ба компакт байдал</h2>
+<p>Тасралтгүй функцүүд нь 1.5.1-р тодорхойлолтод тодорхойлсон компакт олонлогийн ойлголттой сайн нийцдэг.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 2.3.1 (Тасралтгүй буулгалт компакт байдлыг хадгална)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : X \to Y\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн тасралтгүй буулгалт байг. <span class="math inline">\(K \subseteq X\)</span> нь дурын компакт дэд олонлог байг. Тэгвэл <span class="math inline">\(K\)</span>-ийн <span class="math inline">\(f(K) := \{f(x) : x \in K\}\)</span> дүрс ч мөн компакт.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.3.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ теорем чухал үр дагавартай. 9.6.5-р тодорхойлолт дахь <span class="math inline">\(f : X \to \mathbf{R}\)</span> функцийн тухай ойлголтыг эргэн санаарай: функц нь ямар нэг цэг дээр максимум эсвэл минимумдаа хүрдэг. Бид 9.6.7-р өгүүлбэрийг дараах байдлаар ерөнхийлж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 2.3.2 (Максимумын зарчим)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d)\)</span> нь компакт метрик огторгуй, <span class="math inline">\(f : X \to \mathbf{R}\)</span> нь тасралтгүй функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь зааглагдсан. Цаашилбал, хэрэв <span class="math inline">\(X\)</span> хоосон биш бол <span class="math inline">\(f\)</span> нь ямар нэг <span class="math inline">\(x_{\max} \in X\)</span> цэг дээр максимумдаа, мөн ямар нэг <span class="math inline">\(x_{\min} \in X\)</span> цэг дээр минимумдаа хүрнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.3.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.3.3.</strong> Дасгал 9.6.1-д аль хэдийн дурдсанчлан, <span class="math inline">\(X\)</span> компакт биш бол энэ зарчим бүтэлгүйтэж болно. Энэ өгүүлбэрийг Лемм 9.6.3 ба Өгүүлбэр 9.6.7-той харьцуулах хэрэгтэй.</p>
+</blockquote>
+<p>Компакт олонлог дээрх тасралтгүй функцүүдийн өөр нэг давуу тал нь тэдгээр нь <strong>жигд тасралтгүй</strong> байдаг. Бид 9.9.2-р тодорхойлолтыг дараах байдлаар ерөнхийлнө:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.3.4 (Жигд тасралтгүй байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : X \to Y\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн буулгалт байг. Хэрэв <span class="math inline">\(\varepsilon &gt; 0\)</span> бүрийн хувьд <span class="math inline">\(d_X(x,x') &lt; \delta\)</span> байх <span class="math inline">\(x,x' \in X\)</span> бүрийн хувьд <span class="math inline">\(d_Y(f(x),f(x')) &lt; \varepsilon\)</span> байх <span class="math inline">\(\delta &gt; 0\)</span> оршин байвал бид <span class="math inline">\(f\)</span>-ийг <strong>жигд тасралтгүй</strong> гэнэ.</p>
+</div>
+</div>
+<p>Жигд тасралтгүй функц бүр тасралтгүй боловч эсрэгээрээ үнэн биш (Дасгал 2.3.3). Харин тодорхойлогдох муж <span class="math inline">\(X\)</span> компакт бол энэ хоёр ойлголт эквивалент:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 2.3.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй, <span class="math inline">\((X,d_X)\)</span> компакт байг. Хэрэв <span class="math inline">\(f : X \to Y\)</span> функц бол <span class="math inline">\(f\)</span> тасралтгүй байх нь <span class="math inline">\(f\)</span> жигд тасралтгүй байхтай зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Хэрэв <span class="math inline">\(f\)</span> жигд тасралтгүй бол Дасгал 2.3.3-аар тасралтгүй. Одоо <span class="math inline">\(f\)</span> тасралтгүй гэж үзье. <span class="math inline">\(\varepsilon &gt; 0\)</span> тогтооё. <span class="math inline">\(x_0 \in X\)</span> бүрийн хувьд <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр тасралтгүй. Иймд <span class="math inline">\(d_X(x,x_0) &lt; \delta(x_0)\)</span> үед <span class="math inline">\(d_Y(f(x),f(x_0)) &lt; \varepsilon/2\)</span> байх, <span class="math inline">\(x_0\)</span>-ээс хамаарах <span class="math inline">\(\delta(x_0) &gt; 0\)</span> оршин байна. Ялангуяа гурвалжны тэнцэтгэлгүй байдлаар <span class="math inline">\(x \in B_{(X,d_X)}(x_0,\delta(x_0)/2)\)</span> ба <span class="math inline">\(d_X(x',x_0) &lt; \delta(x_0)/2\)</span> үед <span class="math inline">\(d_Y(f(x),f(x')) &lt; \varepsilon\)</span> (яагаад?).</p>
+<p>Одоо (төгсгөлгүй байж болох) бөмбөлөгүүдийн <span class="math display">\[\{B_{(X,d_X)}(x_0,\delta(x_0)/2) : x_0 \in X\}\]</span> цуглуулгыг авч үзье. Энэ цуглуулгын бөмбөлөг бүр нээлттэй бөгөөд эдгээр бөмбөлөгүүдийн нэгдэл <span class="math inline">\(X\)</span>-ийг бүрхнэ, учир нь <span class="math inline">\(X\)</span> дахь <span class="math inline">\(x_0\)</span> цэг бүр өөрийн <span class="math inline">\(B_{(X,d_X)}(x_0,\delta(x_0)/2)\)</span> бөмбөлөгтөө агуулагдана. Иймд Теорем 1.5.8-аар <span class="math inline">\(j=1,\ldots,n\)</span> бүрийн хувьд <span class="math inline">\(B_{(X,d_X)}(x_j,\delta(x_j)/2)\)</span> бөмбөлөгүүд <span class="math inline">\(X\)</span>-ийг бүрхэх <span class="math inline">\(x_1,\ldots,x_n\)</span> цэгүүд оршин байна: <span class="math display">\[X \subseteq \bigcup_{j=1}^{n} B_{(X,d_X)}(x_j,\delta(x_j)/2).\]</span> Одоо <span class="math inline">\(\delta := \min_{j=1}^{n}\delta(x_j)/2\)</span> гэж үзье. <span class="math inline">\(\delta(x_j)\)</span> бүр эерэг бөгөөд зөвхөн төгсгөлөг тооны <span class="math inline">\(j\)</span> байгаа тул <span class="math inline">\(\delta &gt; 0\)</span>. Одоо <span class="math inline">\(x,x'\)</span> нь <span class="math inline">\(d_X(x,x') &lt; \delta\)</span> байх <span class="math inline">\(X\)</span> дахь дурын хоёр цэг байг. Бөмбөлөгүүд <span class="math inline">\(X\)</span>-ийг бүрхэж байгаа тул <span class="math inline">\(x \in B_{(X,d_X)}(x_j,\delta(x_j)/2)\)</span> байх <span class="math inline">\(1 \le j \le n\)</span> оршин байна. <span class="math inline">\(d_X(x,x') &lt; \delta \le \delta(x_j)/2\)</span> тул өмнөх хэлэлцүүлгээр <span class="math inline">\(d_Y(f(x),f(x')) &lt; \varepsilon\)</span> болно. Ийнхүү <span class="math inline">\(d_X(x,x') &lt; \delta\)</span> үед <span class="math inline">\(d_Y(f(x),f(x')) &lt; \varepsilon\)</span> байх <span class="math inline">\(\delta\)</span> олдлоо; энэ нь жигд тасралтгүй байдлыг батална. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 2.3.1.</strong> Теорем 2.3.1-ийг батал.</li>
+<li><strong>Дасгал 2.3.2.</strong> Өгүүлбэр 2.3.2-ыг батал. (Зөвлөмж: Өгүүлбэр 9.6.7-ийн баталгааг өөрчил.)</li>
+<li><strong>Дасгал 2.3.3.</strong> Жигд тасралтгүй функц бүр тасралтгүй гэдгийг харуул, гэхдээ тасралтгүй функц бүр жигд тасралтгүй байх албагүйг харуулах жишээ өг.</li>
+<li><strong>Дасгал 2.3.4.</strong> <span class="math inline">\((X,d_X)\)</span>, <span class="math inline">\((Y,d_Y)\)</span>, <span class="math inline">\((Z,d_Z)\)</span> нь метрик огторгуй, <span class="math inline">\(f : X \to Y\)</span> ба <span class="math inline">\(g : Y \to Z\)</span> нь хоёр жигд тасралтгүй функц байг. <span class="math inline">\(g \circ f : X \to Z\)</span> ч мөн жигд тасралтгүй гэдгийг харуул.</li>
+<li><strong>Дасгал 2.3.5.</strong> <span class="math inline">\((X,d_X)\)</span> нь метрик огторгуй, <span class="math inline">\(f : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь жигд тасралтгүй функцүүд байг. <span class="math inline">\((f,g)(x) := (f(x),g(x))\)</span> гэж тодорхойлогдсон <span class="math inline">\((f,g) : X \to \mathbf{R}^2\)</span> хослол жигд тасралтгүй гэдгийг харуул.</li>
+<li><strong>Дасгал 2.3.6.</strong> Нэмэх <span class="math inline">\((x,y) \mapsto x+y\)</span> ба хасах <span class="math inline">\((x,y) \mapsto x-y\)</span> функцүүд <span class="math inline">\(\mathbf{R}^2\)</span>-оос <span class="math inline">\(\mathbf{R}\)</span> руу жигд тасралтгүй боловч үржүүлэх <span class="math inline">\((x,y) \mapsto xy\)</span> функц тийм биш гэдгийг харуул. Хэрэв <span class="math inline">\(f : X \to \mathbf{R}\)</span> ба <span class="math inline">\(g : X \to \mathbf{R}\)</span> нь метрик огторгуй <span class="math inline">\((X,d)\)</span> дээрх жигд тасралтгүй функцүүд бол <span class="math inline">\(f+g : X \to \mathbf{R}\)</span> ба <span class="math inline">\(f-g : X \to \mathbf{R}\)</span> ч мөн жигд тасралтгүй гэж дүгнэ. <span class="math inline">\(fg : X \to \mathbf{R}\)</span> жигд тасралтгүй байх албагүйг харуулах жишээ өг. Бодит <span class="math inline">\(c\)</span> тооны хувьд <span class="math inline">\(\max(f,g)\)</span>, <span class="math inline">\(\min(f,g)\)</span>, <span class="math inline">\(f/g\)</span>, <span class="math inline">\(cf\)</span>-ийн байдал ямар вэ?</li>
+</ul>
+</section>
+</section>
+<section id="тасралтгүй-байдал-ба-холбоост-байдал" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="тасралтгүй-байдал-ба-холбоост-байдал"><span class="header-section-number">3.4</span> Тасралтгүй байдал ба холбоост байдал</h2>
+<p>Одоо бид метрик огторгуй дахь өөр нэг чухал ойлголт болох <strong>холбоост байдал</strong>-ыг тайлбарлана.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.4.1 (Холбоост огторгуй)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d)\)</span> нь метрик огторгуй байг. Хэрэв <span class="math inline">\(X\)</span> дэх, <span class="math inline">\(V \cup W = X\)</span> байх, хоосон бус, огтлолцохгүй нээлттэй <span class="math inline">\(V\)</span> ба <span class="math inline">\(W\)</span> олонлогууд оршин байвал бид <span class="math inline">\(X\)</span>-ийг <strong>салангид</strong> гэнэ. (Эквивалент хэлбэрээр, <span class="math inline">\(X\)</span> нь нэгэн зэрэг битүү ба нээлттэй байх, хоосон бус зөв дэд олонлог агуулж байвал <span class="math inline">\(X\)</span> салангид.) Хэрэв <span class="math inline">\(X\)</span> хоосон бус бөгөөд салангид биш бол бид <span class="math inline">\(X\)</span>-ийг <strong>холбоост</strong> гэнэ.</p>
+</div>
+</div>
+<p>Бид хоосон олонлог <span class="math inline">\(\varnothing\)</span>-ийг онцгой гэж зарлана — энэ нь холбоост ч, салангид ч биш; хоосон олонлогийг “холбогдоогүй” гэж бодож болно.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 2.4.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X := [1,2] \cup [3,4]\)</span> олонлогийг ердийн метрикээр авч үзье. Энэ нь салангид, учир нь <span class="math inline">\([1,2]\)</span> ба <span class="math inline">\([3,4]\)</span> олонлогууд <span class="math inline">\(X\)</span>-ийн хувьд харьцангуй нээлттэй (яагаад?).</p>
+</div>
+</div>
+<p>Зөн совингоор хэлбэл, салангид олонлог нь хоёр огтлолцохгүй нээлттэй олонлогт хуваагдаж болох олонлог; холбоост олонлог нь ийм аргаар хуваагдаж болохгүй олонлог. Бид метрик огторгуй холбоост байх нь юу гэсэн үг болохыг тодорхойлсон; олонлог холбоост байх нь юу гэсэн үг болохыг ч тодорхойлж болно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.4.3 (Холбоост олонлог)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог байг. Хэрэв <span class="math inline">\((Y,d|_{Y\times Y})\)</span> метрик огторгуй холбоост бол бид <span class="math inline">\(Y\)</span>-ийг <strong>холбоост</strong> гэнэ; хэрэв <span class="math inline">\((Y,d|_{Y\times Y})\)</span> метрик огторгуй салангид бол <span class="math inline">\(Y\)</span>-ийг <strong>салангид</strong> гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 2.4.4.</strong> Энэ тодорхойлолт нь дотоод шинж чанартай; <span class="math inline">\(Y\)</span> олонлог холбоост эсэх нь зөвхөн <span class="math inline">\(Y\)</span> дээрх метрик юу хийж байгаагаас хамаарах ба <span class="math inline">\(Y\)</span>-ийг байрлуулж буй <span class="math inline">\(X\)</span> амьдрах огторгуйгаас хамаарахгүй.</p>
+</blockquote>
+<p>Бодит шулуун дээр холбоост олонлогийг тодорхойлоход хялбар.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 2.4.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> нь бодит шулуун <span class="math inline">\(\mathbf{R}\)</span>-ийн хоосон бус дэд олонлог байг. Тэгвэл дараах өгүүлбэрүүд эквивалент:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(X\)</span> холбоост.</li>
+<li><strong>(б)</strong> <span class="math inline">\(x,y \in X\)</span> ба <span class="math inline">\(x &lt; y\)</span> бүрийн хувьд <span class="math inline">\([x,y]\)</span> завсар ч мөн <span class="math inline">\(X\)</span>-д агуулагдана.</li>
+<li><strong>(в)</strong> <span class="math inline">\(X\)</span> нь завсар (9.1.1-р тодорхойлолтын утгаар).</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд (а) нь (б)-г импликацилагдгийг харуулъя. <span class="math inline">\(X\)</span> холбоост гэж үзээд, зөрчилд хүргэхийн тулд <span class="math inline">\([x,y]\)</span> нь <span class="math inline">\(X\)</span>-д агуулагдахгүй байх <span class="math inline">\(x &lt; y\)</span> цэгүүд <span class="math inline">\(X\)</span>-д олдоно гэж үзье. Тэгвэл <span class="math inline">\(x &lt; z &lt; y\)</span> ба <span class="math inline">\(z \notin X\)</span> байх <span class="math inline">\(z\)</span> бодит тоо оршин байна. Иймд <span class="math inline">\((-\infty,z) \cap X\)</span> ба <span class="math inline">\((z,\infty) \cap X\)</span> олонлогууд <span class="math inline">\(X\)</span>-ийг бүрхнэ. Гэхдээ эдгээр нь хоосон бус (учир нь тус тусдаа <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-г агуулна) бөгөөд <span class="math inline">\(X\)</span>-ийн хувьд нээлттэй тул <span class="math inline">\(X\)</span> салангид болж, зөрчилд хүрнэ.</p>
+<p>Одоо (б) нь (а)-г импликацилагдгийг харуулъя. <span class="math inline">\(X\)</span> нь (б) шинж чанарыг хангадаг олонлог байг. Зөрчилд хүргэхийн тулд <span class="math inline">\(X\)</span> салангид гэж үзье. Тэгвэл <span class="math inline">\(X\)</span>-ийн хувьд нээлттэй, хоосон бус, огтлолцохгүй <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span> олонлогууд <span class="math inline">\(V \cup W = X\)</span> байхаар оршин байна. <span class="math inline">\(V\)</span> ба <span class="math inline">\(W\)</span> хоосон бус тул <span class="math inline">\(x \in V\)</span>, <span class="math inline">\(y \in W\)</span> цэгүүдийг сонгож болно. <span class="math inline">\(V\)</span> ба <span class="math inline">\(W\)</span> огтлолцохгүй тул <span class="math inline">\(x \ne y\)</span>; ерөнхий байдлыг алдалгүйгээр <span class="math inline">\(x &lt; y\)</span> гэж үзэж болно. (б) шинж чаараар <span class="math inline">\([x,y]\)</span> завсар бүхэлдээ <span class="math inline">\(X\)</span>-д агуулагдана.</p>
+<p>Одоо <span class="math inline">\([x,y] \cap V\)</span> олонлогийг авч үзье. Энэ олонлог нь зааглагдсан ба хоосон бус (<span class="math inline">\(x\)</span>-ийг агуулна). Иймд түүнд супремум байна: <span class="math display">\[z := \sup([x,y] \cap V).\]</span> <span class="math inline">\(z \in [x,y]\)</span>, улмаар <span class="math inline">\(z \in X\)</span> нь тодорхой. Иймд <span class="math inline">\(z \in V\)</span> эсвэл <span class="math inline">\(z \in W\)</span>. Эхлээд <span class="math inline">\(z \in V\)</span> гэж үзье. Тэгвэл <span class="math inline">\(z \ne y\)</span> (<span class="math inline">\(y \in W\)</span> ба <span class="math inline">\(V\)</span> нь <span class="math inline">\(W\)</span>-тэй огтлолцохгүй). Гэхдээ <span class="math inline">\(V\)</span> нь <span class="math inline">\(X\)</span>-ийн хувьд нээлттэй бөгөөд <span class="math inline">\(X\)</span> нь <span class="math inline">\([x,y]\)</span>-ийг агуулна, тиймээс <span class="math inline">\([x,y]\)</span>-д агуулагдах <span class="math inline">\(B_{[x,y],d}(z,r)\)</span> бөмбөлөг <span class="math inline">\(V\)</span>-д агуулагдана. Энэ нь <span class="math inline">\(z\)</span> нь <span class="math inline">\([x,y] \cap V\)</span>-ийн супремум гэдэгтэй зөрчилдөнө. Одоо <span class="math inline">\(z \in W\)</span> гэж үзье. Тэгвэл <span class="math inline">\(z \ne x\)</span> (<span class="math inline">\(x \in V\)</span> ба <span class="math inline">\(V\)</span> нь <span class="math inline">\(W\)</span>-тэй огтлолцохгүй). Гэхдээ <span class="math inline">\(W\)</span> нь <span class="math inline">\(X\)</span>-ийн хувьд нээлттэй бөгөөд <span class="math inline">\(X\)</span> нь <span class="math inline">\([x,y]\)</span>-ийг агуулна, тиймээс <span class="math inline">\([x,y]\)</span>-д агуулагдах <span class="math inline">\(B_{[x,y],d}(z,r)\)</span> бөмбөлөг <span class="math inline">\(W\)</span>-д агуулагдана. Энэ нь дахин <span class="math inline">\(z\)</span> нь <span class="math inline">\([x,y] \cap V\)</span>-ийн супремум гэдэгтэй зөрчилдөнө. Иймд аль ч тохиолдолд зөрчилд хүрнэ; энэ нь <span class="math inline">\(X\)</span> салангид байж чадахгүй, улмаар холбоост байх ёстой гэсэн үг.</p>
+<p>(б) ба (в)-ийн эквивалент байдлыг харуулах үлдсэн; үүнийг Дасгал 2.4.3-д үлдээнэ. <span class="math inline">\(\square\)</span></p>
+<p>Тасралтгүй функц холбоост олонлогийг холбоост олонлог руу буулгана:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 2.4.6 (Тасралтгүй байдал холбоост байдлыг хадгална)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : X \to Y\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас <span class="math inline">\((Y,d_Y)\)</span> метрик огторгуй руу чиглэсэн тасралтгүй буулгалт байг. <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дурын холбоост дэд олонлог байг. Тэгвэл <span class="math inline">\(f(E)\)</span> ч мөн холбоост.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.4.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ үр дүнгийн чухал мөрдөлгөө нь завсрын утгын теорем бөгөөд энэ нь Теорем 9.7.1-ийг ерөнхийлнө.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 2.4.7 (Завсрын утгын теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : X \to \mathbf{R}\)</span> нь <span class="math inline">\((X,d_X)\)</span> метрик огторгуйгаас бодит шулуун руу чиглэсэн тасралтгүй буулгалт байг. <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дурын холбоост дэд олонлог, <span class="math inline">\(a,b\)</span> нь <span class="math inline">\(E\)</span>-ийн дурын хоёр элемент байг. <span class="math inline">\(y\)</span> нь <span class="math inline">\(f(a)\)</span> ба <span class="math inline">\(f(b)\)</span>-ийн хоорондох бодит тоо байг; ө.х. <span class="math inline">\(f(a) \le y \le f(b)\)</span> эсвэл <span class="math inline">\(f(a) \ge y \ge f(b)\)</span>. Тэгвэл <span class="math inline">\(f(c) = y\)</span> байх <span class="math inline">\(c \in E\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 2.4.5-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-3">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 2.4.1.</strong> <span class="math inline">\((X,d_{\text{disc}})\)</span> нь дискрет метрик бүхий метрик огторгуй байг. <span class="math inline">\(X\)</span>-ийн дор хаяж хоёр элемент агуулсан <span class="math inline">\(E\)</span> дэд олонлог салангид гэдгийг харуул.</li>
+<li><strong>Дасгал 2.4.2.</strong> <span class="math inline">\(f : X \to Y\)</span> нь холбоост <span class="math inline">\((X,d)\)</span> метрик огторгуйгаас дискрет метрик бүхий <span class="math inline">\((Y,d_{\text{disc}})\)</span> метрик огторгуй руу чиглэсэн функц байг. <span class="math inline">\(f\)</span> тасралтгүй байх нь <span class="math inline">\(f\)</span> тогтмол байхтай зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул. (Зөвлөмж: Дасгал 2.4.1-ийг ашигла.)</li>
+<li><strong>Дасгал 2.4.3.</strong> Теорем 2.4.5 дахь (б) ба (в) өгүүлбэрүүдийн эквивалент байдлыг батал.</li>
+<li><strong>Дасгал 2.4.4.</strong> Теорем 2.4.6-г батал. (Зөвлөмж: Теорем 2.1.5(в) дахь тасралтгүй байдлын томьёолол ашиглахад хамгийн тохиромжтой.)</li>
+<li><strong>Дасгал 2.4.5.</strong> Теорем 2.4.6-г ашиглан Мөрдөлгөө 2.4.7-г батал.</li>
+<li><strong>Дасгал 2.4.6.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\((E_\alpha)_{\alpha\in I}\)</span> нь <span class="math inline">\(X\)</span> дэх холбоост олонлогуудын цуглуулга байг; <span class="math inline">\(I\)</span> нь хоосон бус. Мөн <span class="math inline">\(\bigcap_{\alpha\in I} E_\alpha\)</span> нь хоосон бус гэж үзье. <span class="math inline">\(\bigcup_{\alpha\in I} E_\alpha\)</span> холбоост гэдгийг харуул.</li>
+<li><strong>Дасгал 2.4.7.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог байг. Хэрэв <span class="math inline">\(x,y \in E\)</span> бүрийн хувьд <span class="math inline">\(\gamma(0) = x\)</span>, <span class="math inline">\(\gamma(1) = y\)</span> байх <span class="math inline">\([0,1]\)</span> нэгж завсраас <span class="math inline">\(E\)</span> руу чиглэсэн тасралтгүй <span class="math inline">\(\gamma : [0,1] \to E\)</span> функц оршин байвал бид <span class="math inline">\(E\)</span>-ийг <strong>зам-холбоост</strong> гэнэ. Хоосон бус зам-холбоост олонлог бүр холбоост гэдгийг харуул. (Эсрэг нь худал боловч үүнийг харуулах нь бага зэрэг төвөгтэй тул энд дэлгэрэнгүй авч үзэхгүй.)</li>
+<li><strong>Дасгал 2.4.8.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог байг. Хэрэв <span class="math inline">\(E\)</span> холбоост бол <span class="math inline">\(E\)</span>-ийн битүүрэл <span class="math inline">\(\overline{E}\)</span> ч мөн холбоост гэдгийг харуул. Эсрэг нь үнэн үү?</li>
+<li><strong>Дасгал 2.4.9.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй байг. <span class="math inline">\(X\)</span> дээр <span class="math inline">\(x\)</span> ба <span class="math inline">\(y\)</span>-г хоёуланг нь агуулсан холбоост <span class="math inline">\(X\)</span>-ийн дэд олонлог оршин байх нь зөвхөн тэр үед <span class="math inline">\(x \sim y\)</span> гэж тодорхойлж <span class="math inline">\(\sim\)</span> харьцааг оруулъя. Энэ нь эквивалент харьцаа (ө.х. рефлексив, тэгш хэмт, шилжилтийн аксиомыг хангана) гэдгийг харуул. Мөн энэ харьцааны эквивалент классууд (ө.х. зарим <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(\{y \in X : y \sim x\}\)</span> хэлбэрийн олонлогууд) битүү ба холбоост гэдгийг харуул. (Зөвлөмж: Дасгал 2.4.6 ба Дасгал 2.4.8-ыг ашигла.) Эдгээр олонлогийг <span class="math inline">\(X\)</span>-ийн <strong>холбоост компонентууд</strong> гэдэг.</li>
+<li><strong>Дасгал 2.4.10.</strong> Өгүүлбэр 2.3.2 ба Мөрдөлгөө 2.4.7-г нэгтгэн, компакт холбоост муж дээрх тасралтгүй функцүүдийн тухай, Мөрдөлгөө 9.7.4-ийг ерөнхийлсөн теоремыг гарга.</li>
+</ul>
+</section>
+</section>
+<section id="топологийн-огторгуй-сонголтоор" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="топологийн-огторгуй-сонголтоор"><span class="header-section-number">3.5</span> Топологийн огторгуй (сонголтоор)</h2>
+<p>Метрик огторгуйн ойлголтыг <strong>топологийн огторгуй</strong> гэсэн ойлголт болгон ерөнхийлж болно. Энд гол санаа нь <span class="math inline">\(d\)</span> метрикийг үндсэн объект гэж үзэхгүй байх; үнэндээ ерөнхий топологийн огторгуйд метрик огт байхгүй. Харин <strong>нээлттэй олонлогуудын</strong> цуглуулга нь үндсэн ойлголт болно. Иймд метрик огторгуйд эхлээд <span class="math inline">\(d\)</span> метрикийг оруулаад, дараа нь метрикээр нээлттэй бөмбөлөг, дараа нь нээлттэй олонлогийн ойлголтыг тодорхойлдог бол топологийн огторгуйд зөвхөн нээлттэй олонлогийн ойлголтоос эхэлдэг. Нээлттэй олонлогуудаас эхэлсэн тохиолдолд ашигтай бөмбөлөг эсвэл метрикийг заавал дахин байгуулж чадахгүй (иймд бүх топологийн огторгуй метрик огторгуй биш), гэхдээ гайхалтай нь өмнөх хэсгүүдийн олон ойлголтыг тодорхойлж чадна.</p>
+<p>Бид энэ номд топологийн огторгуйг огт ашиглахгүй тул энд маш товчхон авч үзнэ. Эдгээр огторгуйн илүү бүрэн судалгааг топологийн дурын сурах бичиг эсвэл илүү дэвшилтэт анализын номноос олж болно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.1 (Топологийн огторгуй)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Топологийн огторгуй</strong> гэдэг нь <span class="math inline">\((X,\mathcal{F})\)</span> хос бөгөөд <span class="math inline">\(X\)</span> нь олонлог, <span class="math inline">\(\mathcal{F} \subseteq 2^X\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлогуудын цуглуулга бөгөөд түүний элементүүдийг <strong>нээлттэй олонлогууд</strong> гэнэ. Цаашилбал, <span class="math inline">\(\mathcal{F}\)</span> цуглуулга дараах шинж чанаруудыг хангах ёстой:</p>
+<ul>
+<li>Хоосон олонлог <span class="math inline">\(\varnothing\)</span> ба бүхэл <span class="math inline">\(X\)</span> олонлог нээлттэй; ө.х. <span class="math inline">\(\varnothing \in \mathcal{F}\)</span> ба <span class="math inline">\(X \in \mathcal{F}\)</span>.</li>
+<li>Нээлттэй олонлогуудын дурын төгсгөлөг огтлолцол нээлттэй. Өөрөөр хэлбэл, <span class="math inline">\(V_1,\ldots,V_n\)</span> нь <span class="math inline">\(\mathcal{F}\)</span>-ийн элементүүд бол <span class="math inline">\(V_1 \cap \cdots \cap V_n\)</span> ч мөн <span class="math inline">\(\mathcal{F}\)</span>-д орно.</li>
+<li>Нээлттэй олонлогуудын дурын нэгдэл (хязгааргүй нэгдлийг оруулан) нээлттэй. Өөрөөр хэлбэл, <span class="math inline">\((V_\alpha)_{\alpha\in I}\)</span> нь <span class="math inline">\(\mathcal{F}\)</span> дахь олонлогуудын гэр бүл бол <span class="math inline">\(\bigcup_{\alpha\in I} V_\alpha\)</span> ч мөн <span class="math inline">\(\mathcal{F}\)</span>-д орно.</li>
+</ul>
+</div>
+</div>
+<p>Олон тохиолдолд <span class="math inline">\(\mathcal{F}\)</span> нээлттэй олонлогуудын цуглуулгыг контекстээс тодорхойлж болох тул бид <span class="math inline">\((X,\mathcal{F})\)</span> топологийн огторгуйг зүгээр л <span class="math inline">\(X\)</span> гэж нэрлэнэ.</p>
+<p>Өгүүлбэр 1.2.15-аас харвал метрик огторгуй <span class="math inline">\((X,d)\)</span> бүр автоматаар топологийн огторгуй болно (хэрэв <span class="math inline">\(\mathcal{F}\)</span>-ийг <span class="math inline">\((X,d)\)</span>-д нээлттэй олонлогуудын цуглуулгатай тэнцүү гэж үзвэл). Гэхдээ метрик огторгуйгаас үүсээгүй топологийн огторгуй ч байдаг (Дасгал 2.5.1, 2.5.6-г үзнэ үү).</p>
+<p>Одоо бид энэ болон өмнөх бүлгийн янз бүрийн ойлголтуудын аналогийг топологийн огторгуйн хувьд байгуулна. Бөмбөлөг гэсэн ойлголтыг <strong>орчны</strong> ойлгологоор солих ёстой.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.2 (Орчин)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,\mathcal{F})\)</span> нь топологийн огторгуй, <span class="math inline">\(x \in X\)</span> байг. <span class="math inline">\(x\)</span>-ийн <strong>орчин</strong> гэдэг нь <span class="math inline">\(\mathcal{F}\)</span>-д орших, <span class="math inline">\(x\)</span>-ийг агуулсан дурын нээлттэй олонлог юм.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 2.5.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\(x \in X\)</span>, <span class="math inline">\(r &gt; 0\)</span> бол <span class="math inline">\(B(x,r)\)</span> нь <span class="math inline">\(x\)</span>-ийн орчин.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.4 (Топологийн нийлэлт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m\)</span> нь бүхэл тоо, <span class="math inline">\((X,\mathcal{F})\)</span> нь топологийн огторгуй, <span class="math inline">\((x^{(n)})_{n=m}^\infty\)</span> нь <span class="math inline">\(X\)</span> дахь цэгүүдийн дараалал байг. <span class="math inline">\(x\)</span> нь <span class="math inline">\(X\)</span> дахь цэг байг. Хэрэв <span class="math inline">\(x\)</span>-ийн орчин <span class="math inline">\(V\)</span> бүрийн хувьд бүх <span class="math inline">\(n \ge N\)</span>-ийн хувьд <span class="math inline">\(x^{(n)} \in V\)</span> байх <span class="math inline">\(N \ge m\)</span> оршин байвал бид <span class="math inline">\((x^{(n)})_{n=m}^\infty\)</span> нь <span class="math inline">\(x\)</span> руу <strong>нийлнэ</strong> гэнэ.</p>
+</div>
+</div>
+<p>Энэ ойлголт нь метрик огторгуй дахь нийлэлттэй нийцдэг (Дасгал 2.5.2). Дараа нь хязгаарын давтагдашгүй байдлын үндсэн шинж чанар (Өгүүлбэр 1.1.20) байгаа эсэхийг асууж болно. Хариулт нь ихэвчлэн “тийм” байдаг — хэрэв топологийн огторгуй <strong>Хаусдорфын шинж чанар</strong> гэгдэх нэмэлт шинж чанартай бол — гэхдээ бусад топологид хариулт “үгүй” байж болно; Дасгал 2.5.4-ийг үзнэ үү.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.5 (Дотоод, гадаад, зааг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,\mathcal{F})\)</span> нь топологийн огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(X\)</span> дахь цэг байг. Хэрэв <span class="math inline">\(V \subseteq E\)</span> байх <span class="math inline">\(x_0\)</span>-ийн орчин <span class="math inline">\(V\)</span> оршин байвал бид <span class="math inline">\(x_0\)</span>-ийг <span class="math inline">\(E\)</span>-ийн <strong>дотоод цэг</strong> гэнэ. Хэрэв <span class="math inline">\(V \cap E = \varnothing\)</span> байх <span class="math inline">\(x_0\)</span>-ийн орчин <span class="math inline">\(V\)</span> оршин байвал <span class="math inline">\(x_0\)</span>-ийг <span class="math inline">\(E\)</span>-ийн <strong>гадаад цэг</strong> гэнэ. Хэрэв <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг ч, гадаад цэг ч биш бол түүнийг <span class="math inline">\(E\)</span>-ийн <strong>заагийн цэг</strong> гэнэ.</p>
+</div>
+</div>
+<p>Энэ тодорхойлолт нь метрик огторгуйн харгалзах ойлголттой нийцдэг (Дасгал 2.5.3).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.6 (Битүүрэл)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,\mathcal{F})\)</span> нь топологийн огторгуй, <span class="math inline">\(E\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(X\)</span> дахь цэг байг. Хэрэв <span class="math inline">\(x_0\)</span>-ийн орчин <span class="math inline">\(V\)</span> бүр <span class="math inline">\(E\)</span>-тэй хоосон бус огтлолцолтой бол бид <span class="math inline">\(x_0\)</span>-ийг <span class="math inline">\(E\)</span>-ийн <strong>наалдамхай цэг</strong> гэнэ. <span class="math inline">\(E\)</span>-ийн бүх наалдамхай цэгийн олонлогийг <span class="math inline">\(E\)</span>-ийн <strong>битүүрэл</strong> гэж нэрлэдэг ба <span class="math inline">\(\overline{E}\)</span> гэж тэмдэглэдэг.</p>
+</div>
+</div>
+<p>Теорем 1.2.10-ийн хэсэгчилсэн аналог байна; Дасгал 2.5.9-ийг үзнэ үү.</p>
+<p>Бид топологийн огторгуй <span class="math inline">\((X,\mathcal{F})\)</span> дахь <span class="math inline">\(K\)</span> олонлогийг, хэрэв <span class="math inline">\(X \setminus K\)</span> нөхөлт нь нээлттэй бол <strong>битүү</strong> гэж тодорхойлно; энэ нь Өгүүлбэр 1.2.15(д)-ийн ачаар метрик огторгуйн тодорхойлолттой нийцдэг. Тэр өгүүлбэрийн зарим хэсэгчилсэн аналог үнэн (Дасгал 2.5.10-ыг үзнэ үү).</p>
+<p>Харьцангуй топологийн ойлголтыг тодорхойлохдоо бид 1.3.3-р тодорхойлолтыг ашиглаж чадахгүй, учир нь энэ нь метрик функц шаарддаг. Харин оронд нь Өгүүлбэр 1.3.4-ийг эхлэл болгон авч болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.7 (Харьцангуй топологи)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,\mathcal{F})\)</span> нь топологийн огторгуй, <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог байг. Тэгвэл бид <span class="math inline">\(\mathcal{F}_Y := \{V \cap Y : V \in \mathcal{F}\}\)</span> гэж тодорхойлж, үүнийг <span class="math inline">\((X,\mathcal{F})\)</span>-ээр <span class="math inline">\(Y\)</span> дээр <strong>уламжлан үүссэн</strong> топологи гэнэ. Бид <span class="math inline">\((Y,\mathcal{F}_Y)\)</span>-г <span class="math inline">\((X,\mathcal{F})\)</span>-ийн <strong>топологийн дэд огторгуй</strong> гэнэ. Энэ нь үнэхээр топологийн огторгуй болохыг Дасгал 2.5.11-ээс үзнэ үү.</p>
+</div>
+</div>
+<p>Өгүүлбэр 1.3.4-өөс харвал энэ ойлголт нь метрик огторгуйн хувьд тодорхойлсонтой нийцдэг.</p>
+<p>Дараа нь тасралтгүй байдлын ойлголтыг тодорхойлно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.8 (Тасралтгүй функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,\mathcal{F}_X)\)</span> ба <span class="math inline">\((Y,\mathcal{F}_Y)\)</span> нь топологийн огторгуй, <span class="math inline">\(f : X \to Y\)</span> нь функц байг. Хэрэв <span class="math inline">\(x_0 \in X\)</span> бол <span class="math inline">\(f(x_0)\)</span>-ийн орчин <span class="math inline">\(V\)</span> бүрийн хувьд <span class="math inline">\(f(U) \subseteq V\)</span> байх <span class="math inline">\(x_0\)</span>-ийн орчин <span class="math inline">\(U\)</span> оршин байвал бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> цэг дээр <strong>тасралтгүй</strong> гэнэ. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x \in X\)</span> цэг бүр дээр тасралтгүй бол <span class="math inline">\(f\)</span>-ийг <strong>тасралтгүй</strong> гэнэ.</p>
+</div>
+</div>
+<p>Энэ тодорхойлолт нь 2.1.1-р тодорхойлолттой нийцдэг (Дасгал 2.5.14). Теорем 2.1.4 ба 2.1.5-ын хэсэгчилсэн аналогууд бий (Дасгал 2.5.15). Ялангуяа функц нь нээлттэй олонлог бүрийн урвуу дүрс нээлттэй байх замаар тасралтгүй байна.</p>
+<p>Харамсалтай нь ерөнхий топологийн огторгуйн хувьд Коши дараалал, бүрэн огторгуй, зааглагдсан огторгуй гэсэн ойлголт байхгүй. Гэхдээ компакт огторгуйн ойлголт мэдээж бий; Теорем 1.5.8-ыг эхлэл болгон авч болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 2.5.9 (Компакт топологийн огторгуй)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,\mathcal{F})\)</span> нь топологийн огторгуй байг. Хэрэв <span class="math inline">\(X\)</span>-ийн нээлттэй бүрхүүл бүр төгсгөлөг дэд бүрхүүлтэй бол бид энэ огторгуйг <strong>компакт</strong> гэнэ. Хэрэв <span class="math inline">\(Y\)</span> нь <span class="math inline">\(X\)</span>-ийн дэд олонлог бол <span class="math inline">\((X,\mathcal{F})\)</span>-ээр <span class="math inline">\(Y\)</span> дээр уламжлан үүссэн топологийн огторгуй компакт байвал <span class="math inline">\(Y\)</span>-ийг компакт гэнэ.</p>
+</div>
+</div>
+<p>Компакт метрик огторгуйн олон үндсэн баримт компакт топологийн огторгуйн хувьд ч үнэн хэвээр байна, ялангуяа Теорем 2.3.1 ба Өгүүлбэр 2.3.2 (Дасгал 2.5.16). Гэхдээ жигд тасралтгүй байдлын ойлголт байхгүй тул Теорем 2.3.5-ын аналог байхгүй.</p>
+<p>Мөн 2.4.1-р тодорхойлолтыг үг үсгээр нь давтаж, 2.4.3-р тодорхойлолтыг (1.3.3-р тодорхойлолтын оронд 2.5.7-р тодорхойлолтыг ашиглан) давтаж холбоост байдлын ойлголтыг тодорхойлж болно. 2.4-р хэсгийн олон үр дүн, дасгал топологийн огторгуйн хувьд ч үнэн хэвээр байна (баталгаануудад бараг өөрчлөлт оруулахгүйгээр!).</p>
+<section id="дасгалууд-4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-4">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 2.5.1.</strong> <span class="math inline">\(X\)</span> нь дурын олонлог, <span class="math inline">\(\mathcal{F} := \{\varnothing, X\}\)</span> байг. <span class="math inline">\((X,\mathcal{F})\)</span> нь топологи (үүнийг <span class="math inline">\(X\)</span> дээрх <strong>тривиаль топологи</strong> гэдэг) гэдгийг харуул. Хэрэв <span class="math inline">\(X\)</span> нэгээс олон элементтэй бол тривиаль топологийг <span class="math inline">\(X\)</span> дээр <span class="math inline">\(d\)</span> метрик байрлуулж гаргаж болохгүй гэдгийг харуул. Энэ топологийн огторгуй компакт ба холбоост хоёулаа гэдгийг харуул.</li>
+<li><strong>Дасгал 2.5.2.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй (улмаар топологийн огторгуй) байг. 1.1.14 ба 2.5.4-р тодорхойлолт дахь дарааллын нийлэлтийн хоёр ойлголт давхцаж байгааг харуул.</li>
+<li><strong>Дасгал 2.5.3.</strong> <span class="math inline">\((X,d)\)</span> нь метрик огторгуй (улмаар топологийн огторгуй) байг. 1.2.5 ба 2.5.5-р тодорхойлолт дахь дотоод, гадаад, заагийн хоёр ойлголт давхцаж байгааг харуул.</li>
+<li><strong>Дасгал 2.5.4.</strong> Топологийн огторгуй <span class="math inline">\((X,\mathcal{F})\)</span> нь, ялгаатай дурын <span class="math inline">\(x,y \in X\)</span> цэгүүдийн хувьд <span class="math inline">\(V \cap W = \varnothing\)</span> байх <span class="math inline">\(x\)</span>-ийн орчин <span class="math inline">\(V\)</span> ба <span class="math inline">\(y\)</span>-ийн орчин <span class="math inline">\(W\)</span> оршин байвал <strong>Хаусдорф</strong> гэнэ. Метрик огторгуйгаас үүссэн топологийн огторгуй бүр Хаусдорф гэдгийг харуул, мөн тривиаль топологи Хаусдорф биш гэдгийг харуул. Хаусдорф топологийн огторгуйн хувьд Өгүүлбэр 1.1.20-ийн аналог биелдэг гэдгийг харуул, гэхдээ Өгүүлбэр 1.1.20 бүтэлгүйтдэг Хаусдорф бус топологийн огторгуйн жишээ өг. (Практикт ажилладаг ихэнх топологийн огторгуй Хаусдорф байдаг; Хаусдорф бус топологийн огторгуй нь маш эмгэгтэй байх хандлагатай тул тэдэнтэй ажиллах нь тийм ч ашигтай биш.)</li>
+<li><strong>Дасгал 2.5.5.</strong> <span class="math inline">\(\le\)</span> эрэмбийн харьцаа бүхий бүрэн эрэмбэлэгдсэн <span class="math inline">\(X\)</span> олонлог өгөгдсөн гэж үзье. <span class="math inline">\(V \subseteq X\)</span> олонлогийг, <span class="math inline">\(x \in V\)</span> бүрийн хувьд <span class="math inline">\(x\)</span>-ийг агуулж, <span class="math inline">\(V\)</span>-д агуулагдах дараах олонлогуудын аль нэг оршин байвал <strong>нээлттэй</strong> гэж зарлая: зарим <span class="math inline">\(a,b \in X\)</span>-ийн хувьд <span class="math inline">\(\{y \in X : a &lt; y &lt; b\}\)</span> завсар; зарим <span class="math inline">\(a \in X\)</span>-ийн хувьд <span class="math inline">\(\{y \in X : a &lt; y\}\)</span> туяа; зарим <span class="math inline">\(b \in X\)</span>-ийн хувьд <span class="math inline">\(\{y \in X : y &lt; b\}\)</span> туяа; эсвэл бүхэл <span class="math inline">\(X\)</span> огторгуй. <span class="math inline">\(\mathcal{F}\)</span> нь <span class="math inline">\(X\)</span>-ийн бүх нээлттэй дэд олонлогийн цуглуулга байг. <span class="math inline">\((X,\mathcal{F})\)</span> нь топологи (үүнийг бүрэн эрэмбэлэгдсэн <span class="math inline">\((X,\le)\)</span> олонлог дээрх <strong>эрэмбийн топологи</strong> гэдэг) бөгөөд Дасгал 2.5.4-ийн утгаар Хаусдорф гэдгийг харуул. Бодит шулуун <span class="math inline">\(\mathbf{R}\)</span> дээр (стандарт <span class="math inline">\(\le\)</span> эрэмбээр) эрэмбийн топологи нь стандарт топологитой (ө.х. стандарт метрикээс үүсэх топологитой) давхцаж байгааг харуул. Харин үүнийг өргөтгөсөн бодит шулуун <span class="math inline">\(\mathbf{R}^*\)</span> дээр хэрэглэвэл <span class="math inline">\(\mathbf{R}\)</span> нь зааг нь <span class="math inline">\(\{-\infty,+\infty\}\)</span> байх нээлттэй олонлог гэдгийг харуул. Хэрэв <span class="math inline">\((x_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дахь (улмаар <span class="math inline">\(\mathbf{R}^*\)</span> дахь) тоонуудын дараалал бол <span class="math inline">\(x_n \to +\infty\)</span> байх нь <span class="math inline">\(\liminf_{n\to\infty} x_n = +\infty\)</span> байхтай, <span class="math inline">\(x_n \to -\infty\)</span> байх нь <span class="math inline">\(\limsup_{n\to\infty} x_n = -\infty\)</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул.</li>
+<li><strong>Дасгал 2.5.6.</strong> <span class="math inline">\(X\)</span> нь тооллогдохгүй олонлог, <span class="math inline">\(\mathcal{F}\)</span> нь <span class="math inline">\(X\)</span> дэх хоосон эсвэл <strong>кофинит</strong> (ө.х. <span class="math inline">\(X \setminus E\)</span> нь төгсгөлөг) дэд олонлогуудын цуглуулга байг. <span class="math inline">\((X,\mathcal{F})\)</span> нь топологи (үүнийг <span class="math inline">\(X\)</span> дээрх <strong>кофинит топологи</strong> гэдэг) бөгөөд Дасгал 2.5.4-ийн утгаар Хаусдорф бус, компакт ба холбоост гэдгийг харуул. Мөн хэрэв <span class="math inline">\(x \in X\)</span> ба <span class="math inline">\((V_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(x\)</span>-ийг агуулсан нээлттэй олонлогуудын дурын тооллогдох цуглуулга бол <span class="math inline">\(\bigcap_{n=1}^\infty V_n \ne \{x\}\)</span> гэдгийг харуул. Үүнийг ашиглан кофинит топологийг <span class="math inline">\(X\)</span> дээр <span class="math inline">\(d\)</span> метрик байрлуулж гаргаж болохгүй гэдгийг харуул. (Зөвлөмж: метрик огторгуйд <span class="math inline">\(\bigcap_{n=1}^\infty B(x,1/n)\)</span> нь юутай тэнцүү вэ?)</li>
+<li><strong>Дасгал 2.5.7.</strong> <span class="math inline">\(X\)</span> нь тооллогдохгүй олонлог, <span class="math inline">\(\mathcal{F}\)</span> нь <span class="math inline">\(X\)</span> дэх хоосон эсвэл <strong>кокошоллогдох</strong> (ө.х. <span class="math inline">\(X \setminus E\)</span> нь хамгийн ихдээ тооллогдох) дэд олонлогуудын цуглуулга байг. <span class="math inline">\((X,\mathcal{F})\)</span> нь топологи (үүнийг <span class="math inline">\(X\)</span> дээрх <strong>кокошоллогдох топологи</strong> гэдэг) бөгөөд Дасгал 2.5.4-ийн утгаар Хаусдорф бус, холбоост боловч компакт биш, мөн метрик огторгуйгаас үүсэхгүй гэдгийг харуул.</li>
+<li><strong>Дасгал 2.5.8.</strong> <span class="math inline">\((X,\mathcal{F})\)</span> нь компакт топологийн огторгуй байг. Энэ огторгуйг <strong>эхний тооллоготой</strong> гэж үзье; ө.х. <span class="math inline">\(x \in X\)</span> бүрийн хувьд <span class="math inline">\(x\)</span>-ийн орчны тооллогдох <span class="math inline">\(V_1,V_2,\ldots\)</span> цуглуулга оршин байх ба <span class="math inline">\(x\)</span>-ийн орчин бүр <span class="math inline">\(V_n\)</span>-ийн аль нэгийг агуулна. Дасгал 1.5.11-ийг өөрчилж, <span class="math inline">\(X\)</span> дэх дараалал бүр нийлэгч дэд дараалалтай гэдгийг харуул.</li>
+<li><strong>Дасгал 2.5.9.</strong> Топологийн огторгуйн хувьд Өгүүлбэр 1.2.10-ын дараах хэсэгчилсэн аналогийг батал: (в) нь (а) ба (б)-г хоёуланг нь импликацилагна; (а) ба (б) нь хоорондоо эквивалент. Дасгал 2.5.7 дахь кокошоллогдох топологид (а) ба (б) биелэх боловч (в) биелэхгүй байж болохыг харуул.</li>
+<li><strong>Дасгал 2.5.10.</strong> <span class="math inline">\(E\)</span> нь <span class="math inline">\((X,\mathcal{F})\)</span> топологийн огторгуйн дэд олонлог байг. <span class="math inline">\(E\)</span> нээлттэй байх нь <span class="math inline">\(E\)</span>-ийн элемент бүр дотоод цэг байхтай зайлшгүй бөгөөд хүрэлцээтэй, мөн <span class="math inline">\(E\)</span> битүү байх нь <span class="math inline">\(E\)</span> өөрийн бүх наалдамхай цэгийг агуулахтай зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул. Өгүүлбэр 1.2.15(д)-(з)-ийн аналогуудыг батал (зарим нь тодорхойлолтоор автоматаар биелнэ). Хэрэв <span class="math inline">\(X\)</span> нэмээд Хаусдорф гэж үзвэл Өгүүлбэр 1.2.15(г)-ийн аналогийг батал, гэхдээ <span class="math inline">\(X\)</span> Хаусдорф бус үед (г) бүтэлгүйтэж болохыг харуулах жишээ өг.</li>
+<li><strong>Дасгал 2.5.11.</strong> 2.5.7-р тодорхойлолтод тодорхойлсон <span class="math inline">\((Y,\mathcal{F}_Y)\)</span> хос үнэхээр топологийн огторгуй гэдгийг харуул.</li>
+<li><strong>Дасгал 2.5.12.</strong> Мөрдөлгөө 1.5.9-ийг Хаусдорф топологийн огторгуй дахь компакт олонлогуудын хувьд ерөнхийл.</li>
+<li><strong>Дасгал 2.5.13.</strong> Теорем 1.5.10-ыг Хаусдорф топологийн огторгуй дахь компакт олонлогуудын хувьд ерөнхийл.</li>
+<li><strong>Дасгал 2.5.14.</strong> <span class="math inline">\((X,d_X)\)</span> ба <span class="math inline">\((Y,d_Y)\)</span> нь метрик огторгуй (улмаар топологийн огторгуй) байг. 2.1.1 ба 2.5.8-р тодорхойлолт дахь <span class="math inline">\(f : X \to Y\)</span> функцийн тасралтгүй байдлын (цэг дээр болон бүх мужид) хоёр ойлголт давхцаж байгааг харуул.</li>
+<li><strong>Дасгал 2.5.15.</strong> Теорем 2.1.4-ийг топологийн огторгуй руу өргөтгөхөд (а) нь (б)-г импликацилагдгийг харуул. (Эсрэг нь худал боловч жишээ байгуулах нь хэцүү.) Теорем 2.1.5-ыг топологийн огторгуй руу өргөтгөхөд (а), (в), (г) бүгд хоорондоо эквивалент бөгөөд (б)-г импликацилагдгийг харуул. (Дахин хэлэхэд, эсрэг импликациуд худал боловч батлахад хэцүү.)</li>
+<li><strong>Дасгал 2.5.16.</strong> Теорем 2.3.1 ба Өгүүлбэр 2.3.2-ыг топологийн огторгуй дахь компакт олонлогуудын хувьд ерөнхийл.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./1.html" class="pagination-link" aria-label="Метрик огторгуй">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./3.html" class="pagination-link" aria-label="Жигд нийлэлт">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

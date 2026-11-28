@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Олон хувьсагчийн дифференциал тооцоолол – Анализ II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./7.html" rel="next">
+<link href="./5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./6.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ II</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Оршил ба агуулга</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#шугаман-хувиргалт" id="toc-шугаман-хувиргалт" class="nav-link active" data-scroll-target="#шугаман-хувиргалт"><span class="header-section-number">7.1</span> Шугаман хувиргалт</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#олон-хувьсагчийн-тооцоолол-дахь-уламжлал" id="toc-олон-хувьсагчийн-тооцоолол-дахь-уламжлал" class="nav-link" data-scroll-target="#олон-хувьсагчийн-тооцоолол-дахь-уламжлал"><span class="header-section-number">7.2</span> Олон хувьсагчийн тооцоолол дахь уламжлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#хэсэгчилсэн-ба-чиглэлийн-уламжлал" id="toc-хэсэгчилсэн-ба-чиглэлийн-уламжлал" class="nav-link" data-scroll-target="#хэсэгчилсэн-ба-чиглэлийн-уламжлал"><span class="header-section-number">7.3</span> Хэсэгчилсэн ба чиглэлийн уламжлал</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#олон-хувьсагчийн-тооцоололын-гинжин-дүрэм" id="toc-олон-хувьсагчийн-тооцоололын-гинжин-дүрэм" class="nav-link" data-scroll-target="#олон-хувьсагчийн-тооцоололын-гинжин-дүрэм"><span class="header-section-number">7.4</span> Олон хувьсагчийн тооцоололын гинжин дүрэм</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-3" id="toc-дасгалууд-3" class="nav-link" data-scroll-target="#дасгалууд-3">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#давхар-уламжлал-ба-клерогийн-теорем" id="toc-давхар-уламжлал-ба-клерогийн-теорем" class="nav-link" data-scroll-target="#давхар-уламжлал-ба-клерогийн-теорем"><span class="header-section-number">7.5</span> Давхар уламжлал ба Клерогийн теорем</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-4" id="toc-дасгалууд-4" class="nav-link" data-scroll-target="#дасгалууд-4">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#агшилтын-буулгалтын-теорем" id="toc-агшилтын-буулгалтын-теорем" class="nav-link" data-scroll-target="#агшилтын-буулгалтын-теорем"><span class="header-section-number">7.6</span> Агшилтын буулгалтын теорем</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-5" id="toc-дасгалууд-5" class="nav-link" data-scroll-target="#дасгалууд-5">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#олон-хувьсагчийн-тооцоолол-дахь-урвуу-функцийн-теорем" id="toc-олон-хувьсагчийн-тооцоолол-дахь-урвуу-функцийн-теорем" class="nav-link" data-scroll-target="#олон-хувьсагчийн-тооцоолол-дахь-урвуу-функцийн-теорем"><span class="header-section-number">7.7</span> Олон хувьсагчийн тооцоолол дахь урвуу функцийн теорем</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-6" id="toc-дасгалууд-6" class="nav-link" data-scroll-target="#дасгалууд-6">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#далд-функцийн-теорем" id="toc-далд-функцийн-теорем" class="nav-link" data-scroll-target="#далд-функцийн-теорем"><span class="header-section-number">7.8</span> Далд функцийн теорем</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-7" id="toc-дасгалууд-7" class="nav-link" data-scroll-target="#дасгалууд-7">Дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="шугаман-хувиргалт" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="шугаман-хувиргалт"><span class="header-section-number">7.1</span> Шугаман хувиргалт</h2>
+<p>Одоо бид өөр сэдэв болох олон хувьсагчийн дифференциал тооцоолол руу шилжинэ. Илүү нарийн хэлбэл, бид нэг Евклидийн огторгуйгаас нөгөө рүү чиглэсэн <span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}^m\)</span> буулгалтуудтай ажиллаж, ийм буулгалтын уламжлал юу болохыг ойлгохыг хичээнэ.</p>
+<p>Гэхдээ үүнийг хийхийн өмнө бид шугаман алгебрын зарим ойлголтыг, ялангуяа шугаман хувиргалт ба матрицын ойлголтыг эргэн санах хэрэгтэй. Бид энд маш товчхон авч үзнэ; энэ материалын илүү бүрэн гүйцэд судалгааг шугаман алгебрын дурын сурах бичгээс олж болно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.1 (Мөрийн векторууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n \ge 1\)</span> нь бүхэл тоо байг. <span class="math inline">\(\mathbf{R}^n\)</span>-ийн элементүүдийг <strong><span class="math inline">\(n\)</span> хэмжээст мөрийн векторууд</strong> гэж нэрлэдэг. Ердийн <span class="math inline">\(n\)</span> хэмжээст мөрийн вектор нь <span class="math inline">\(x = (x_1,x_2,\ldots,x_n)\)</span> хэлбэртэй байж болох бөгөөд үүнийг <span class="math inline">\((x_i)_{1\le i\le n}\)</span> гэж товчилно; <span class="math inline">\(x_1,x_2,\ldots,x_n\)</span> хэмжигдэхүүнүүд нь бодит тоонууд. Хэрэв <span class="math inline">\((x_i)_{1\le i\le n}\)</span> ба <span class="math inline">\((y_i)_{1\le i\le n}\)</span> нь <span class="math inline">\(n\)</span> хэмжээст мөрийн векторууд бол тэдгээрийн <strong>векторын нийлбэр</strong>-ийг <span class="math display">\[(x_i)_{1\le i\le n}+(y_i)_{1\le i\le n} = (x_i+y_i)_{1\le i\le n}\]</span> гэж тодорхойлж болно. Мөн <span class="math inline">\(c \in \mathbf{R}\)</span> нь дурын скаляр бол <strong>скаляраар үржүүлэх</strong> үйлдлийг <span class="math display">\[c(x_i)_{1\le i\le n} := (cx_i)_{1\le i\le n}\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Мэдээж <span class="math inline">\(\mathbf{R}^m\)</span> дээр ч ижил төстэй үйлдлүүд бий. Гэхдээ <span class="math inline">\(n \ne m\)</span> бол <span class="math inline">\(\mathbf{R}^n\)</span> дахь векторууд ба <span class="math inline">\(\mathbf{R}^m\)</span> дахь векторуудын хооронд векторын нэмэх үйлдлийг тодорхойлдоггүй (жишээлбэл <span class="math inline">\((2,3,4)+(5,6)\)</span> нь тодорхойлогдоогүй). <span class="math inline">\(\mathbf{R}^n\)</span> дахь <span class="math inline">\((0,\ldots,0)\)</span> векторыг <strong>тэг вектор</strong> гэж нэрлэж, мөн 0 гэж тэмдэглэдэг. (Хатуу хэлбэл, <span class="math inline">\(\mathbf{R}^n\)</span>-ийн тэг векторыг <span class="math inline">\(0_{\mathbf{R}^n}\)</span> гэж тэмдэглэх ёстой, учир нь тэдгээр нь техникийн хувьд бие биенээсээ болон 0 тооноо ялгаатай, гэхдээ бид энэ ялгааг гаргах талаар санаа зовохгүй.) Бид <span class="math inline">\((-1)x\)</span>-ийг <span class="math inline">\(-x\)</span> гэж товчилно.</p>
+<p>Векторын нэмэх ба скаляраар үржүүлэх үйлдлүүд хэд хэдэн үндсэн шинж чанарыг хангана:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.1.2 (<span class="math inline">\(\mathbf{R}^n\)</span> нь вектор огторгуй)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x,y,z\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span> дахь векторууд, <span class="math inline">\(c,d\)</span> нь бодит тоонууд байг. Тэгвэл <span class="math inline">\(x+y = y+x\)</span> коммутатив шинж чанар, <span class="math inline">\((x+y)+z = x+(y+z)\)</span> нэмэхийн ассоциатив шинж чанар, <span class="math inline">\(x+0 = 0+x = x\)</span> нэмэхийн ижилтгэлийн шинж чанар, <span class="math inline">\(x+(-x) = (-x)+x = 0\)</span> нэмэхийн урвуу элементийн шинж чанар, <span class="math inline">\((cd)x = c(dx)\)</span> үржүүлэхийн ассоциатив шинж чанар, <span class="math inline">\(c(x+y) = cx+cy\)</span> ба <span class="math inline">\((c+d)x = cx+dx\)</span> тархах шинж чанарууд, <span class="math inline">\(1x = x\)</span> үржүүлэхийн ижилтгэлийн шинж чанар биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.1.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.3 (Транспоз)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((x_i)_{1\le i\le n} = (x_1,x_2,\ldots,x_n)\)</span> нь <span class="math inline">\(n\)</span> хэмжээст мөрийн вектор байг. Түүний <strong>транспоз</strong> <span class="math inline">\((x_i)_{1\le i\le n}^T\)</span>-ийг <span class="math display">\[(x_i)_{1\le i\le n}^T = (x_1,x_2,\ldots,x_n)^T := \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}\]</span> гэж тодорхойлно. <span class="math inline">\((x_i)_{1\le i\le n}^T\)</span> хэлбэрийн объектуудыг <strong><span class="math inline">\(n\)</span> хэмжээст баганын векторууд</strong> гэж нэрлэдэг.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.1.4.</strong> Мөрийн вектор ба баганын векторын хооронд функциональ ялгаа байхгүй (жишээлбэл, баганын векторуудыг ч мөрийн векторууд шиг нэмж, скаляраар үржүүлж болно); гэхдээ матрицын үржүүлэхийн конвенцтой нийцүүлэхийн тулд бид мөрийн векторуудаа баганын векторууд болгон транспозлох шаардлагатай болно (энэ нь нэлээд заримдаа үгүйлэгдэхүйц). Мөрийн векторууд ба баганын векторуудыг өөр өөр огторгуйд оршдог гэж үздэгийг анхаар; иймд жишээлбэл ижил тооны элементтэй байсан ч мөрийн вектор баганын вектортой нийлбэрийг тодорхойлохгүй.</p>
+</blockquote>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.5 (Стандарт суурийн мөрийн векторууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бид <span class="math inline">\(\mathbf{R}^n\)</span> дэх <span class="math inline">\(n\)</span> тусгай векторыг, <strong>стандарт суурийн мөрийн векторууд</strong> <span class="math inline">\(e_1,\ldots,e_n\)</span>-ийг ялгаж үзнэ. <span class="math inline">\(1 \le j \le n\)</span> бүрийн хувьд <span class="math inline">\(e_j\)</span> нь <span class="math inline">\(j\)</span>-р оронд 1-тэй, бусад бүх оронд 0-тэй вектор юм.</p>
+</div>
+</div>
+<p>Жишээлбэл, <span class="math inline">\(\mathbf{R}^3\)</span>-д <span class="math inline">\(e_1 = (1,0,0)\)</span>, <span class="math inline">\(e_2 = (0,1,0)\)</span>, <span class="math inline">\(e_3 = (0,0,1)\)</span>. Хэрэв <span class="math inline">\(x = (x_j)_{1\le j\le n}\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span> дахь вектор бол <span class="math display">\[x = x_1e_1+x_2e_2+\cdots+x_ne_n = \sum_{j=1}^{n} x_je_j,\]</span> өөрөөр хэлбэл <span class="math inline">\(\mathbf{R}^n\)</span> дахь вектор бүр нь <span class="math inline">\(e_1,\ldots,e_n\)</span> стандарт суурийн векторуудын <strong>шугаман хослол</strong> юм. (<span class="math inline">\(\sum_{j=1}^n x_je_j\)</span> гэсэн тэмдэглэгээ нь векторын нэмэх үйлдэл коммутатив ба ассоциатив тул хоёрдмол утгагүй.) Мэдээж мөрийн вектор бүр стандарт суурийн мөрийн векторуудын шугаман хослол байдаг шиг баганын вектор бүр стандарт суурийн баганын векторуудын шугаман хослол байна: <span class="math display">\[x^T = x_1e_1^T+x_2e_2^T+\cdots+x_ne_n^T = \sum_{j=1}^{n} x_je_j^T.\]</span> <span class="math inline">\(\mathbf{R}^n\)</span>-ийн суурийг бий болгох өөр (олон) арга байдаг боловч энэ нь шугаман алгебрын сурах бичгийн сэдэв тул энд хэлэлцэхгүй.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.6 (Шугаман хувиргалт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Шугаман хувиргалт</strong> <span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^m\)</span> гэдэг нь нэг Евклидийн огторгуй <span class="math inline">\(\mathbf{R}^n\)</span>-ээс нөгөө <span class="math inline">\(\mathbf{R}^m\)</span> руу чиглэсэн, дараах хоёр аксиомыг хангах дурын функц юм:</p>
+<ul>
+<li><strong>(а)</strong> (Нэмэлтийн шинж чанар) Дурын <span class="math inline">\(x,x' \in \mathbf{R}^n\)</span>-ийн хувьд <span class="math inline">\(T(x+x') = Tx+Tx'\)</span>.</li>
+<li><strong>(б)</strong> (Нэг төрлийн шинж чанар) Дурын <span class="math inline">\(x \in \mathbf{R}^n\)</span> ба <span class="math inline">\(c \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(T(cx) = cTx\)</span>.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.1.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(T_1x := 5x\)</span> гэж тодорхойлогдсон <span class="math inline">\(T_1 : \mathbf{R}^3 \to \mathbf{R}^3\)</span> <strong>тэлэлтийн оператор</strong> (ө.х. вектор <span class="math inline">\(x\)</span> бүрийг 5 дахин тэлэх) нь шугаман хувиргалт, учир нь бүх <span class="math inline">\(x,x' \in \mathbf{R}^3\)</span>-ийн хувьд <span class="math inline">\(5(x+x') = 5x+5x'\)</span>, мөн бүх <span class="math inline">\(x \in \mathbf{R}^3\)</span> ба <span class="math inline">\(c \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(5(cx) = c(5x)\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.1.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Эх цэгийг тойрон <span class="math inline">\(\pi/2\)</span> радианаар цагийн зүүний эсрэг эргүүлэх замаар тодорхойлогдсон <span class="math inline">\(T_2 : \mathbf{R}^2 \to \mathbf{R}^2\)</span> <strong>эргэлтийн оператор</strong> (<span class="math inline">\(T_2(1,0) = (0,1)\)</span>, <span class="math inline">\(T_2(0,1) = (-1,0)\)</span> гэх мэт) нь шугаман хувьсгал; үүнийг аналитик аргаас илүү геометрийн аргаар харах нь хамгийн сайн.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.1.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(T_3(x,y,z) := (x,y)\)</span> гэж тодорхойлогдсон <span class="math inline">\(T_3 : \mathbf{R}^3 \to \mathbf{R}^2\)</span> <strong>проекцын оператор</strong> нь шугаман хувиргалт (яагаад?). <span class="math inline">\(T_4(x,y) := (x,y,0)\)</span> гэж тодорхойлогдсон <span class="math inline">\(T_4 : \mathbf{R}^2 \to \mathbf{R}^3\)</span> <strong>агуулах оператор</strong> ч мөн шугаман хувиргалт (яагаад?). Эцэст нь дурын <span class="math inline">\(n\)</span>-ийн хувьд <span class="math inline">\(I_nx := x\)</span> гэж тодорхойлогдсон <span class="math inline">\(I_n : \mathbf{R}^n \to \mathbf{R}^n\)</span> <strong>ижилтгэлийн оператор</strong> ч мөн шугаман хувиргалт (яагаад?).</p>
+</div>
+</div>
+<p>Бид удахгүй харах ёстойгоор шугаман хувиргалт ба матрицуудын хооронд холбоо байна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.10 (Матрицууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m \times n\)</span> <strong>матриц</strong> гэдэг нь <span class="math display">\[A = \begin{pmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{pmatrix}\]</span> хэлбэрийн <span class="math inline">\(A\)</span> объект юм; бид үүнийг <span class="math display">\[A = (a_{ij})_{1\le i\le m; 1\le j\le n}\]</span> гэж товчилно. Ялангуяа <span class="math inline">\(n\)</span> хэмжээст мөрийн векторууд нь <span class="math inline">\(1 \times n\)</span> матрицууд, харин <span class="math inline">\(n\)</span> хэмжээст баганын векторууд нь <span class="math inline">\(n \times 1\)</span> матрицууд юм.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.1.11 (Матрицын үржвэр)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(m \times n\)</span> матриц <span class="math inline">\(A\)</span> ба <span class="math inline">\(n \times p\)</span> матриц <span class="math inline">\(B\)</span> өгөгдвөл тэдгээрийн <strong>матрицын үржвэр</strong> <span class="math inline">\(AB\)</span>-ийг <span class="math display">\[(a_{ij})_{1\le i\le m;1\le j\le n}(b_{jk})_{1\le j\le n;1\le k\le p} := \left(\sum_{j=1}^{n} a_{ij}b_{jk}\right)_{1\le i\le m;1\le k\le p}\]</span> гэж тодорхойлогдсон <span class="math inline">\(m \times p\)</span> матриц гэнэ.</p>
+</div>
+</div>
+<p>Ялангуяа <span class="math inline">\(x^T = (x_j)_{1\le j\le n}^T\)</span> нь <span class="math inline">\(n\)</span> хэмжээст баганын вектор, <span class="math inline">\(A = (a_{ij})_{1\le i\le m;1\le j\le n}\)</span> нь <span class="math inline">\(m \times n\)</span> матриц бол <span class="math inline">\(Ax^T\)</span> нь <span class="math inline">\(m\)</span> хэмжээст баганын вектор: <span class="math display">\[Ax^T = \left(\sum_{j=1}^{n} a_{ij}x_j\right)_{1\le i\le m}^T.\]</span></p>
+<p>Одоо бид матрицуудыг шугаман хувиргалттай холбоно. Хэрэв <span class="math inline">\(A\)</span> нь <span class="math inline">\(m \times n\)</span> матриц бол бид <span class="math inline">\(L_A : \mathbf{R}^n \to \mathbf{R}^m\)</span> хувиргалтыг <span class="math display">\[(L_Ax)^T := Ax^T\]</span> томьёогоор тодорхойлж болно.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.1.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(A\)</span> нь <span class="math display">\[A = \begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{pmatrix}\]</span> матриц, <span class="math inline">\(x = (x_1,x_2,x_3)\)</span> нь 3 хэмжээст мөрийн вектор байг. Тэгвэл <span class="math inline">\(L_Ax\)</span> нь <span class="math display">\[(L_Ax)^T = \begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} x_1+2x_2+3x_3 \\ 4x_1+5x_2+6x_3 \end{pmatrix}\]</span> гэж тодорхойлогдсон 2 хэмжээст мөрийн вектор; өөрөөр хэлбэл <span class="math display">\[L_A(x_1,x_2,x_3) = (x_1+2x_2+3x_3,\ 4x_1+5x_2+6x_3).\]</span></p>
+</div>
+</div>
+<p>Илүү ерөнхийдөө, хэрэв <span class="math display">\[A = \begin{pmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{pmatrix}\]</span> бол <span class="math display">\[L_A(x_j)_{1\le j\le n} = \left(\sum_{j=1}^{n} a_{ij}x_j\right)_{1\le i\le m}\]</span> байна.</p>
+<p>Дурын <span class="math inline">\(m \times n\)</span> матриц <span class="math inline">\(A\)</span>-ийн хувьд <span class="math inline">\(L_A\)</span> хувиргалт автоматаар шугаман; дурын <span class="math inline">\(n\)</span> хэмжээст мөрийн вектор <span class="math inline">\(x,y\)</span> ба скаляр <span class="math inline">\(c\)</span>-ийн хувьд <span class="math inline">\(L_A(x+y) = L_Ax+L_Ay\)</span>, <span class="math inline">\(L_A(cx) = c(L_Ax)\)</span> гэдгийг амархан шалгаж болно (яагаад?).</p>
+<p>Магадгүй гайхмаар нь эсрэг нь ч үнэн, ө.х. <span class="math inline">\(\mathbf{R}^n\)</span>-ээс <span class="math inline">\(\mathbf{R}^m\)</span> руу чиглэсэн шугаман хувиргалт бүр матрицаар өгөгддөг:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.1.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалт байг. Тэгвэл <span class="math inline">\(T = L_A\)</span> байх яг нэг <span class="math inline">\(m \times n\)</span> матриц <span class="math inline">\(A\)</span> оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалт гэж үзье. <span class="math inline">\(e_1,e_2,\ldots,e_n\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн стандарт суурийн мөрийн векторууд байг. Тэгвэл <span class="math inline">\(Te_1,Te_2,\ldots,Te_n\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span> дахь векторууд. <span class="math inline">\(1 \le j \le n\)</span> бүрийн хувьд <span class="math inline">\(Te_j\)</span>-ийг координатаар <span class="math display">\[Te_j = (a_{1j},a_{2j},\ldots,a_{mj}) = (a_{ij})_{1\le i\le m}\]</span> гэж бичье; ө.х. <span class="math inline">\(a_{ij}\)</span> нь <span class="math inline">\(Te_j\)</span>-ийн <span class="math inline">\(i\)</span>-р координат байхаар тодорхойлно. Тэгвэл дурын <span class="math inline">\(n\)</span> хэмжээст мөрийн вектор <span class="math inline">\(x = (x_1,\ldots,x_n)\)</span>-ийн хувьд <span class="math display">\[Tx = T\left(\sum_{j=1}^{n} x_je_j\right),\]</span> энэ нь (<span class="math inline">\(T\)</span> шугаман тул) <span class="math display">\[
+\begin{aligned}
+&amp;= \sum_{j=1}^{n} T(x_je_j) \\
+&amp;= \sum_{j=1}^{n} x_jTe_j \\
+&amp;= \sum_{j=1}^{n} x_j(a_{ij})_{1\le i\le m} \\
+&amp;= \sum_{j=1}^{n}(a_{ij}x_j)_{1\le i\le m} \\
+&amp;= \left(\sum_{j=1}^{n} a_{ij}x_j\right)_{1\le i\le m}
+\end{aligned}
+\]</span> -тэй тэнцүү. Гэхдээ хэрэв бид <span class="math display">\[A = \begin{pmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{pmatrix}\]</span> матрицыг авбал өмнөх вектор нь яг <span class="math inline">\(L_Ax\)</span> байна. Иймд бүх <span class="math inline">\(n\)</span> хэмжээст <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(Tx = L_Ax\)</span>, улмаар <span class="math inline">\(T = L_A\)</span>.</p>
+<p>Одоо <span class="math inline">\(A\)</span> нь цорын ганц гэдгийг, ө.х. <span class="math inline">\(T = L_B\)</span> байх өөр <span class="math display">\[B = \begin{pmatrix} b_{11} &amp; b_{12} &amp; \cdots &amp; b_{1n} \\ b_{21} &amp; b_{22} &amp; \cdots &amp; b_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ b_{m1} &amp; b_{m2} &amp; \cdots &amp; b_{mn} \end{pmatrix}\]</span> матриц байхгүй гэдгийг харуулъя. Зөрчилд хүргэхийн тулд <span class="math inline">\(A\)</span>-аас ялгаатай ийм <span class="math inline">\(B\)</span> матриц олдоно гэж үзье. Тэгвэл <span class="math inline">\(L_A = L_B\)</span> байх ба ялангуяа <span class="math inline">\(1 \le j \le n\)</span> бүрийн хувьд <span class="math inline">\(L_Ae_j = L_Be_j\)</span>. Гэхдээ <span class="math inline">\(L_A\)</span>-ийн тодорхойлолтоос <span class="math display">\[L_Ae_j = (a_{ij})_{1\le i\le m}\]</span> ба <span class="math display">\[L_Be_j = (b_{ij})_{1\le i\le m}\]</span> байх тул <span class="math inline">\(1 \le i \le m\)</span> ба <span class="math inline">\(1 \le j \le n\)</span> бүрийн хувьд <span class="math inline">\(a_{ij} = b_{ij}\)</span>, улмаар <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> тэнцүү болж, зөрчилд хүрнэ. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.1.14.</strong> Лемм 6.1.13 нь шугаман хувиргалт ба матрицуудын хооронд нэгээс нэг харгалзал тогтоож, матрицууд шугаман алгебрт яагаад ийм чухал болохын нэг үндсэн шалтгаан болдог. Тэгвэл яагаад бид шугаман хувиргалттай огт ажиллаад, яагаад үргэлж матрицуудтай л ажилладаггүй юм бэ гэж асууж болно. Шалтгаан нь заримдаа хүн стандарт суурь <span class="math inline">\(e_1,\ldots,e_n\)</span>-тэй ажиллахыг хүсдэггүй, харин өөр суурь ашиглахыг хүсдэг. Тэр тохиолдолд шугаман хувиргалт ба матрицуудын хоорондын харгалзал өөрчлөгддөг тул шугаман хувиргалт ба матрицын ойлголтуудыг тус тусад нь ялгаж байх нь чухал хэвээр байна. Энэ нэлээд нарийн асуудлын талаар илүү дэлгэрэнгүйг шугаман алгебрын дурын сурах бичгээс олж болно.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.1.15.</strong> Хэрэв <span class="math inline">\(T = L_A\)</span> бол <span class="math inline">\(A\)</span>-ийг заримдаа <span class="math inline">\(T\)</span>-ийн <strong>матриц дүрслэл</strong> гэдэг ба заримдаа <span class="math inline">\(A = [T]\)</span> гэж тэмдэглэдэг. Гэхдээ бид энэ тэмдэглэгээнээс зайлсхийх болно.</p>
+</blockquote>
+<p><span class="math inline">\(T\)</span> ба <span class="math inline">\(S\)</span> гэсэн хоёр шугаман хувиргалтын <span class="math inline">\(T \circ S\)</span> композици ч мөн шугаман хувиргалт (Дасгал 6.1.2). Шугаман алгебрт ийм композицийг <span class="math inline">\(T \circ S\)</span>-ийг зүгээр л <span class="math inline">\(TS\)</span> гэж товчлох нь заншилтай. Дараах лемм нь шугаман хувиргалтыг бүрдүүлэх үйлдэл матрицын үржүүлэх үйлдэлтэй хэрхэн холбогддогийг харуулна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.1.16
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(A\)</span> нь <span class="math inline">\(m \times n\)</span> матриц, <span class="math inline">\(B\)</span> нь <span class="math inline">\(n \times p\)</span> матриц байг. Тэгвэл <span class="math inline">\(L_AL_B = L_{AB}\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.1.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.1.1.</strong> Лемм 6.1.2-ыг батал.</li>
+<li><strong>Дасгал 6.1.2.</strong> <span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалт, <span class="math inline">\(S : \mathbf{R}^p \to \mathbf{R}^n\)</span> нь шугаман хувиргалт байг. <span class="math inline">\(TS(x) := T(S(x))\)</span> гэж тодорхойлогдсон <span class="math inline">\(TS : \mathbf{R}^p \to \mathbf{R}^m\)</span> композици ч мөн шугаман хувиргалт гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(TS(x+y)\)</span> ба <span class="math inline">\(TS(cx)\)</span>-ийг хаалтуудыг зөв ашиглан болгоомжтой задал.)</li>
+<li><strong>Дасгал 6.1.3.</strong> Лемм 6.1.16-г батал.</li>
+<li><strong>Дасгал 6.1.4.</strong> <span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалт байг. Бүх <span class="math inline">\(x \in \mathbf{R}^n\)</span>-ийн хувьд <span class="math inline">\(\|Tx\| \le M\|x\|\)</span> байх <span class="math inline">\(M &gt; 0\)</span> тоо оршин байна гэдгийг харуул. (Зөвлөмж: Лемм 6.1.13-ыг ашиглан <span class="math inline">\(T\)</span>-ийг <span class="math inline">\(A\)</span> матрицаар бичиж, <span class="math inline">\(M\)</span>-ийг <span class="math inline">\(A\)</span>-ийн бүх элементүүдийн абсолют утгуудын нийлбэр гэж тодорхойл. Гурвалжны тэнцэтгэлгүй байдлыг байнга ашигла; квадрат язгуур гэх мэт зүйлсээр төвөгтэй болгохоос хялбар.) Ялангуяа <span class="math inline">\(\mathbf{R}^n\)</span>-ээс <span class="math inline">\(\mathbf{R}^m\)</span> руу чиглэсэн шугаман хувиргалт бүр тасралтгүй гэж дүгнэ.</li>
+</ul>
+</section>
+</section>
+<section id="олон-хувьсагчийн-тооцоолол-дахь-уламжлал" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="олон-хувьсагчийн-тооцоолол-дахь-уламжлал"><span class="header-section-number">7.2</span> Олон хувьсагчийн тооцоолол дахь уламжлал</h2>
+<p>Шугаман алгебрын зарим хэсгийг эргэн харсны дараа бид энэ бүлгийн гол сэдэв рүү, ө.х. <span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}^m\)</span> хэлбэрийн функцүүдийн, өөрөөр хэлбэл нэг Евклидийн огторгуйгаас нөгөө рүү чиглэсэн функцүүдийн дифференциалчлалыг ойлгох руу шилжинэ. Жишээлбэл, хүн <span class="math display">\[f(x,y,z) = (xy,yz,xz,xyz)\]</span> гэж тодорхойлогдсон <span class="math inline">\(f : \mathbf{R}^3 \to \mathbf{R}^4\)</span> функцийг ялгахыг хүсч болно.</p>
+<p>Нэг хувьсагчийн тооцоололд <span class="math inline">\(f : E \to \mathbf{R}\)</span> функцийг <span class="math inline">\(x_0\)</span> цэг дээр ялгахыг хүсэх үед (энд <span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн <span class="math inline">\(x_0\)</span>-ийг агуулсан дэд олонлог) үүнийг <span class="math display">\[f'(x_0) := \lim_{x\to x_0; x\in E\setminus\{x_0\}}\frac{f(x)-f(x_0)}{x-x_0}\]</span> гэж өгдөг. Хүн энэ тодорхойлолтыг олон хувьсагчийн <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> тохиолдолд (энд <span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог) дуурайхыг оролдож болно; гэхдээ энэ тохиолдолд нэг хүндрэл гарна: <span class="math inline">\(f(x)-f(x_0)\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span>-д, <span class="math inline">\(x-x_0\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-д оршино, бид <span class="math inline">\(m\)</span> хэмжээст векторыг <span class="math inline">\(n\)</span> хэмжээст вектороор хуваах аргыг мэдэхгүй.</p>
+<p>Энэ асуудлыг тойрч гарахын тулд бид эхлээд уламжлалын ойлголтыг (нэг хэмжээст) векторуудыг хуваахыг шаарддаггүй хэлбэрээр дахин бичнэ. Харин оронд нь бид <span class="math inline">\(x_0\)</span> цэг дээр ялгагдах байдлыг <span class="math inline">\(f\)</span> функц <span class="math inline">\(x_0\)</span>-ийн ойролцоо “ойролцоогоор шугаман” байна гэсэн мэдэгдэл гэж үзнэ.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.2.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь функц, <span class="math inline">\(L \in \mathbf{R}\)</span> байг. <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг байг. Тэгвэл дараах хоёр өгүүлбэр эквивалент:</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр ялгагдах ба <span class="math inline">\(f'(x_0) = L\)</span>.</li>
+<li><strong>(б)</strong> <span class="math inline">\(\lim_{x\to x_0; x\in E\setminus\{x_0\}}\frac{|f(x)-(f(x_0)+L(x-x_0))|}{|x-x_0|} = 0\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.2.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Дээрх леммийн дагуу <span class="math inline">\(f'(x_0)\)</span> уламжлалыг <span class="math inline">\(|f(x)-(f(x_0)+L(x-x_0))|\)</span> нь бага байх <span class="math inline">\(L\)</span> тоо гэж тайлбарлаж болно; энэ нь <span class="math inline">\(x\)</span> нь <span class="math inline">\(x_0\)</span> руу нийлэх үед тэг рүү нийлдэг, тэр ч байтугай маш бага <span class="math inline">\(|x-x_0|\)</span> тоонд хуваасан ч тэг рүү нийлдэг. Илүү албан бус хэлбэрээр уламжлал нь <span class="math display">\[f(x)-f(x_0) \approx L(x-x_0)\]</span> ойролцоололтой байх <span class="math inline">\(L\)</span> хэмжигдэхүүн юм.</p>
+<p>Энэ нь уламжлалын ердийн ойлголтоос тийм ч их ялгаатай санагдахгүй байж магадгүй, гэхдээ гол санаа нь бид <span class="math inline">\(x-x_0\)</span>-д шууд хуваахаа больсон явдал юм. (Бид <span class="math inline">\(|x-x_0|\)</span>-д хуваасан хэвээр байгаа боловч энэ нь асуудалгүй болох нь харагдана.) Олон хувьсагчийн <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> тохиолдолд (энд <span class="math inline">\(E \subseteq \mathbf{R}^n\)</span>) бид <span class="math inline">\(f(x)-f(x_0) \approx L(x-x_0)\)</span> байх <span class="math inline">\(L\)</span> хэмжигдэхүүнийг хүсэх хэвээр байна. Гэхдээ <span class="math inline">\(f(x)-f(x_0)\)</span> нь одоо <span class="math inline">\(m\)</span> хэмжээст вектор, <span class="math inline">\(x-x_0\)</span> нь <span class="math inline">\(n\)</span> хэмжээст вектор тул бид <span class="math inline">\(L\)</span> нь скаляр байхыг хүсэхгүй; бид үүнийг шугаман хувиргалт байхыг хүснэ. Илүү нарийн хэлбэл:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.2.2 (Ялгагдах байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц, <span class="math inline">\(x_0 \in E\)</span> нь <span class="math inline">\(E\)</span>-ийн хязгаарын цэг, <span class="math inline">\(L : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалт байг. Хэрэв <span class="math display">\[\lim_{x\to x_0; x\in E\setminus\{x_0\}}\frac{\|f(x)-(f(x_0)+L(x-x_0))\|}{\|x-x_0\|} = 0\]</span> бол бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр <strong><span class="math inline">\(L\)</span> уламжлалтай ялгагдана</strong> гэнэ.</p>
+</div>
+</div>
+<p>Энд <span class="math inline">\(\|x\|\)</span> нь <span class="math inline">\(x\)</span>-ийн урт (<span class="math inline">\(l^2\)</span> метрикээр хэмжсэн): <span class="math display">\[\|(x_1,x_2,\ldots,x_n)\| = (x_1^2+x_2^2+\cdots+x_n^2)^{1/2}.\]</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.2.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}^2\)</span> нь <span class="math inline">\(f(x,y) := (x^2,y^2)\)</span> буулгалт, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(x_0 := (1,2)\)</span> цэг, <span class="math inline">\(L : \mathbf{R}^2 \to \mathbf{R}^2\)</span> нь <span class="math inline">\(L(x,y) := (2x,4y)\)</span> буулгалт байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(L\)</span> уламжлалтай ялгагдана гэж бид баталж байна. Үүнийг харахын тулд <span class="math display">\[\lim_{(x,y)\to(1,2);(x,y)\ne(1,2)}\frac{\|f(x,y)-(f(1,2)+L((x,y)-(1,2)))\|}{\|(x,y)-(1,2)\|}\]</span> хязгаарыг тооцъё. <span class="math inline">\((x,y) = (1,2)+(a,b)\)</span> гэж хувьсагчийг сольвол энэ нь <span class="math display">\[\lim_{(a,b)\to(0,0);(a,b)\ne(0,0)}\frac{\|f(1+a,2+b)-(f(1,2)+L(a,b))\|}{\|(a,b)\|}\]</span> болно. <span class="math inline">\(f\)</span> ба <span class="math inline">\(L\)</span>-ийн томьёог орлуулбал <span class="math display">\[\lim_{(a,b)\to(0,0);(a,b)\ne(0,0)}\frac{\|((1+a)^2,(2+b)^2)-(1,4)-(2a,4b))\|}{\|(a,b)\|}\]</span> болох ба энэ нь <span class="math display">\[\lim_{(a,b)\to(0,0);(a,b)\ne(0,0)}\frac{\|(a^2,b^2)\|}{\|(a,b)\|}\]</span> гэж хялбарчилна. Бид шахалтын шалгуурыг ашиглана. <span class="math inline">\(\frac{\|(a^2,b^2)\|}{\|(a,b)\|}\)</span> илэрхийлэл сөрөг биш нь тодорхой. Нөгөө талаас, гурвалжны тэнцэтгэлгүй байдлаар <span class="math display">\[\|(a^2,b^2)\| \le \|(a^2,0)\|+\|(0,b^2)\| = a^2+b^2\]</span> байх тул <span class="math display">\[\frac{\|(a^2,b^2)\|}{\|(a,b)\|} \le \sqrt{a^2+b^2}.\]</span> <span class="math inline">\((a,b) \to 0\)</span> үед <span class="math inline">\(\sqrt{a^2+b^2} \to 0\)</span> тул шахалтын шалгуураас дээрх хязгаар оршин байх ба 0-тэй тэнцүү. Иймд <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(L\)</span> уламжлалтай ялгагдана.</p>
+</div>
+</div>
+<p>Харж байгаачлан функцийн ялгагдах байдлыг эх зарчмаас шалгах нь нэлээд уйтгартай байж болно. Дараа нь бид ялгагдах байдлыг шалгах, уламжлал тооцох илүү сайн аргуудыг олох болно.</p>
+<p>Цаашид үргэлжлүүлэхийн өмнө бид нэг үндсэн баримтыг шалгах ёстой: функц нь тодорхойлогдох мужийнхаа <strong>дотоод</strong> цэг бүр дээр хамгийн ихдээ нэг уламжлалтай байж болно.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.2.4 (Уламжлалын давтагдашгүй байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц, <span class="math inline">\(x_0 \in E\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(L_1 : \mathbf{R}^n \to \mathbf{R}^m\)</span> ба <span class="math inline">\(L_2 : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалтууд байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(L_1\)</span> уламжлалтай ялгагдах ба мөн <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(L_2\)</span> уламжлалтай ялгагдана гэж үзье. Тэгвэл <span class="math inline">\(L_1 = L_2\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.2.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Лемм 6.2.4-өөс болж бид одоо <span class="math inline">\(f\)</span>-ийн дотоод <span class="math inline">\(x_0\)</span> цэг дээрх <strong>уламжлал</strong>-ын тухай ярьж болох ба энэ уламжлалыг <span class="math inline">\(f'(x_0)\)</span> гэж тэмдэглэнэ. Иймд <span class="math inline">\(f'(x_0)\)</span> нь <span class="math display">\[\lim_{x\to x_0; x\ne x_0}\frac{\|f(x)-(f(x_0)+f'(x_0)(x-x_0))\|}{\|x-x_0\|} = 0\]</span> байх <span class="math inline">\(\mathbf{R}^n\)</span>-ээс <span class="math inline">\(\mathbf{R}^m\)</span> руу чиглэсэн цорын ганц шугаман хувиргалт юм.</p>
+<p>Албан бус хэлбэрээр энэ нь <span class="math inline">\(f'(x_0)\)</span> уламжлал нь <span class="math display">\[f(x)-f(x_0) \approx f'(x_0)(x-x_0)\]</span> эсвэл эквивалент хэлбэрээр <span class="math display">\[f(x) \approx f(x_0)+f'(x_0)(x-x_0)\]</span> байх шугаман хувиргалт гэсэн үг (үүнийг <strong>Ньютоны ойролцоолол</strong> гэдэг; Өгүүлбэр 10.1.7-той харьцуул).</p>
+<p>Лемм 6.2.4-ийн өөр нэг үр дагавар нь хэрэв бүх <span class="math inline">\(x \in E\)</span>-ийн хувьд <span class="math inline">\(f(x) = g(x)\)</span> ба <span class="math inline">\(f,g\)</span> нь <span class="math inline">\(x_0\)</span> дээр ялгагдах бол <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(f'(x_0) = g'(x_0)\)</span> гэдгийг мэдэх юм. Гэхдээ <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн заагийн цэг бол энэ нь заавал үнэн байх албагүй; жишээлбэл <span class="math inline">\(E\)</span> нь зөвхөн нэг цэг <span class="math inline">\(E = \{x_0\}\)</span> байвал <span class="math inline">\(f(x_0) = g(x_0)\)</span> гэдгийг мэдэх нь <span class="math inline">\(f'(x_0) = g'(x_0)\)</span> гэдгийг илэрхийлэхгүй. Бид энд эдгээр заагийн асуудлуудыг авч үзэхгүй бөгөөд зөвхөн мужийн дотоод хэсэгт уламжлал тооцно.</p>
+<p>Бид заримдаа <span class="math inline">\(f'\)</span>-ийг <span class="math inline">\(f\)</span>-ийн <strong>бүрэн уламжлал</strong> гэж нэрлэж, энэ ойлголтыг доорх хэсэгчилсэн ба чиглэлийн уламжлалуудаас ялгах болно. <span class="math inline">\(f\)</span> бүрэн уламжлал нь дараагийн хэсэгт тодорхойлох <strong>уламжлалын матриц</strong> <span class="math inline">\(Df\)</span>-тэй ч нягт холбоотой.</p>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.2.1.</strong> Лемм 6.2.1-ийг батал.</li>
+<li><strong>Дасгал 6.2.2.</strong> Лемм 6.2.4-ийг батал. (Зөвлөмж: зөрчлөөр бат. Хэрэв <span class="math inline">\(L_1 \ne L_2\)</span> бол <span class="math inline">\(L_1v \ne L_2v\)</span> байх <span class="math inline">\(v\)</span> вектор оршин байна; энэ вектор тэгээс ялгаатай байх ёстой (яагаад?). Одоо уламжлалын тодорхойлолтыг хэрэглэж, ямар нэг скаляр <span class="math inline">\(t\)</span>-ийн хувьд <span class="math inline">\(x = x_0+tv\)</span> байх тохиолдолд тусгайлан авч үзээд зөрчил гарга.)</li>
+</ul>
+</section>
+</section>
+<section id="хэсэгчилсэн-ба-чиглэлийн-уламжлал" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="хэсэгчилсэн-ба-чиглэлийн-уламжлал"><span class="header-section-number">7.3</span> Хэсэгчилсэн ба чиглэлийн уламжлал</h2>
+<p>Одоо бид ялгагдах байдлын ойлголтыг хэсэгчилсэн ба чиглэлийн уламжлал гэсэн ойлголтуудтай холбоно; эдгээрийг одоо оруулна.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.3.1 (Чиглэлийн уламжлал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(v\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span> дахь вектор байг. Хэрэв <span class="math display">\[\lim_{t\to 0; t&gt;0, x_0+tv\in E}\frac{f(x_0+tv)-f(x_0)}{t}\]</span> хязгаар оршин байвал бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(v\)</span> чиглэлд <strong>ялгагдах</strong> гэнэ; дээрх хязгаарыг <span class="math inline">\(D_vf(x_0)\)</span> гэж тэмдэглэнэ: <span class="math display">\[D_vf(x_0) := \lim_{t\to 0; t&gt;0}\frac{f(x_0+tv)-f(x_0)}{t}.\]</span></p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.3.2.</strong> Энэ тодорхойлолтыг 6.2.2-р тодорхойлолттой харьцуулах хэрэгтэй. Бид вектороор бус, скаляр <span class="math inline">\(t\)</span>-ээр хуваж байгааг анхаар; иймд энэ тодорхойлолт утга учиртай бөгөөд <span class="math inline">\(D_vf(x_0)\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span> дахь вектор болно. Заримдаа <span class="math inline">\(E\)</span>-ийн зааг дээр ч чиглэлийн уламжлалыг тодорхойлж болно, хэрэв <span class="math inline">\(v\)</span> вектор “дотогш” чиглэсэн бол (энэ нь нэг хувьсагчийн тооцооллын зүүн ба баруун уламжлалын ойлголтыг ерөнхийлнө); гэхдээ бид энд эдгээр асуудлыг авч үзэхгүй.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.3.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Хэрэв <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь функц бол <span class="math inline">\(D_{+1}f(x)\)</span> нь <span class="math inline">\(f(x)\)</span>-ийн баруун уламжлалтай (хэрэв оршин байвал) ижил, мөн үүнтэй адилаар <span class="math inline">\(D_{-1}f(x)\)</span> нь <span class="math inline">\(f(x)\)</span>-ийн зүүн уламжлалын эсрэг утгатай (хэрэв оршин байвал) ижил юм.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.3.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бид өмнөх <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}^2\)</span>, <span class="math inline">\(f(x,y) := (x^2,y^2)\)</span> функцийг ашиглаж, <span class="math inline">\(x_0 := (1,2)\)</span>, <span class="math inline">\(v := (3,4)\)</span> гэж үзье. Тэгвэл <span class="math display">\[
+\begin{aligned}
+D_vf(x_0) &amp;= \lim_{t\to 0;t&gt;0}\frac{f(1+3t,2+4t)-f(1,2)}{t} \\
+&amp;= \lim_{t\to 0;t&gt;0}\frac{((1+6t+9t^2,4+16t+16t^2)-(1,4))}{t} \\
+&amp;= \lim_{t\to 0;t&gt;0}(6+9t,16+16t) = (6,16).
+\end{aligned}
+\]</span></p>
+</div>
+</div>
+<p>Чиглэлийн уламжлалууд бүрэн уламжлалтай дараах байдлаар холбогдоно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.3.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(v\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span> дахь вектор байг. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр ялгагдах бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр <span class="math inline">\(v\)</span> чиглэлд ч мөн ялгагдах ба <span class="math display">\[D_vf(x_0) = f'(x_0)v.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.3.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.3.6.</strong> Энэ леммийн нэг үр дагавар нь бүрэн ялгагдах байдал нь чиглэлийн ялгагдах байдлыг импликацилагддаг. Гэхдээ эсрэг нь үнэн биш; Дасгал 6.3.3-ыг үзнэ үү.</p>
+</blockquote>
+<p>Чиглэлийн уламжлалын ойлголттой нягт холбоотой нь <strong>хэсэгчилсэн уламжлал</strong> юм:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.3.7 (Хэсэгчилсэн уламжлал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(1 \le j \le n\)</span> байг. Тэгвэл <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(x_0\)</span> дээрх <span class="math inline">\(x_j\)</span> хувьсагчийн хувьд <strong>хэсэгчилсэн уламжлал</strong> <span class="math inline">\(\frac{\partial f}{\partial x_j}(x_0)\)</span>-ийг <span class="math display">\[\frac{\partial f}{\partial x_j}(x_0) := \lim_{t\to 0; t\ne 0, x_0+te_j\in E}\frac{f(x_0+te_j)-f(x_0)}{t} = \left.\frac{d}{dt}f(x_0+te_j)\right|_{t=0}\]</span> гэж тодорхойлно; мэдээж хязгаар оршин байх тохиолдолд. (Хэрэв хязгаар оршин байхгүй бол <span class="math inline">\(\frac{\partial f}{\partial x_j}(x_0)\)</span>-ийг тодорхойлогдоогүй гэж үлдээнэ.)</p>
+<p>Хэрэв <span class="math inline">\(\frac{\partial f}{\partial x_1},\ldots,\frac{\partial f}{\partial x_n}\)</span> хэсэгчилсэн уламжлалууд <span class="math inline">\(E\)</span> дээр оршин байх ба тасралтгүй бол бид <span class="math inline">\(f\)</span>-ийг <strong>тасралтгүй ялгагдах</strong> гэнэ.</p>
+<p>Хэсэгчилсэн уламжлалыг <span class="math inline">\(x_j\)</span>-ээс бусад бүх хувьсагчийг тогтмол бариад, <span class="math inline">\(x_j\)</span> хувьсагчийн хувьд нэг хувьсагчийн тооцооллын уламжлалыг хэрэглэснээр олж болно. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span>-д утга авдаг бол <span class="math inline">\(\frac{\partial f}{\partial x_j}\)</span> ч мөн тийм утга авна. Үнэндээ хэрэв <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(f = (f_1,\ldots,f_m)\)</span> гэж бүрэлдэхүүн хэсгүүдэд задалбал <span class="math display">\[\frac{\partial f}{\partial x_j}(x_0) = \left(\frac{\partial f_1}{\partial x_j}(x_0),\ldots,\frac{\partial f_m}{\partial x_j}(x_0)\right)\]</span> гэдгийг харахад хялбар (яагаад?); ө.х. вектор утгатай функцийг ялгахын тулд түүний бүрэлдэхүүн хэсэг бүрийг тус тусад нь ялгахад л хангалттай.</p>
+</div>
+</div>
+<p>Бид заримдаа <span class="math inline">\(\frac{\partial f}{\partial x_j}\)</span> дахь <span class="math inline">\(x_j\)</span> хувьсагчийг өөр тэмдэгтээр сольдог. Жишээлбэл, хэрэв бид <span class="math inline">\(f(x,y) = (x^2,y^2)\)</span> функцтэй ажиллаж байгаа бол <span class="math inline">\(\frac{\partial f}{\partial x_1}\)</span>, <span class="math inline">\(\frac{\partial f}{\partial x_2}\)</span>-ын оронд <span class="math inline">\(\frac{\partial f}{\partial x}\)</span>, <span class="math inline">\(\frac{\partial f}{\partial y}\)</span> гэж бичиж болно. (Энэ тохиолдолд <span class="math inline">\(\frac{\partial f}{\partial x}(x,y) = (2x,0)\)</span>, <span class="math inline">\(\frac{\partial f}{\partial y}(x,y) = (0,2y)\)</span>.) Гэхдээ зөвхөн аль тэмдэгт эхний хувьсагчийг, аль нь хоёр дахь хувьсагчийг илэрхийлж байгаа нь бүрэн тодорхой үед л хувьсагчийг дахин нэрлэх ёстойг анхаарах хэрэгтэй; эс бөгөөс хүн санамсаргүйгээр төөрөгдөж болно. Жишээлбэл, дээрх жишээнд <span class="math inline">\(\frac{\partial f}{\partial x}(x,x)\)</span> илэрхийлэл нь зүгээр л <span class="math inline">\((2x,0)\)</span>; гэхдээ хүн <span class="math display">\[\frac{\partial f}{\partial x}(x,x) = \frac{\partial}{\partial x}(x^2,x^2) = (2x,2x)\]</span> гэж буруу тооцож болно. Энд асуудал нь <span class="math inline">\(x\)</span> тэмдэгт <span class="math inline">\(f\)</span>-ийн зөвхөн эхний хувьсагчийн хувьд бус, илүү олон зүйлд ашиглагдаж байгаа юм. (Нөгөө талаас, <span class="math inline">\(\frac{d}{dx}f(x,x)\)</span> нь <span class="math inline">\((2x,2x)\)</span>-тэй тэнцүү байх нь үнэн; иймд бүрэн дифференциалчлалын <span class="math inline">\(\frac{d}{dx}\)</span> үйлдэл нь хэсэгчилсэн дифференциалчлалын <span class="math inline">\(\frac{\partial}{\partial x}\)</span> үйлдэлтэй ижил биш.)</p>
+<p>Лемм 6.3.5 (ба Analysis I-ийн Өгүүлбэр 9.5.3)-аас харвал хэрэв функц <span class="math inline">\(x_0\)</span> цэг дээр ялгагдах бол бүх хэсэгчилсэн уламжлал <span class="math inline">\(\frac{\partial f}{\partial x_j}\)</span> нь <span class="math inline">\(x_0\)</span> дээр оршин байх ба <span class="math display">\[\frac{\partial f}{\partial x_j}(x_0) = D_{e_j}f(x_0) = -D_{-e_j}f(x_0) = f'(x_0)e_j\]</span> байна. Мөн хэрэв <span class="math inline">\(v = (v_1,\ldots,v_n) = \sum_j v_je_j\)</span> бол <span class="math display">\[D_vf(x_0) = f'(x_0)\sum_j v_je_j = \sum_j v_jf'(x_0)e_j\]</span> (учир нь <span class="math inline">\(f'(x_0)\)</span> шугаман), улмаар <span class="math display">\[D_vf(x_0) = \sum_j v_j\frac{\partial f}{\partial x_j}(x_0).\]</span> Иймд чиглэлийн уламжлалыг хэсэгчилсэн уламжлалаар илэрхийлж болно, <strong>хэрэв</strong> функц тэр цэг дээр үнэхээр ялгагдах бол.</p>
+<p>Зөвхөн <span class="math inline">\(x_0\)</span> цэг дээр хэсэгчилсэн уламжлалууд оршин байна гэдгээс функц тэнд ялгагдана гэж дүгнэж болохгүй (Дасгал 6.3.3). Гэхдээ хэрэв хэсэгчилсэн уламжлалууд зөвхөн оршин байх бус, мөн тасралтгүй гэдгийг мэдвэл дараах тохиромжтой теоремын ачаар ялгагдах байдлыг дүгнэж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.3.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц, <span class="math inline">\(F\)</span> нь <span class="math inline">\(E\)</span>-ийн дэд олонлог, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(F\)</span>-ийн дотоод цэг байг. Хэрэв бүх хэсэгчилсэн уламжлал <span class="math inline">\(\frac{\partial f}{\partial x_j}\)</span> нь <span class="math inline">\(F\)</span> дээр оршин байх ба <span class="math inline">\(x_0\)</span> дээр тасралтгүй бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр ялгагдах ба шугаман хувиргалт <span class="math inline">\(f'(x_0) : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь <span class="math display">\[f'(x_0)(v_j)_{1\le j\le n} = \sum_{j=1}^{n} v_j\frac{\partial f}{\partial x_j}(x_0)\]</span> гэж тодорхойлогдоно.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(L : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь <span class="math display">\[L(v_j)_{1\le j\le n} := \sum_{j=1}^{n} v_j\frac{\partial f}{\partial x_j}(x_0)\]</span> гэж тодорхойлогдсон шугаман хувиргалт байг. Бид <span class="math display">\[\lim_{x\to x_0; x\in E\setminus\{x_0\}}\frac{\|f(x)-(f(x_0)+L(x-x_0))\|}{\|x-x_0\|} = 0\]</span> гэдгийг батлах ёстой. <span class="math inline">\(\varepsilon &gt; 0\)</span> байг. <span class="math inline">\(\|x-x_0\| \le \delta\)</span> байх бүх <span class="math inline">\(x \in B(x_0,\delta)\setminus\{x_0\}\)</span>-ийн хувьд <span class="math display">\[\frac{\|f(x)-(f(x_0)+L(x-x_0))\|}{\|x-x_0\|} \le \varepsilon\]</span> байх <span class="math inline">\(\delta &gt; 0\)</span> радиус олоход хангалттай. Эквивалент хэлбэрээр <span class="math inline">\(x \in B(x_0,\delta)\setminus\{x_0\}\)</span> бүрийн хувьд <span class="math display">\[\|f(x)-f(x_0)-L(x-x_0)\| \le \varepsilon\|x-x_0\|\]</span> гэдгийг харуулахыг хүсэж байна.</p>
+<p><span class="math inline">\(x_0\)</span> нь <span class="math inline">\(F\)</span>-ийн дотоод цэг тул <span class="math inline">\(F\)</span> дотор агуулагдах <span class="math inline">\(B(x_0,r)\)</span> бөмбөлөг оршин байна. Хэсэгчилсэн уламжлал <span class="math inline">\(\frac{\partial f}{\partial x_j}\)</span> бүр <span class="math inline">\(F\)</span> дээр оршин байх ба <span class="math inline">\(x_0\)</span> дээр тасралтгүй тул <span class="math inline">\(x \in B(x_0,\delta_j)\)</span> бүрийн хувьд <span class="math inline">\(\left\|\frac{\partial f}{\partial x_j}(x)-\frac{\partial f}{\partial x_j}(x_0)\right\| \le \varepsilon/nm\)</span> байх <span class="math inline">\(0 &lt; \delta_j &lt; r\)</span> оршин байна. Хэрэв <span class="math inline">\(\delta := \min(\delta_1,\ldots,\delta_n)\)</span> гэж авбал <span class="math inline">\(x \in B(x_0,\delta)\)</span> ба <span class="math inline">\(1 \le j \le n\)</span> бүрийн хувьд <span class="math inline">\(\left\|\frac{\partial f}{\partial x_j}(x)-\frac{\partial f}{\partial x_j}(x_0)\right\| \le \varepsilon/nm\)</span> болно.</p>
+<p><span class="math inline">\(x \in B(x_0,\delta)\)</span> байг. <span class="math inline">\(x = x_0+v_1e_1+v_2e_2+\cdots+v_ne_n\)</span> гэж зарим <span class="math inline">\(v_1,\ldots,v_n\)</span> скаляруудын хувьд бичье. <span class="math display">\[\|x-x_0\| = \sqrt{v_1^2+v_2^2+\cdots+v_n^2}\]</span> байх ба ялангуяа бүх <span class="math inline">\(1 \le j \le n\)</span>-ийн хувьд <span class="math inline">\(|v_j| \le \|x-x_0\|\)</span>. Бидний зорилго нь <span class="math display">\[\left\|f(x_0+v_1e_1+\cdots+v_ne_n)-f(x_0)-\sum_{j=1}^{n} v_j\frac{\partial f}{\partial x_j}(x_0)\right\| \le \varepsilon\|x-x_0\|\]</span> гэдгийг харуулах юм.</p>
+<p><span class="math inline">\(f\)</span>-ийг <span class="math inline">\(f = (f_1,f_2,\ldots,f_m)\)</span> гэж бүрэлдэхүүн хэсгүүдэд задъя (иймд <span class="math inline">\(f_i\)</span> бүр <span class="math inline">\(E\)</span>-ээс <span class="math inline">\(\mathbf{R}\)</span> руу чиглэсэн функц). <span class="math inline">\(x_1\)</span> хувьсагч дахь дундаж утгын теоремоос <span class="math display">\[f_i(x_0+v_1e_1)-f_i(x_0) = \frac{\partial f_i}{\partial x_1}(x_0+t_ie_1)v_1\]</span> байх <span class="math inline">\(0\)</span> ба <span class="math inline">\(v_1\)</span>-ийн хоорондох <span class="math inline">\(t_i\)</span> оршин байна. Гэхдээ <span class="math display">\[\left|\frac{\partial f_i}{\partial x_j}(x_0+t_ie_1)-\frac{\partial f_i}{\partial x_j}(x_0)\right| \le \left\|\frac{\partial f}{\partial x_j}(x_0+t_ie_1)-\frac{\partial f}{\partial x_j}(x_0)\right\| \le \varepsilon/nm\]</span> байх тул <span class="math display">\[\left|f_i(x_0+v_1e_1)-f_i(x_0)-\frac{\partial f_i}{\partial x_1}(x_0)v_1\right| \le \varepsilon|v_1|/nm.\]</span> Үүнийг бүх <span class="math inline">\(1 \le i \le m\)</span> дээр нэмэхэд (мөн гурвалжны тэнцэтгэлгүй байдлаас <span class="math inline">\(\|(y_1,\ldots,y_m)\| \le |y_1|+\cdots+|y_m|\)</span> гэдгийг анхаар) <span class="math display">\[\left\|f(x_0+v_1e_1)-f(x_0)-\frac{\partial f}{\partial x_1}(x_0)v_1\right\| \le \varepsilon|v_1|/n\]</span> гарна; <span class="math inline">\(|v_1| \le \|x-x_0\|\)</span> тул <span class="math display">\[\left\|f(x_0+v_1e_1)-f(x_0)-\frac{\partial f}{\partial x_1}(x_0)v_1\right\| \le \varepsilon\|x-x_0\|/n.\]</span> Үүнтэй адил үндэслэлээр <span class="math display">\[\left\|f(x_0+v_1e_1+v_2e_2)-f(x_0+v_1e_1)-\frac{\partial f}{\partial x_2}(x_0)v_2\right\| \le \varepsilon\|x-x_0\|/n\]</span> гэх мэтээр <span class="math inline">\(n\)</span> хүртэл үргэлжилнэ: <span class="math display">\[\left\|f(x_0+v_1e_1+\cdots+v_ne_n)-f(x_0+v_1e_1+\cdots+v_{n-1}e_{n-1})-\frac{\partial f}{\partial x_n}(x_0)v_n\right\| \le \varepsilon\|x-x_0\|/n.\]</span> Эдгээр <span class="math inline">\(n\)</span> тэнцэтгэлгүй байдлыг нэмж, <span class="math inline">\(\|x+y\| \le \|x\|+\|y\|\)</span> гурвалжны тэнцэтгэлгүй байдлыг ашиглавал телескоп цуваа болж, <span class="math display">\[\left\|f(x_0+v_1e_1+\cdots+v_ne_n)-f(x_0)-\sum_{j=1}^{n} v_j\frac{\partial f}{\partial x_j}(x_0)\right\| \le \varepsilon\|x-x_0\|\]</span> болж хялбарчина; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Теорем 6.3.8 ба Лемм 6.3.5-аас харвал хэрэв <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> функцийн хэсэгчилсэн уламжлалууд ямар нэг <span class="math inline">\(F\)</span> олонлог дээр оршин байх ба тасралтгүй бол бүх чиглэлийн уламжлалууд ч мөн <span class="math inline">\(F\)</span>-ийн дотоод <span class="math inline">\(x_0\)</span> цэг бүр дээр оршин байх ба <span class="math display">\[D_{(v_1,\ldots,v_n)}f(x_0) = \sum_{j=1}^{n} v_j\frac{\partial f}{\partial x_j}(x_0)\]</span> томьёотой болно. Ялангуяа хэрэв <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь бодит утгатай функц бөгөөд <span class="math inline">\(x_0\)</span> дээрх <span class="math inline">\(f\)</span>-ийн <strong>градиент</strong> <span class="math inline">\(\nabla f(x_0)\)</span>-ийг <span class="math inline">\(n\)</span> хэмжээст мөрийн вектор <span class="math display">\[\nabla f(x_0) := \left(\frac{\partial f}{\partial x_1}(x_0),\ldots,\frac{\partial f}{\partial x_n}(x_0)\right)\]</span> гэж тодорхойлбол бид танил <span class="math display">\[D_vf(x_0) = v\cdot\nabla f(x_0)\]</span> томьёотой болно; градиент оршин байх ба тасралтгүй байх мужийн дотоод хэсэгт байх бүх <span class="math inline">\(x_0\)</span>-ийн хувьд.</p>
+<p>Илүү ерөнхийдөө, хэрэв <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span>-д утга авдаг функц, <span class="math inline">\(f = (f_1,\ldots,f_m)\)</span>, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(f\)</span>-ийн хэсэгчилсэн уламжлалууд оршин байх ба тасралтгүй байх мужийн дотоод цэг бол Теорем 6.3.8-аас <span class="math display">\[
+\begin{aligned}
+f'(x_0)(v_j)_{1\le j\le n} &amp;= \sum_{j=1}^{n} v_j\frac{\partial f}{\partial x_j}(x_0) \\
+&amp;= \left(\sum_{j=1}^{n} v_j\frac{\partial f_i}{\partial x_j}(x_0)\right)_{1\le i\le m}
+\end{aligned}
+\]</span> гарна; үүнийг <span class="math display">\[L_{Df(x_0)}(v_j)_{1\le j\le n}\]</span> гэж дахин бичиж болно; энд <span class="math inline">\(Df(x_0)\)</span> нь <span class="math inline">\(m \times n\)</span> матриц <span class="math display">\[
+\begin{aligned}
+Df(x_0) &amp;:= \left(\frac{\partial f_i}{\partial x_j}(x_0)\right)_{1\le i\le m;1\le j\le n} \\
+&amp;= \begin{pmatrix}
+\frac{\partial f_1}{\partial x_1}(x_0) &amp; \frac{\partial f_1}{\partial x_2}(x_0) &amp; \cdots &amp; \frac{\partial f_1}{\partial x_n}(x_0) \\
+\frac{\partial f_2}{\partial x_1}(x_0) &amp; \frac{\partial f_2}{\partial x_2}(x_0) &amp; \cdots &amp; \frac{\partial f_2}{\partial x_n}(x_0) \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+\frac{\partial f_m}{\partial x_1}(x_0) &amp; \frac{\partial f_m}{\partial x_2}(x_0) &amp; \cdots &amp; \frac{\partial f_m}{\partial x_n}(x_0)
+\end{pmatrix}.
+\end{aligned}
+\]</span> Иймд <span class="math display">\[(D_vf(x_0))^T = (f'(x_0)v)^T = Df(x_0)v^T.\]</span> <span class="math inline">\(Df(x_0)\)</span> матрицыг заримдаа <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(x_0\)</span> дээрх <strong>уламжлалын матриц</strong> эсвэл <strong>дифференциал матриц</strong> гэдэг бөгөөд энэ нь <span class="math inline">\(f'(x_0)\)</span> бүрэн уламжлалтай нягт холбоотой. Мөн <span class="math inline">\(Df\)</span>-ийг <span class="math display">\[Df(x_0) = \left(\left(\frac{\partial f}{\partial x_1}(x_0)\right)^T,\left(\frac{\partial f}{\partial x_2}(x_0)\right)^T,\ldots,\left(\frac{\partial f}{\partial x_n}(x_0)\right)^T\right)\]</span> гэж бичиж болно; ө.х. <span class="math inline">\(Df(x_0)\)</span>-ийн багана бүр нь <span class="math inline">\(f\)</span>-ийн хэсэгчилсэн уламжлалуудын нэг бөгөөд баганын вектор хэлбэрээр илэрхийлэгдэнэ. Эсвэл <span class="math display">\[Df(x_0) = \begin{pmatrix} \nabla f_1(x_0) \\ \nabla f_2(x_0) \\ \vdots \\ \nabla f_m(x_0) \end{pmatrix}\]</span> гэж бичиж болно; ө.х. <span class="math inline">\(Df(x_0)\)</span>-ийн мөрүүд нь <span class="math inline">\(f\)</span>-ийн бүрэлдэхүүн хэсгүүдийн градиентууд юм. Ялангуяа хэрэв <span class="math inline">\(f\)</span> нь скаляр утгатай (ө.х. <span class="math inline">\(m=1\)</span>) бол <span class="math inline">\(Df\)</span> нь <span class="math inline">\(\nabla f\)</span>-тэй ижил байна.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.3.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}^2\)</span> нь <span class="math inline">\(f(x,y) = (x^2+xy,y^2)\)</span> функц байг. Тэгвэл <span class="math inline">\(\frac{\partial f}{\partial x} = (2x+y,0)\)</span>, <span class="math inline">\(\frac{\partial f}{\partial y} = (x,2y)\)</span>. Эдгээр хэсэгчилсэн уламжлал <span class="math inline">\(\mathbf{R}^2\)</span> дээр тасралтгүй тул <span class="math inline">\(f\)</span> нь <span class="math inline">\(\mathbf{R}^2\)</span> бүхэлдээ ялгагдах ба <span class="math display">\[Df(x,y) = \begin{pmatrix} 2x+y &amp; x \\ 0 &amp; 2y \end{pmatrix}.\]</span> Иймд жишээлбэл <span class="math inline">\((v,w)\)</span> чиглэл дэх чиглэлийн уламжлал нь <span class="math display">\[D_{(v,w)}f(x,y) = ((2x+y)v+xw,\ 2yw).\]</span></p>
+</div>
+</div>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.3.1.</strong> Лемм 6.3.5-ыг батал. (Энэ нь Дасгал 6.2.1-тэй төстэй байх болно.)</li>
+<li><strong>Дасгал 6.3.2.</strong> <span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц, <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(1 \le j \le n\)</span> байг. <span class="math inline">\(\frac{\partial f}{\partial x_j}(x_0)\)</span> оршин байх нь <span class="math inline">\(D_{e_j}f(x_0)\)</span> ба <span class="math inline">\(D_{-e_j}f(x_0)\)</span> оршин байх ба хоорондоо эсрэг утгатай байхтай (ө.х. <span class="math inline">\(D_{e_j}f(x_0) = -D_{-e_j}f(x_0)\)</span>) зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул; цаашилбал энэ тохиолдолд <span class="math inline">\(\frac{\partial f}{\partial x_j}(x_0) = D_{e_j}f(x_0)\)</span> байна.</li>
+<li><strong>Дасгал 6.3.3.</strong> <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\((x,y) \ne (0,0)\)</span> үед <span class="math inline">\(f(x,y) := \frac{x^3}{x^2+y^2}\)</span>, <span class="math inline">\(f(0,0) := 0\)</span> гэж тодорхойлогдсон функц байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\((0,0)\)</span> дээр ялгагдахгүй боловч <span class="math inline">\((0,0)\)</span> дээр <span class="math inline">\(\mathbf{R}^2\)</span> дахь чиглэл <span class="math inline">\(v\)</span> бүрийн хувьд ялгагдахыг харуул. Энэ нь Теорем 6.3.8-тай яагаад зөрчилдөхгүй байгааг тайлбарла.</li>
+<li><strong>Дасгал 6.3.4.</strong> <span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь бүх <span class="math inline">\(x \in \mathbf{R}^n\)</span>-ийн хувьд <span class="math inline">\(f'(x) = 0\)</span> байх ялгагдах функц байг. <span class="math inline">\(f\)</span> тогтмол гэдгийг харуул. (Зөвлөмж: нэг хэмжээст функцүүдийн дундаж утгын теорем эсвэл интегралын үндсэн теоремыг ашиглаж болно, гэхдээ олон хувьсагчийн функцүүдийн хувьд эдгээр теоремуудын шууд аналог байхгүйг сана. Би эх зарчмаас эхлэхийг зөвлөхгүй.) Илүү хэцүү сорилтын хувьд <span class="math inline">\(\mathbf{R}^n\)</span> мужийг <span class="math inline">\(\mathbf{R}^n\)</span>-ийн нээлттэй холбоост <span class="math inline">\(\Omega\)</span> дэд олонлогоор соль.)</li>
+</ul>
+</section>
+</section>
+<section id="олон-хувьсагчийн-тооцоололын-гинжин-дүрэм" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="олон-хувьсагчийн-тооцоололын-гинжин-дүрэм"><span class="header-section-number">7.4</span> Олон хувьсагчийн тооцоололын гинжин дүрэм</h2>
+<p>Одоо бид олон хувьсагчийн тооцоололын гинжин дүрмийг томьёолоход бэлэн боллоо. <span class="math inline">\(f : X \to Y\)</span> ба <span class="math inline">\(g : Y \to Z\)</span> нь хоёр функц бол <span class="math inline">\(g \circ f : X \to Z\)</span> композици нь бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(g \circ f(x) := g(f(x))\)</span> гэж тодорхойлогддогийг эргэн сана.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.4.1 (Олон хувьсагчийн тооцоололын гинжин дүрэм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог, <span class="math inline">\(F\)</span> нь <span class="math inline">\(\mathbf{R}^m\)</span>-ийн дэд олонлог байг. <span class="math inline">\(f : E \to F\)</span> нь функц, <span class="math inline">\(g : F \to \mathbf{R}^p\)</span> нь өөр функц байг. <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр ялгагдах ба <span class="math inline">\(f(x_0)\)</span> нь <span class="math inline">\(F\)</span>-ийн дотоод цэг гэж үзье. Мөн <span class="math inline">\(g\)</span> нь <span class="math inline">\(f(x_0)\)</span> дээр ялгагдана гэж үзье. Тэгвэл <span class="math inline">\(g \circ f : E \to \mathbf{R}^p\)</span> ч мөн <span class="math inline">\(x_0\)</span> дээр ялгагдах ба <span class="math display">\[(g \circ f)'(x_0) = g'(f(x_0))f'(x_0)\]</span> томьёо биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.4.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ теоремыг нэг хувьсагчийн гинжин дүрэм, Теорем 10.1.15-тай харьцуулах хэрэгтэй; үнэндээ нэг хувьсагчийн дүрмийг олон хувьсагчийн дүрмийн үр дагавар болгон амархан гаргаж болно.</p>
+<p>Зөн совингоор олон хувьсагчийн гинжин дүрмийг дараах байдлаар бодож болно. <span class="math inline">\(x\)</span> нь <span class="math inline">\(x_0\)</span>-д ойрхон байг. Тэгвэл Ньютоны ойролцоолол <span class="math display">\[f(x)-f(x_0) \approx f'(x_0)(x-x_0)\]</span> гэж батална; ялангуяа <span class="math inline">\(f(x)\)</span> нь <span class="math inline">\(f(x_0)\)</span>-д ойрхон. <span class="math inline">\(g\)</span> нь <span class="math inline">\(f(x_0)\)</span> дээр ялгагдах тул Ньютоны ойролцооллоос дахин <span class="math display">\[g(f(x))-g(f(x_0)) \approx g'(f(x_0))(f(x)-f(x_0))\]</span> гэж харна. Хоёрыг нэгтгэвэл <span class="math display">\[g \circ f(x)-g \circ f(x_0) \approx g'(f(x_0))f'(x_0)(x-x_0)\]</span> гарч, энэ нь <span class="math inline">\((g \circ f)'(x_0) = g'(f(x_0))f'(x_0)\)</span> байх ёстойг харуулна. Гэхдээ энэ үндэслэл нэлээд бүрхэг; үүнийг илүү нарийн болгохын тулд хязгааруудыг хатуу зохицуулах шаардлагатай; Дасгал 6.4.3-ыг үзнэ үү.</p>
+<p>Гинжин дүрэм ба Лемм 6.1.16 (мөн Лемм 6.1.13)-ын мөрдөлгөө болгон <span class="math display">\[D(g \circ f)(x_0) = Dg(f(x_0))Df(x_0);\]</span> ө.х. бид гинжин дүрмийг шугаман хувиргалт ба композицийн оронд матриц ба матрицын үржвэрийн хэлбэрээр бичиж болно.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.4.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}\)</span> ба <span class="math inline">\(g : \mathbf{R}^n \to \mathbf{R}\)</span> нь ялгагдах функцүүд байг. <span class="math inline">\(h(x) := (f(x),g(x))\)</span> гэж тодорхойлсон <span class="math inline">\(h : \mathbf{R}^n \to \mathbf{R}^2\)</span> нэгдсэн функцийг үүсгэе. Одоо <span class="math inline">\(k : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\(k(a,b) := ab\)</span> үржүүлэх функц байг. Тэгвэл <span class="math display">\[Dh(x_0) = \begin{pmatrix} \nabla f(x_0) \\ \nabla g(x_0) \end{pmatrix}\]</span> байх ба <span class="math display">\[Dk(a,b) = (b,a)\]</span> (яагаад?). Гинжин дүрмээр <span class="math display">\[
+D(k \circ h)(x_0) = (g(x_0),f(x_0))\begin{pmatrix} \nabla f(x_0) \\ \nabla g(x_0) \end{pmatrix} = g(x_0)\nabla f(x_0)+f(x_0)\nabla g(x_0).
+\]</span> Гэхдээ <span class="math inline">\(k \circ h = fg\)</span> (яагаад?), <span class="math inline">\(D(fg) = \nabla(fg)\)</span>. Ийнхүү бид <strong>үржвэрийн дүрэм</strong> <span class="math display">\[\nabla(fg) = g\nabla f+f\nabla g\]</span> -ийг баталсан.</p>
+</div>
+</div>
+<p>Үүнтэй адил үндэслэлээр нийлбэрийн дүрэм <span class="math inline">\(\nabla(f+g) = \nabla f+\nabla g\)</span>, ялгаврын дүрэм <span class="math inline">\(\nabla(f-g) = \nabla f-\nabla g\)</span>, мөн ногдврын дүрэм (Дасгал 6.4.4) гарна. Харж байгаачлан олон хувьсагчийн гинжин дүрэм нь нэлээд хүчирхэг бөгөөд бусад олон ялгах дүрмийг гаргахад ашиглаж болно.</p>
+<p>Гинжин дүрмийн өөр нэг хэрэгтэй хэрэглээг тэмдэглэе. <span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалт байг. Дасгал 6.4.1-ээс харвал <span class="math inline">\(T\)</span> нь цэг бүр дээр тасралтгүй ялгагдах ба үнэндээ бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(T'(x) = T\)</span>. (Энэ тэгшитгэл бага зэрэг хачин харагдаж магадгүй, гэхдээ <span class="math inline">\(\frac{d}{dx}(Tx) = T\)</span> хэлбэрээр харвал залгихад хялбар байж магадгүй.) Иймд дурын ялгагдах <span class="math inline">\(f : E \to \mathbf{R}^n\)</span> функцийн хувьд <span class="math inline">\(Tf : E \to \mathbf{R}^m\)</span> ч мөн ялгагдах ба гинжин дүрмээр <span class="math display">\[(Tf)'(x_0) = T(f'(x_0)).\]</span> Энэ нь тогтмол <span class="math inline">\(c\)</span> скалярын хувьд нэг хувьсагчийн тооцооллын <span class="math inline">\((cf)' = c(f')\)</span> дүрмийн ерөнхийлөл юм.</p>
+<p>Гинжин дүрмийн бас нэг нэлээд хэрэгтэй тусгай тохиолдол нь дараах байдалтай: хэрэв <span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь ялгагдах функц, <span class="math inline">\(x_j : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(j = 1,\ldots,n\)</span> бүрийн хувьд ялгагдах функц бол <span class="math display">\[\frac{d}{dt}f(x_1(t),x_2(t),\ldots,x_n(t)) = \sum_{j=1}^{n} x_j'(t)\frac{\partial f}{\partial x_j}(x_1(t),x_2(t),\ldots,x_n(t)).\]</span> (Энэ яагаад гинжин дүрмийн тусгай тохиолдол вэ?)</p>
+<section id="дасгалууд-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-3">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.4.1.</strong> <span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^m\)</span> нь шугаман хувиргалт байг. <span class="math inline">\(T\)</span> нь цэг бүр дээр тасралтгүй ялгагдах ба үнэндээ бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(T'(x) = T\)</span> гэдгийг харуул. <span class="math inline">\(DT\)</span> гэж юу вэ?</li>
+<li><strong>Дасгал 6.4.2.</strong> <span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн дэд олонлог байг. <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> функц <span class="math inline">\(E\)</span>-ийн дотоод <span class="math inline">\(x_0\)</span> цэг дээр ялгагдах бол <span class="math inline">\(x_0\)</span> дээр тасралтгүй гэдгийг батал. (Зөвлөмж: Дасгал 6.1.4-ийг ашигла.)</li>
+<li><strong>Дасгал 6.4.3.</strong> Теорем 6.4.1-ийг батал. (Зөвлөмж: нэг хувьсагчийн тооцооллын ердийн гинжин дүрэм, Теорем 10.1.15-ын баталгааг эргэн харж болно. Хамгийн хялбар арга нь хязгаарын дарааллын тодорхойлолтыг (Өгүүлбэр 3.1.5(б)-г үзнэ үү) ашиглаж, Дасгал 6.1.4-ийг хэрэглэх юм.)</li>
+<li><strong>Дасгал 6.4.4.</strong> Олон хувьсагчийн функцүүдийн (ө.х. зарим <span class="math inline">\(E \subseteq \mathbf{R}^n\)</span>-ийн хувьд <span class="math inline">\(f : E \to \mathbf{R}\)</span> хэлбэрийн функцүүдийн) ногдврын дүрмийн ямар нэг хувилбарыг томьёолж, батал. Өөрөөр хэлбэл, <span class="math inline">\(f/g\)</span>-ийн градиентийн томьёог өгөх дүрмийг томьёол; хариултаа Теорем 10.1.13(h)-тай харьцуул. Бүх таамаглалаа тодорхой болго.</li>
+<li><strong>Дасгал 6.4.5.</strong> <span class="math inline">\(\mathbf{x} : \mathbf{R} \to \mathbf{R}^3\)</span> нь ялгагдах функц, <span class="math inline">\(r : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(r(t) := \|\mathbf{x}(t)\|\)</span> функц байг; энд <span class="math inline">\(\|\mathbf{x}\|\)</span> нь <span class="math inline">\(\mathbf{x}\)</span>-ийн уртыг ердийн <span class="math inline">\(l^2\)</span> метрикээр хэмжсэн утга. <span class="math inline">\(t_0\)</span> нь бодит тоо байг. Хэрэв <span class="math inline">\(r(t_0) \ne 0\)</span> бол <span class="math inline">\(r\)</span> нь <span class="math inline">\(t_0\)</span> дээр ялгагдах ба <span class="math display">\[r'(t_0) = \frac{\mathbf{x}'(t_0)\cdot\mathbf{x}(t_0)}{r(t_0)}\]</span> гэдгийг харуул. (Зөвлөмж: Теорем 6.4.1-ийг ашигла.)</li>
+</ul>
+</section>
+</section>
+<section id="давхар-уламжлал-ба-клерогийн-теорем" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="давхар-уламжлал-ба-клерогийн-теорем"><span class="header-section-number">7.5</span> Давхар уламжлал ба Клерогийн теорем</h2>
+<p>Одоо бид функцийг хоёр удаа ялгахад юу болохыг судлая.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.5.1 (Хоёр удаа тасралтгүй ялгагдах байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн нээлттэй дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь функц байг. Хэрэв <span class="math inline">\(f\)</span> нь тасралтгүй ялгагдах ба <span class="math inline">\(\frac{\partial f}{\partial x_1},\ldots,\frac{\partial f}{\partial x_n}\)</span> хэсэгчилсэн уламжлалууд нь өөрсдөө тасралтгүй ялгагдах бол бид <span class="math inline">\(f\)</span>-ийг <strong>хоёр удаа тасралтгүй ялгагдах</strong> гэнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.5.2.</strong> Тасралтгүй ялгагдах функцүүдийг заримдаа <strong><span class="math inline">\(C^1\)</span> функц</strong> гэдэг; хоёр удаа тасралтгүй ялгагдах функцүүдийг заримдаа <strong><span class="math inline">\(C^2\)</span> функц</strong> гэдэг. <span class="math inline">\(C^3\)</span>, <span class="math inline">\(C^4\)</span> гэх мэтийг ч тодорхойлж болно, гэхдээ бид энд тэгэхгүй.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.5.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}^2\)</span> нь <span class="math inline">\(f(x,y) = (x^2+xy,y^2)\)</span> функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь тасралтгүй ялгагдах, учир нь <span class="math inline">\(\frac{\partial f}{\partial x}(x,y) = (2x+y,0)\)</span>, <span class="math inline">\(\frac{\partial f}{\partial y}(x,y) = (x,2y)\)</span> хэсэгчилсэн уламжлалууд <span class="math inline">\(\mathbf{R}^2\)</span> бүхэлдээ оршин байх ба тасралтгүй. Энэ нь мөн хоёр удаа тасралтгүй ялгагдах, учир нь <span class="math inline">\(\frac{\partial}{\partial x}\frac{\partial f}{\partial x}(x,y) = (2,0)\)</span>, <span class="math inline">\(\frac{\partial}{\partial y}\frac{\partial f}{\partial x}(x,y) = (1,0)\)</span>, <span class="math inline">\(\frac{\partial}{\partial x}\frac{\partial f}{\partial y}(x,y) = (1,0)\)</span>, <span class="math inline">\(\frac{\partial}{\partial y}\frac{\partial f}{\partial y}(x,y) = (0,2)\)</span> гэсэн хоёр дахь хэсэгчилсэн уламжлалууд бүгд оршин байх ба тасралтгүй.</p>
+</div>
+</div>
+<p>Дээрх жишээнд <span class="math inline">\(\frac{\partial}{\partial y}\frac{\partial f}{\partial x}\)</span> ба <span class="math inline">\(\frac{\partial}{\partial x}\frac{\partial f}{\partial y}\)</span> хоёр дахь уламжлалууд ижил байгааг ажигла. Энэ нь үнэндээ ерөнхий үзэгдэл юм:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.5.4 (Клерогийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн нээлттэй дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^m\)</span> нь <span class="math inline">\(E\)</span> дээр хоёр удаа тасралтгүй ялгагдах функц байг. Тэгвэл бүх <span class="math inline">\(1 \le i,j \le n\)</span>-ийн хувьд <span class="math display">\[\frac{\partial}{\partial x_j}\frac{\partial f}{\partial x_i}(x_0) = \frac{\partial}{\partial x_i}\frac{\partial f}{\partial x_j}(x_0)\]</span> биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(f\)</span>-ийн нэг бүрэлдэхүүн хэсгийг нэг удаа авч үзсэнээр бид <span class="math inline">\(m = 1\)</span> гэж үзэж болно. <span class="math inline">\(i = j\)</span> бол мэдэгдэл тривиаль тул <span class="math inline">\(i \ne j\)</span> гэж үзнэ. Бид теоремыг <span class="math inline">\(x_0 = 0\)</span> үед батлах ба ерөнхий тохиолдол ижил төстэй. (Үнэндээ Клерогийн теоремыг <span class="math inline">\(x_0 = 0\)</span> үед нэг батлахад л, ерөнхий <span class="math inline">\(x_0\)</span>-ийн хувьд <span class="math inline">\(f(x)\)</span>-ийг <span class="math inline">\(f(x+x_0)\)</span>-оор сольж теоремыг хэрэглэснээр шууд гарна.)</p>
+<p><span class="math inline">\(a\)</span> нь <span class="math inline">\(a := \frac{\partial}{\partial x_j}\frac{\partial f}{\partial x_i}(0)\)</span>, <span class="math inline">\(a'\)</span> нь <span class="math inline">\(a' := \frac{\partial}{\partial x_i}\frac{\partial f}{\partial x_j}(0)\)</span> тоо байг. Бидний зорилго <span class="math inline">\(a' = a\)</span> гэдгийг харуулах юм.</p>
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> байг. <span class="math inline">\(f\)</span>-ийн хоёр дахь уламжлалууд тасралтгүй тул <span class="math inline">\(\|x\| \le 2\delta\)</span> байх бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math display">\[\left|\frac{\partial}{\partial x_j}\frac{\partial f}{\partial x_i}(x)-a\right| \le \varepsilon\]</span> ба <span class="math display">\[\left|\frac{\partial}{\partial x_i}\frac{\partial f}{\partial x_j}(x)-a'\right| \le \varepsilon\]</span> байх <span class="math inline">\(\delta &gt; 0\)</span> олдоно.</p>
+<p>Одоо <span class="math display">\[X := f(\delta e_i+\delta e_j)-f(\delta e_i)-f(\delta e_j)+f(0)\]</span> хэмжигдэхүүнийг авч үзье. <span class="math inline">\(e_i\)</span> хувьсагч дахь интегралын үндсэн теоремоор <span class="math display">\[f(\delta e_i+\delta e_j)-f(\delta e_j) = \int_0^\delta \frac{\partial f}{\partial x_i}(x_ie_i+\delta e_j)\,dx_i\]</span> ба <span class="math display">\[f(\delta e_i)-f(0) = \int_0^\delta \frac{\partial f}{\partial x_i}(x_ie_i)\,dx_i,\]</span> улмаар <span class="math display">\[X = \int_0^\delta\left(\frac{\partial f}{\partial x_i}(x_ie_i+\delta e_j)-\frac{\partial f}{\partial x_i}(x_ie_i)\right)dx_i.\]</span> Гэхдээ дундаж утгын теоремоор <span class="math inline">\(x_i\)</span> бүрийн хувьд <span class="math display">\[\frac{\partial f}{\partial x_i}(x_ie_i+\delta e_j)-\frac{\partial f}{\partial x_i}(x_ie_i) = \delta\frac{\partial}{\partial x_j}\frac{\partial f}{\partial x_i}(x_ie_i+x_je_j)\]</span> байх <span class="math inline">\(0 \le x_j \le \delta\)</span> оршин байна. <span class="math inline">\(\delta\)</span>-ийн бүтцээр <span class="math display">\[\left|\frac{\partial f}{\partial x_i}(x_ie_i+\delta e_j)-\frac{\partial f}{\partial x_i}(x_ie_i)-\delta a\right| \le \varepsilon\delta.\]</span> Үүнийг <span class="math inline">\(0\)</span>-ээс <span class="math inline">\(\delta\)</span> хүртэл интегралчвал <span class="math display">\[|X-\delta^2a| \le \varepsilon\delta^2\]</span> гарна. <span class="math inline">\(i\)</span> ба <span class="math inline">\(j\)</span>-ийн үүргийг эсрэгээр сольсон ижил үндэслэлээр (X нь <span class="math inline">\(i,j\)</span>-ийн хувьд тэгш хэмтэйг анхаар) <span class="math display">\[|X-\delta^2a'| \le \varepsilon\delta^2\]</span> болно. Гурвалжны тэнцэтгэлгүй байдлаас <span class="math display">\[|\delta^2a-\delta^2a'| \le 2\varepsilon\delta^2,\]</span> улмаар <span class="math display">\[|a-a'| \le 2\varepsilon.\]</span> Гэхдээ энэ нь бүх <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд үнэн бөгөөд <span class="math inline">\(a,a'\)</span> нь <span class="math inline">\(\varepsilon\)</span>-ээс хамаарахгүй тул <span class="math inline">\(a = a'\)</span> байх ёстой; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Хэрэв хоёр дахь уламжлалууд тасралтгүй гэж үзэхгүй бол Клерогийн теорем бүтэлгүйтдэг гэдгийг анхааруулах хэрэгтэй; Дасгал 6.5.1-ийг үзнэ үү.</p>
+<section id="дасгалууд-4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-4">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.5.1.</strong> <span class="math inline">\(f : \mathbf{R}^2 \to \mathbf{R}\)</span> нь <span class="math inline">\((x,y) \ne (0,0)\)</span> үед <span class="math inline">\(f(x,y) := \frac{xy^3}{x^2+y^2}\)</span>, <span class="math inline">\(f(0,0) := 0\)</span> гэж тодорхойлогдсон функц байг. <span class="math inline">\(f\)</span> нь тасралтгүй ялгагдах ба <span class="math inline">\(\frac{\partial}{\partial y}\frac{\partial f}{\partial x}\)</span>, <span class="math inline">\(\frac{\partial}{\partial x}\frac{\partial f}{\partial y}\)</span> хоёр дахь уламжлалууд оршин байх боловч <span class="math inline">\((0,0)\)</span> дээр хоорондоо тэнцүү биш гэдгийг харуул. Энэ нь Клерогийн теоремтой яагаад зөрчилдөхгүй байгааг тайлбарла.</li>
+</ul>
+</section>
+</section>
+<section id="агшилтын-буулгалтын-теорем" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="агшилтын-буулгалтын-теорем"><span class="header-section-number">7.6</span> Агшилтын буулгалтын теорем</h2>
+<p>Дараагийн сэдэв болох урвуу функцийн теорем руу шилжихийн өмнө бид бүрэн метрик огторгуйн онолоос нэг хэрэгтэй баримт болох <strong>агшилтын буулгалтын теорем</strong>-ыг боловсруулах хэрэгтэй.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.6.1 (Агшилт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\(f : X \to X\)</span> нь буулгалт байг. Хэрэв бүх <span class="math inline">\(x,y \in X\)</span>-ийн хувьд <span class="math inline">\(d(f(x),f(y)) \le d(x,y)\)</span> бол бид <span class="math inline">\(f\)</span>-ийг <strong>агшилт</strong> гэнэ. Хэрэв бүх <span class="math inline">\(x,y \in X\)</span>-ийн хувьд <span class="math inline">\(d(f(x),f(y)) \le cd(x,y)\)</span> байх <span class="math inline">\(0 &lt; c &lt; 1\)</span> тогтмол оршин байвал <span class="math inline">\(f\)</span>-ийг <strong>хатуу агшилт</strong> гэнэ; <span class="math inline">\(c\)</span>-г <span class="math inline">\(f\)</span>-ийн <strong>агшилтын коэффициент</strong> гэдэг.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.6.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := x+1\)</span> гэж тодорхойлогдсон буулгалт нь агшилт боловч хатуу агшилт биш. <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := x/2\)</span> гэж тодорхойлогдсон буулгалт нь хатуу агшилт. <span class="math inline">\(f : [0,1] \to [0,1]\)</span> нь <span class="math inline">\(f(x) := x-x^2\)</span> гэж тодорхойлогдсон буулгалт нь агшилт боловч хатуу агшилт биш. (Эдгээр мэдэгдлийн үндэслэлийг Дасгал 6.6.5-аас үзнэ үү.)</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 6.6.3 (Тогтмол цэг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : X \to X\)</span> нь буулгалт, <span class="math inline">\(x \in X\)</span> байг. Хэрэв <span class="math inline">\(f(x) = x\)</span> бол бид <span class="math inline">\(x\)</span>-ийг <span class="math inline">\(f\)</span>-ийн <strong>тогтмол цэг</strong> гэнэ.</p>
+</div>
+</div>
+<p>Агшилт заавал тогтмол цэгтэй байх албагүй; жишээлбэл <span class="math inline">\(f(x) = x+1\)</span> буулгалт тийм биш. Гэхдээ <strong>хатуу</strong> агшилт нь ядаж <span class="math inline">\(X\)</span> бүрэн үед үргэлж тогтмол цэгтэй байдаг:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.6.4 (Агшилтын буулгалтын теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((X,d)\)</span> нь метрик огторгуй, <span class="math inline">\(f : X \to X\)</span> нь хатуу агшилт байг. Тэгвэл <span class="math inline">\(f\)</span> нь хамгийн ихдээ нэг тогтмол цэгтэй байна. Цаашилбал, хэрэв <span class="math inline">\(X\)</span> хоосон бус ба бүрэн гэж үзвэл <span class="math inline">\(f\)</span> нь яг нэг тогтмол цэгтэй байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.6.7-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.6.5.</strong> Агшилтын буулгалтын теорем нь <strong>тогтмол цэгийн теорем</strong>-ын нэг жишээ юм; ийм теорем тодорхой нөхцөлд буулгалт тогтмол цэгтэй байхыг баталгаажуулдаг. Өөр хэд хэдэн хэрэгтэй тогтмол цэгийн теорем байдаг. Нэлээд сонирхолтой нэг нь <strong>үсэрхийлсэн бөмбөгний теорем</strong> бөгөөд энэ нь (бусад зүйлсийн дотор) <span class="math inline">\(S^2 := \{(x,y,z) \in \mathbf{R}^3 : x^2+y^2+z^2 = 1\}\)</span> бөмбөрцгөөс өөртөө чиглэсэн дурын тасралтгүй <span class="math inline">\(f : S^2 \to S^2\)</span> буулгалт нь тогтмол цэг эсвэл эсрэг тогтмол цэг (<span class="math inline">\(f(x) = -x\)</span> байх <span class="math inline">\(x \in S^2\)</span> цэг) агуулж байх ёстой гэж баталдаг. Энэ теоремын баталгааг топологийн дурын сурах бичгээс олж болно; энэ нь энэ номын хүрээнээс гадуур.</p>
+</blockquote>
+<p>Бид агшилтын буулгалтын теоремын урвуу функцийн теоремд хэрэглэхэд чухал нэг үр дагаврыг өгнө. Үндсэндээ энэ нь бөмбөлөг дээрх, ижилтгэл буулгалтын “жижиг” хямдруулалт болох дурын <span class="math inline">\(f\)</span> буулгалт нь нэгээс нэг байх ба бөмбөлөг дотор ямар ч дотоод нүх үүсгэж чадахгүй гэж хэлдэг.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.6.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(B(0,r)\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span> дахь эх цэгт төвтэй бөмбөлөг, <span class="math inline">\(g : B(0,r) \to \mathbf{R}^n\)</span> нь <span class="math inline">\(g(0) = 0\)</span> байх буулгалт бөгөөд бүх <span class="math inline">\(x,y \in B(0,r)\)</span>-ийн хувьд <span class="math display">\[\|g(x)-g(y)\| \le \frac{1}{2}\|x-y\|\]</span> байг (энд <span class="math inline">\(\|x\|\)</span> нь <span class="math inline">\(x\)</span>-ийн <span class="math inline">\(\mathbf{R}^n\)</span> дахь урт). Тэгвэл <span class="math inline">\(f : B(0,r) \to \mathbf{R}^n\)</span> нь <span class="math inline">\(f(x) := x+g(x)\)</span> гэж тодорхойлогдсон функц нь нэгээс нэг байх ба цаашилбал энэ буулгалтын <span class="math inline">\(f(B(0,r))\)</span> дүрс нь <span class="math inline">\(B(0,r/2)\)</span> бөмбөлөгийг агуулна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд <span class="math inline">\(f\)</span> нь нэгээс нэг гэдгийг харуулъя. Зөрчилд хүргэхийн тулд <span class="math inline">\(f(x) = f(y)\)</span> байх <span class="math inline">\(x,y \in B(0,r)\)</span> хоёр ялгаатай цэг байна гэж үзье. Тэгвэл <span class="math inline">\(x+g(x) = y+g(y)\)</span>, улмаар <span class="math display">\[\|g(x)-g(y)\| = \|x-y\|.\]</span> Энэ нь <span class="math inline">\(\|g(x)-g(y)\| \le \frac{1}{2}\|x-y\|\)</span> гэсэн таамаглалтай зөвхөн <span class="math inline">\(\|x-y\| = 0\)</span>, ө.х. <span class="math inline">\(x = y\)</span> үед л нийцэж чадна; энэ нь зөрчил. Иймд <span class="math inline">\(f\)</span> нэгээс нэг.</p>
+<p>Одоо <span class="math inline">\(f(B(0,r))\)</span> нь <span class="math inline">\(B(0,r/2)\)</span>-ыг агуулж байгааг харуулъя. <span class="math inline">\(y\)</span> нь <span class="math inline">\(B(0,r/2)\)</span> дахь дурын цэг байг; бидний зорилго <span class="math inline">\(f(x) = y\)</span>, ө.х. <span class="math inline">\(x = y-g(x)\)</span> байх <span class="math inline">\(x \in B(0,r)\)</span> цэг олох юм. Иймд бодлого нь <span class="math inline">\(x \mapsto y-g(x)\)</span> буулгалтын тогтмол цэгийг олох болов.</p>
+<p><span class="math inline">\(F : B(0,r) \to B(0,r)\)</span> нь <span class="math inline">\(F(x) := y-g(x)\)</span> гэж тодорхойлогдсон функц байг. Хэрэв <span class="math inline">\(x \in B(0,r)\)</span> бол <span class="math display">\[\|F(x)\| \le \|y\|+\|g(x)\| \le \frac{r}{2}+\|g(x)-g(0)\| \le \frac{r}{2}+\frac{1}{2}\|x-0\| &lt; \frac{r}{2}+\frac{r}{2} = r,\]</span> тул <span class="math inline">\(F\)</span> нь үнэхээр <span class="math inline">\(B(0,r)\)</span>-ийг өөртөө буулгана. Ижил үндэслэлээр хангалттай бага <span class="math inline">\(\varepsilon &gt; 0\)</span>-ийн хувьд <span class="math inline">\(F\)</span> нь <span class="math inline">\(\overline{B(0,r-\varepsilon)}\)</span> битүү бөмбөлөгийг өөртөө буулгана. Мөн дурын <span class="math inline">\(x,x' \in B(0,r)\)</span>-ийн хувьд <span class="math display">\[\|F(x)-F(x')\| = \|g(x')-g(x)\| \le \frac{1}{2}\|x'-x\|\]</span> байх тул <span class="math inline">\(F\)</span> нь <span class="math inline">\(B(0,r)\)</span> дээр, улмаар бүрэн огторгуй <span class="math inline">\(\overline{B(0,r-\varepsilon)}\)</span> дээр хатуу агшилт. Агшилтын буулгалтын теоремоор <span class="math inline">\(F\)</span> нь тогтмол цэгтэй, ө.х. <span class="math inline">\(x = y-g(x)\)</span> байх <span class="math inline">\(x\)</span> оршин байна. Гэхдээ энэ нь <span class="math inline">\(f(x) = y\)</span> гэсэн үг; энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-5">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.6.1.</strong> <span class="math inline">\(f : [a,b] \to [a,b]\)</span> нь нэг хувьсагчийн ялгагдах функц бөгөөд бүх <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(|f'(x)| \le 1\)</span> байг. <span class="math inline">\(f\)</span> нь агшилт гэдгийг батал. (Зөвлөмж: дундаж утгын теорем, Мөрдөлгөө 10.2.9-ийг ашигла.) Хэрэв нэмээд бүх <span class="math inline">\(x \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(|f'(x)| &lt; 1\)</span> ба <span class="math inline">\(f'\)</span> тасралтгүй бол <span class="math inline">\(f\)</span> нь хатуу агшилт гэдгийг харуул.</li>
+<li><strong>Дасгал 6.6.2.</strong> Хэрэв <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> нь ялгагдах ба агшилт бол <span class="math inline">\(|f'(x)| \le 1\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 6.6.3.</strong> <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> нь тасралтгүй ялгагдах, ялгаатай бүх <span class="math inline">\(x,y \in [a,b]\)</span>-ийн хувьд <span class="math inline">\(|f(x)-f(y)| &lt; |x-y|\)</span> байх боловч ямар нэг <span class="math inline">\(x \in [a,b]\)</span> дээр <span class="math inline">\(|f'(x)| = 1\)</span> байх функцийн жишээ өг.</li>
+<li><strong>Дасгал 6.6.4.</strong> <span class="math inline">\([a,b]\)</span> завсар дээр хатуу агшилт боловч ядаж нэг <span class="math inline">\(x \in [a,b]\)</span> цэг дээр ялгагдахгүй <span class="math inline">\(f : [a,b] \to \mathbf{R}\)</span> функцийн жишээ өг.</li>
+<li><strong>Дасгал 6.6.5.</strong> Жишээ 6.6.2 дахь мэдэгдлүүдийг шалга.</li>
+<li><strong>Дасгал 6.6.6.</strong> Метрик огторгуй <span class="math inline">\(X\)</span> дээрх агшилт бүр заавал тасралтгүй гэдгийг харуул.</li>
+<li><strong>Дасгал 6.6.7.</strong> Теорем 6.6.4-ийг батал. (Зөвлөмж: хамгийн ихдээ нэг тогтмол цэг байхыг зөрчлөөр бат. Ядаж нэг тогтмол цэг байхыг батлахын тулд дурын <span class="math inline">\(x_0 \in X\)</span>-ийг сонгоод <span class="math inline">\(x_1 = f(x_0)\)</span>, <span class="math inline">\(x_2 = f(x_1)\)</span>, <span class="math inline">\(x_3 = f(x_2)\)</span>, гэх мэтээр рекурсивтодорхойл. <span class="math inline">\(d(x_{n+1},x_n) \le c^nd(x_1,x_0)\)</span> гэдгийг индукцаар баталж, геометр цувааны томьёо (Лемма 7.3.3)-оор <span class="math inline">\((x_n)_{n=0}^\infty\)</span> дараалал Коши дараалал гэж дүгнэ. Дараа нь энэ дарааллын хязгаар тогтмол цэг гэдгийг батал.)</li>
+<li><strong>Дасгал 6.6.8.</strong> <span class="math inline">\((X,d)\)</span> нь бүрэн метрик огторгуй, <span class="math inline">\(f : X \to X\)</span> ба <span class="math inline">\(g : X \to X\)</span> нь тус тусдаа <span class="math inline">\(c\)</span> ба <span class="math inline">\(c'\)</span> агшилтын коэффициент бүхий хоёр хатуу агшилт байг. Теорем 6.6.4-өөс <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span>, <span class="math inline">\(g\)</span> нь <span class="math inline">\(y_0\)</span> тогтмол цэгтэй гэдгийг мэднэ. Бүх <span class="math inline">\(x \in X\)</span>-ийн хувьд <span class="math inline">\(d(f(x),g(x)) \le \varepsilon\)</span> байх <span class="math inline">\(\varepsilon &gt; 0\)</span> оршин байна гэж үзье (ө.х. <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> нь жигд метрикээр бие биенээсээ <span class="math inline">\(\varepsilon\)</span>-ийн дотор байна). <span class="math inline">\(d(x_0,y_0) \le \varepsilon/(1-\min(c,c'))\)</span> гэдгийг харуул. Иймд ойрхон агшилтууд ойрхон тогтмол цэгтэй байна.</li>
+</ul>
+</section>
+</section>
+<section id="олон-хувьсагчийн-тооцоолол-дахь-урвуу-функцийн-теорем" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="олон-хувьсагчийн-тооцоолол-дахь-урвуу-функцийн-теорем"><span class="header-section-number">7.7</span> Олон хувьсагчийн тооцоолол дахь урвуу функцийн теорем</h2>
+<p>Бид нэг хувьсагчийн тооцоолол дахь урвуу функцийн теоремыг (Теорем 10.4.2) эргэн санана; энэ нь хэрэв <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> функц урвуулагдах, ялгагдах ба <span class="math inline">\(f'(x_0)\)</span> тэгээс ялгаатай бол <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(f(x_0)\)</span> дээр ялгагдах ба <span class="math display">\[(f^{-1})'(f(x_0)) = \frac{1}{f'(x_0)}\]</span> гэж баталдаг.</p>
+<p>Үнэндээ <span class="math inline">\(f'\)</span> урвуулагдахгүй байсан ч, <span class="math inline">\(f\)</span> нь <strong>тасралтгүй ялгагдах</strong> гэдгийг мэдэж байвал ямар нэг зүйл хэлж болно. Хэрэв <span class="math inline">\(f'(x_0)\)</span> тэгээс ялгаатай бол <span class="math inline">\(f'(x_0)\)</span> нь хатуу эерэг эсвэл хатуу сөрөг байх ёстой; <span class="math inline">\(f'\)</span> тасралтгүй гэж үзэж байгаа тул энэ нь <span class="math inline">\(x_0\)</span>-ийн ойролцоо <span class="math inline">\(f'(x)\)</span> хатуу эерэг эсвэл хатуу сөрөг байхыг илэрхийлнэ. Ялангуяа <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span>-ийн ойролцоо хатуу өсөх эсвэл хатуу буурах ёстой. Аль ч тохиолдолд <span class="math inline">\(f\)</span>-ийн муж ба кодоменыг <span class="math inline">\(x_0\)</span> ба <span class="math inline">\(f(x_0)\)</span>-д хангалттай ойрхон хязгаарлавал <span class="math inline">\(f\)</span> урвуулагдах болно. (Үүний техникийн нэр томьёо нь <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span>-ийн ойролцоо <strong>локал урвуулагдах</strong> гэдэг.)</p>
+<p><span class="math inline">\(f\)</span> нь тасралтгүй ялгагдах байх шаардлага чухал; Дасгал 6.7.1-ийг үзнэ үү.</p>
+<p>Ижил төстэй теорем нь нэг Евклидийн огторгуйгаас мөн тэр огторгуй руу чиглэсэн <span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}^n\)</span> функцүүдийн хувьд ч үнэн болох нь харагдаж байна. Гэхдээ <span class="math inline">\(f'(x_0)\)</span> тэгээс ялгаатай байх нөхцлийг бага зэрэг өөр нөхцлөөр, ө.х. <span class="math inline">\(f'(x_0)\)</span> нь <strong>урвуулагдах</strong> байх нөхцлөөр солих ёстой. Эхлээд шугаман хувиргалтын урвуу нь ч мөн шугаман гэдгийг тэмдэглэе:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 6.7.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(T : \mathbf{R}^n \to \mathbf{R}^n\)</span> нь урвуулагдах шугаман хувиргалт байг. Тэгвэл урвуу <span class="math inline">\(T^{-1} : \mathbf{R}^n \to \mathbf{R}^n\)</span> хувиргалт ч мөн шугаман.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 6.7.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид олон хувьсагчийн дифференциал тооцооллын хамгийн чухал теоремуудын нэг гэж хэлж болох чухал ба хэрэгтэй теоремыг баталж чадна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.7.2 (Урвуу функцийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн нээлттэй дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}^n\)</span> нь <span class="math inline">\(E\)</span> дээр тасралтгүй ялгагдах функц байг. <span class="math inline">\(x_0 \in E\)</span> нь <span class="math inline">\(f'(x_0) : \mathbf{R}^n \to \mathbf{R}^n\)</span> шугаман хувиргалт урвуулагдах байх цэг гэж үзье. Тэгвэл <span class="math inline">\(x_0\)</span>-ийг агуулах <span class="math inline">\(E\)</span> дэх нээлттэй <span class="math inline">\(U\)</span> олонлог, <span class="math inline">\(f(x_0)\)</span>-ийг агуулах <span class="math inline">\(\mathbf{R}^n\)</span> дэх нээлттэй <span class="math inline">\(V\)</span> олонлог оршин байх ба <span class="math inline">\(f\)</span> нь <span class="math inline">\(U\)</span>-ээс <span class="math inline">\(V\)</span> руу биекци болно. Ялангуяа <span class="math inline">\(f^{-1} : V \to U\)</span> урвуу буулгалт оршин байна. Цаашилбал, энэ урвуу буулгалт <span class="math inline">\(f(x_0)\)</span> дээр ялгагдах ба <span class="math display">\[(f^{-1})'(f(x_0)) = (f'(x_0))^{-1}.\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Эхлээд <span class="math inline">\(f^{-1}\)</span> урвуу буулгалт ялгагдах нь мэдэгдсэн бол <span class="math inline">\((f^{-1})'(f(x_0)) = (f'(x_0))^{-1}\)</span> томьёо автоматаар гарна. Энэ нь <span class="math inline">\(U\)</span> дээр <span class="math display">\[I = f^{-1} \circ f\]</span> ижилтгэлээс эхэлж (<span class="math inline">\(I : \mathbf{R}^n \to \mathbf{R}^n\)</span> нь <span class="math inline">\(Ix := x\)</span> ижилтгэл буулгалт), хоёр талыг гинжин дүрмээр <span class="math inline">\(x_0\)</span> дээр ялгаж <span class="math display">\[I'(x_0) = (f^{-1})'(f(x_0))f'(x_0)\]</span> гэж авахаас гарна. <span class="math inline">\(I'(x_0) = I\)</span> тул <span class="math inline">\((f^{-1})'(f(x_0)) = (f'(x_0))^{-1}\)</span> болно; энэ нь хүссэн үр дүн.</p>
+<p>Хэрэв <span class="math inline">\(f'(x_0)\)</span> урвуулагдахгүй бол <span class="math inline">\(f^{-1}\)</span> урвуу буулгалт оршин байх ба <span class="math inline">\(f(x_0)\)</span> дээр ялгагдах ямар ч арга байхгүй гэдгийг энэ үндэслэл харуулж байгааг тэмдэглэе.</p>
+<p>Дараа нь <span class="math inline">\(f(x_0) = 0\)</span> гэсэн нэмэлт таамаглалын дор теоремыг батлахад хангалттайг ажиглая. Ерөнхий тохиолдол нь <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(\tilde{f}(x) := f(x)-f(x_0)\)</span> шинэ функцээр сольж, тусгай тохиолдлыг <span class="math inline">\(\tilde{f}\)</span>-д хэрэглэснээр гарна (<span class="math inline">\(V\)</span> нь <span class="math inline">\(f(x_0)\)</span>-оор шилжих ёстойг анхаар). <span class="math inline">\(f^{-1}(y) = \tilde{f}^{-1}(y-f(x_0))\)</span> гэдгийг анхаар (яагаад?). Одооноос бид <span class="math inline">\(f(x_0) = 0\)</span> гэж үзнэ.</p>
+<p>Үүнтэй адилаар <span class="math inline">\(x_0 = 0\)</span> гэж үзэж болно. Ерөнхий тохиолдол нь <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(\tilde{f}(x) := f(x+x_0)\)</span> шинэ функцээр сольж, тусгай тохиолдлыг <span class="math inline">\(\tilde{f}\)</span>-д хэрэглэснээр гарна (<span class="math inline">\(E\)</span> ба <span class="math inline">\(U\)</span> нь <span class="math inline">\(x_0\)</span>-оор шилжих ёстой). <span class="math inline">\(f^{-1}(y) = \tilde{f}^{-1}(y)+x_0\)</span> гэдгийг анхаар (яагаад?). Одооноос бид <span class="math inline">\(x_0 = 0\)</span> гэж үзнэ. Иймд одоо <span class="math inline">\(f(0) = 0\)</span> ба <span class="math inline">\(f'(0)\)</span> урвуулагдах байна.</p>
+<p>Эцэст нь <span class="math inline">\(f'(0) = I\)</span> гэж үзэж болно; энд <span class="math inline">\(I : \mathbf{R}^n \to \mathbf{R}^n\)</span> нь <span class="math inline">\(Ix = x\)</span> ижилтгэл хувиргалт. Ерөнхий тохиолдол нь <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(\tilde{f}(x) := f'(0)^{-1}f(x)\)</span> гэж тодорхойлогдсон <span class="math inline">\(\tilde{f} : E \to \mathbf{R}^n\)</span> шинэ функцээр сольж, тусгай тохиолдлыг энэ тохиолдолд хэрэглэснээр гарна. Лемм 6.7.1-ээс <span class="math inline">\(f'(0)^{-1}\)</span> нь шугаман хувиргалт гэдгийг анхаар. Ялангуяа <span class="math inline">\(\tilde{f}(0) = 0\)</span> ба <span class="math display">\[\tilde{f}'(0) = f'(0)^{-1}f'(0) = I,\]</span> тул урвуу функцийн теоремын тусгай тохиолдлоор 0-ийг агуулах нээлттэй <span class="math inline">\(U'\)</span> олонлог, 0-ийг агуулах нээлттэй <span class="math inline">\(V'\)</span> олонлог оршин байх ба <span class="math inline">\(\tilde{f}\)</span> нь <span class="math inline">\(U'\)</span>-ээс <span class="math inline">\(V'\)</span> руу биекци болж, <span class="math inline">\(\tilde{f}^{-1} : V' \to U'\)</span> нь 0 дээр <span class="math inline">\(I\)</span> уламжлалтай ялгагдана. Гэхдээ <span class="math inline">\(f(x) = f'(0)\tilde{f}(x)\)</span> тул <span class="math inline">\(f\)</span> нь <span class="math inline">\(U'\)</span>-ээс <span class="math inline">\(f'(0)(V')\)</span> руу биекци (<span class="math inline">\(f'(0)\)</span> ч мөн биекци гэдгийг анхаар). <span class="math inline">\(f'(0)\)</span> ба түүний урвуу нь тасралтгүй тул <span class="math inline">\(f'(0)(V')\)</span> нь нээлттэй бөгөөд 0-ийг агуулна. Одоо <span class="math inline">\(f^{-1} : f'(0)(V') \to U'\)</span> урвуу функцийг авч үзье. <span class="math inline">\(f(x) = f'(0)\tilde{f}(x)\)</span> тул бүх <span class="math inline">\(y \in f'(0)(V')\)</span>-ийн хувьд <span class="math inline">\(f^{-1}(y) = \tilde{f}^{-1}(f'(0)^{-1}y)\)</span> гэдгийг харна (яагаад? <span class="math inline">\(\tilde{f}\)</span> нь <span class="math inline">\(U'\)</span>-ээс <span class="math inline">\(V'\)</span> руу биекци гэдгийг ашигла). Ялангуяа <span class="math inline">\(f^{-1}\)</span> нь 0 дээр ялгагдахыг харна.</p>
+<p>Иймд одоо бид зөвхөн <span class="math inline">\(x_0 = 0\)</span>, <span class="math inline">\(f(x_0) = 0\)</span>, <span class="math inline">\(f'(0) = I\)</span> байх тусгай тохиолдолд урвуу функцийн теоремыг батлахад л хангалттай. <span class="math inline">\(g : E \to \mathbf{R}^n\)</span> нь <span class="math inline">\(g(x) := f(x)-x\)</span> функц байг. Тэгвэл <span class="math inline">\(g(0) = 0\)</span> ба <span class="math inline">\(g'(0) = 0\)</span>. Ялангуяа <span class="math display">\[\frac{\partial g}{\partial x_j}(0) = 0\]</span> (<span class="math inline">\(j = 1,\ldots,n\)</span>). <span class="math inline">\(g\)</span> нь тасралтгүй ялгагдах тул <span class="math inline">\(E\)</span> дотор, бүх <span class="math inline">\(x \in B(0,r)\)</span>-ийн хувьд <span class="math display">\[\left\|\frac{\partial g}{\partial x_j}(x)\right\| \le \frac{1}{2n^2}\]</span> байх <span class="math inline">\(B(0,r)\)</span> бөмбөлөг оршин байна. (<span class="math inline">\(\frac{1}{2n^2}\)</span>-д онцгой зүйл байхгүй; бидэнд зүгээр л нэг жижиг тоо хэрэгтэй.) Ялангуяа дурын <span class="math inline">\(x \in B(0,r)\)</span> ба <span class="math inline">\(v = (v_1,\ldots,v_n)\)</span>-ийн хувьд <span class="math display">\[
+\begin{aligned}
+\|D_vg(x)\| &amp;= \left\|\sum_{j=1}^{n} v_j\frac{\partial g}{\partial x_j}(x)\right\| \\
+&amp;\le \sum_{j=1}^{n}|v_j|\left\|\frac{\partial g}{\partial x_j}(x)\right\| \\
+&amp;\le \sum_{j=1}^{n}\|v\|\frac{1}{2n^2} \le \frac{1}{2n}\|v\|.
+\end{aligned}
+\]</span> Гэхдээ одоо дурын <span class="math inline">\(x,y \in B(0,r)\)</span>-ийн хувьд интегралын үндсэн теоремоор <span class="math display">\[
+\begin{aligned}
+g(y)-g(x) &amp;= \int_0^1\frac{d}{dt}g(x+t(y-x))\,dt \\
+&amp;= \int_0^1 D_{y-x}g(x+t(y-x))\,dt,
+\end{aligned}
+\]</span> энд вектор утгатай функцийн интеграл нь бүрэлдэхүүн хэсэг бүрийг тус тусад нь интегралчилж тодорхойлогдоно. Өмнөх тэмдэглэлээр <span class="math inline">\(D_{y-x}g(x+t(y-x))\)</span> векторуудын урт хамгийн ихдээ <span class="math inline">\(\frac{1}{2n}\|y-x\|\)</span>. Иймд эдгээр векторуудын бүрэлдэхүүн хэсэг бүрийн урт хамгийн ихдээ <span class="math inline">\(\frac{1}{2n}\|y-x\|\)</span>. Иймд <span class="math inline">\(g(y)-g(x)\)</span>-ийн бүрэлдэхүүн хэсэг бүрийн урт хамгийн ихдээ <span class="math inline">\(\frac{1}{2n}\|y-x\|\)</span>, улмаар <span class="math inline">\(g(y)-g(x)\)</span> өөрөө хамгийн ихдээ <span class="math inline">\(\frac{1}{2}\|y-x\|\)</span> (үнэндээ үүнээс хамаагүй бага байх болно, гэхдээ энэ хязгаар бидний зорилгод хангалттай). Өөрөөр хэлбэл <span class="math inline">\(g\)</span> нь агшилт. Лемм 6.6.6-аар <span class="math inline">\(f = g+I\)</span> буулгалт <span class="math inline">\(B(0,r)\)</span> дээр нэгээс нэг байх ба <span class="math inline">\(f(B(0,r))\)</span> дүрс нь <span class="math inline">\(B(0,r/2)\)</span>-ыг агуулна. Ялангуяа <span class="math inline">\(B(0,r/2)\)</span> дээр тодорхойлогдсон <span class="math inline">\(f^{-1} : B(0,r/2) \to B(0,r)\)</span> урвуу буулгалт оршин байна.</p>
+<p><span class="math inline">\(y = 0\)</span> үед агшилтын хязгаарыг хэрэглэвэл ялангуяа бүх <span class="math inline">\(x \in B(0,r)\)</span>-ийн хувьд <span class="math display">\[\|g(x)\| \le \frac{1}{2}\|x\|\]</span> байх ба улмаар гурвалжны тэнцэтгэлгүй байдлаар бүх <span class="math inline">\(x \in B(0,r)\)</span>-ийн хувьд <span class="math display">\[\frac{1}{2}\|x\| \le \|f(x)\| \le \frac{3}{2}\|x\|\]</span> болно.</p>
+<p>Одоо <span class="math inline">\(V := B(0,r/2)\)</span>, <span class="math inline">\(U := f^{-1}(V) \cap B(0,r)\)</span> гэж үзье. Тэгвэл бүтээцээр <span class="math inline">\(f\)</span> нь <span class="math inline">\(U\)</span>-ээс <span class="math inline">\(V\)</span> руу биекци. <span class="math inline">\(V\)</span> нээлттэй нь тодорхой, <span class="math inline">\(U\)</span> ч мөн нээлттэй, учир нь <span class="math inline">\(f\)</span> тасралтгүй. (<span class="math inline">\(B(0,r)\)</span>-ийн хувьд нээлттэй олонлог нь <span class="math inline">\(\mathbf{R}^n\)</span>-д ч мөн нээлттэй гэдгийг анхаар.) Одоо <span class="math inline">\(f^{-1} : V \to U\)</span> нь 0 дээр <span class="math inline">\(I^{-1} = I\)</span> уламжлалтай ялгагдахыг харуулахыг хүсэж байна. Өөрөөр хэлбэл, <span class="math display">\[\lim_{x\to 0; x\in V\setminus\{0\}}\frac{\|f^{-1}(x)-f^{-1}(0)-I(x-0)\|}{\|x\|} = 0\]</span> гэдгийг харуулахыг хүсэж байна. <span class="math inline">\(f(0) = 0\)</span> тул <span class="math inline">\(f^{-1}(0) = 0\)</span>, дээрх нь <span class="math display">\[\lim_{x\to 0; x\in V\setminus\{0\}}\frac{\|f^{-1}(x)-x\|}{\|x\|} = 0\]</span> гэж хялбарчина.</p>
+<p><span class="math inline">\((x_n)_{n=1}^\infty\)</span> нь <span class="math inline">\(V\setminus\{0\}\)</span> дэх 0 руу нийлэх дурын дараалал байг. Өгүүлбэр 3.1.5(б)-ээр <span class="math display">\[\lim_{n\to\infty}\frac{\|f^{-1}(x_n)-x_n\|}{\|x_n\|} = 0\]</span> гэдгийг харуулахад хангалттай. <span class="math inline">\(y_n := f^{-1}(x_n)\)</span> гэж бичье. Тэгвэл <span class="math inline">\(y_n \in B(0,r)\)</span> ба <span class="math inline">\(x_n = f(y_n)\)</span>. Ялангуяа <span class="math display">\[\frac{1}{2}\|y_n\| \le \|x_n\| \le \frac{3}{2}\|y_n\|\]</span> байх тул <span class="math inline">\(\|x_n\|\)</span> нь 0 руу нийлэхэд <span class="math inline">\(\|y_n\|\)</span> ч мөн 0 руу нийлэх ба тэдгээрийн харьцаа зааглагдсан хэвээр байна. Иймд <span class="math display">\[\lim_{n\to\infty}\frac{\|y_n-f(y_n)\|}{\|y_n\|} = 0\]</span> гэдгийг харуулахад хангалттай. Гэхдээ <span class="math inline">\(y_n\)</span> нь 0 руу нийлэх ба <span class="math inline">\(f\)</span> нь 0 дээр ялгагдах тул <span class="math display">\[\lim_{n\to\infty}\frac{\|f(y_n)-f(0)-f'(0)(y_n-0)\|}{\|y_n\|} = 0\]</span> байна; <span class="math inline">\(f(0) = 0\)</span>, <span class="math inline">\(f'(0) = I\)</span> тул энэ нь хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+<p>Урвуу функцийн теорем нь функц <span class="math inline">\(x_0\)</span> цэг дээр (локал) урвуулагдах эсэхийг шалгах хэрэгтэй шалгуурыг өгдөг — бидэнд зөвхөн түүний <span class="math inline">\(f'(x_0)\)</span> уламжлал урвуулагдах байх шаардлагатай (мөн <span class="math inline">\(f^{-1}\)</span>-ийн <span class="math inline">\(f(x_0)\)</span> дээрх уламжлалыг тооцож болно). Мэдээж энэ нь <span class="math inline">\(f'(x_0)\)</span> шугаман хувиргалт урвуулагдах эсэхийг хэрхэн мэдэх вэ гэсэн асуултыг төрүүлнэ. <span class="math inline">\(f'(x_0) = L_{Df(x_0)}\)</span> гэдгийг эргэн сана; Лемм 6.1.13 ба 6.1.16-аар <span class="math inline">\(f'(x_0)\)</span> шугаман хувиргалт урвуулагдах нь <span class="math inline">\(Df(x_0)\)</span> матриц урвуулагдах байхтай зайлшгүй бөгөөд хүрэлцээтэй. <span class="math inline">\(Df(x_0)\)</span> зэрэг матриц урвуулагдах эсэхийг шалгах олон арга бий; жишээлбэл тодорхойлогч ашиглах, эсвэл Гауссын арилгах аргыг ашиглаж болно. Бид энэ асуудлыг энд авч үзэхгүй, шугаман алгебрын дурын сурах бичиг рүү уншигчийг илгээнэ.</p>
+<p>Хэрэв <span class="math inline">\(f'(x_0)\)</span> оршин байх боловч урвуулагдахгүй бол урвуу функцийн теорем хамаарахгүй. Ийм нөхцөлд <span class="math inline">\(f^{-1}\)</span> оршин байх ба <span class="math inline">\(f(x_0)\)</span> дээр ялгагдах боломжгүй; үүнийг дээрх баталгаанд тэмдэглэсэн. Гэхдээ <span class="math inline">\(f\)</span> урвуулагдах боломжтой хэвээр байж болно. Жишээлбэл, <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) = x^3\)</span> гэж тодорхойлогдсон нэг хувьсагчийн функц <span class="math inline">\(f'(0)\)</span> урвуулагдахгүй байсан ч урвуулагдана.</p>
+<section id="дасгалууд-6" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-6">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.7.1.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(x \ne 0\)</span> үед <span class="math inline">\(f(x) := x+x^2\sin(1/x^4)\)</span>, <span class="math inline">\(f(0) := 0\)</span> гэж тодорхойлогдсон функц байг. <span class="math inline">\(f\)</span> нь ялгагдах ба <span class="math inline">\(f'(0) = 1\)</span> боловч 0-ийг агуулсан ямар ч нээлттэй олонлог дээр өсөхгүй гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(f\)</span>-ийн уламжлал 0-д дур мэдэн ойрхон сөрөг болж чадахыг харуул. <span class="math inline">\(f\)</span>-ийн графикийг зурах нь зөн совинд тань тусалж болно.)</li>
+<li><strong>Дасгал 6.7.2.</strong> Лемм 6.7.1-ийг батал.</li>
+<li><strong>Дасгал 6.7.3.</strong> <span class="math inline">\(f : \mathbf{R}^n \to \mathbf{R}^n\)</span> нь тасралтгүй ялгагдах функц бөгөөд <span class="math inline">\(x \in \mathbf{R}^n\)</span> бүрийн хувьд <span class="math inline">\(f'(x)\)</span> нь урвуулагдах шугаман хувиргалт байг. <span class="math inline">\(V\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span> дэх нээлттэй олонлог байх бүрд <span class="math inline">\(f(V)\)</span> ч мөн нээлттэй гэдгийг харуул. (Зөвлөмж: урвуу функцийн теоремыг ашигла.)</li>
+<li><strong>Дасгал 6.7.4.</strong> Теорем 6.7.2 дахь тэмдэглэгээ ба таамаглалуудыг баримталъя. <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span> нээлттэй олонлогуудыг шаардлагатай бол багасгасны дараа (мөн <span class="math inline">\(x_0\)</span> нь <span class="math inline">\(U\)</span>-д, <span class="math inline">\(f(x_0)\)</span> нь <span class="math inline">\(V\)</span>-д байхыг хадгалж), уламжлалын буулгалт <span class="math inline">\(f'(x)\)</span> нь бүх <span class="math inline">\(x \in U\)</span>-ийн хувьд урвуулагдах ба урвуу <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(V\)</span>-ийн цэг бүр дээр ялгагдах, мөн бүх <span class="math inline">\(x \in U\)</span>-ийн хувьд <span class="math inline">\((f^{-1})'(f(x)) = (f'(x))^{-1}\)</span> гэдгийг харуул. Эцэст нь <span class="math inline">\(f^{-1}\)</span> нь <span class="math inline">\(V\)</span> дээр тасралтгүй ялгагдахыг харуул.</li>
+</ul>
+</section>
+</section>
+<section id="далд-функцийн-теорем" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="далд-функцийн-теорем"><span class="header-section-number">7.8</span> Далд функцийн теорем</h2>
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> функц нь <span class="math display">\[\{(x,f(x)) : x \in \mathbf{R}\}\]</span> <strong>график</strong>-ыг үүсгэдэг бөгөөд энэ нь <span class="math inline">\(\mathbf{R}^2\)</span>-ийн дэд олонлог, ихэвчлэн муруй мэт харагддаг гэдгийг (Дасгал 3.5.10-аас) эргэн сана. Гэхдээ бүх муруй график биш; тэдгээр нь <strong>босоо шулууны шалгуур</strong>-ыг хангах ёстой, ө.х. <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\((x,y)\)</span> муруйд орших яг нэг <span class="math inline">\(y\)</span> байх ёстой. Жишээлбэл, тойрог <span class="math inline">\(\{(x,y) \in \mathbf{R}^2 : x^2+y^2 = 1\}\)</span> нь график биш, гэхдээ хэрэв хүн хагас тойрог <span class="math inline">\(\{(x,y) \in \mathbf{R}^2 : x^2+y^2 = 1, y &gt; 0\}\)</span> зэрэг хэсэгт хязгаарлавал дахин график гарна. Иймд бүхэл тойрог график биш боловч түүний зарим локал хэсгүүд нь график юм. (<span class="math inline">\((1,0)\)</span> ба <span class="math inline">\((-1,0)\)</span>-ийн ойролцоох тойргийн хэсгүүд <span class="math inline">\(x\)</span> хувьсагчийн хувьд график биш, гэхдээ <span class="math inline">\(y\)</span> хувьсагчийн хувьд график.)</p>
+<p>Үүнтэй адилаар дурын <span class="math inline">\(g : \mathbf{R}^n \to \mathbf{R}\)</span> функц нь <span class="math inline">\(\mathbf{R}^{n+1}\)</span> дэх <span class="math inline">\(\{(x,g(x)) : x \in \mathbf{R}^n\}\)</span> графикийг үүсгэдэг бөгөөд энэ нь ерөнхийдөө <span class="math inline">\(\mathbf{R}^{n+1}\)</span> дэх ямар нэг <span class="math inline">\(n\)</span> хэмжээст гадаргуу мэт харагддаг (үүний техникийн нэр томьёо нь <strong>гипергадаргуу</strong>). Эсрэгээрээ, ямар гипергадаргуунууд ямар нэг функцийн график болох, тэр функц тасралтгүй эсвэл ялгагдах эсэхийг асууж болно.</p>
+<p>Хэрэв гипергадаргуу геометрийн хэлбэрээр өгөгдсөн бол график мөн эсэхийг босоо шулууны шалгуураар дахин шалгаж болно. Гэхдээ гипергадаргуу алгебрийн хэлбэрээр өгөгдвөл яах вэ, жишээлбэл <span class="math inline">\(\{(x,y,z) \in \mathbf{R}^3 : xy+yz+zx = -1\}\)</span> гадаргуу? Илүү ерөнхийдөө, <span class="math inline">\(\{x \in \mathbf{R}^n : g(x) = 0\}\)</span> хэлбэрийн гипергадаргуу; энд <span class="math inline">\(g : \mathbf{R}^n \to \mathbf{R}\)</span> нь ямар нэг функц. Энэ тохиолдолд гипергадаргуу график мөн эсэхийг, ядаж локал хэлбэрээр, <strong>далд функцийн теорем</strong>-ын тусламжтайгаар хэлж болно.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 6.8.1 (Далд функцийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}^n\)</span>-ийн нээлттэй дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь тасралтгүй ялгагдах функц, <span class="math inline">\(y = (y_1,\ldots,y_n)\)</span> нь <span class="math inline">\(E\)</span> дэх, <span class="math inline">\(f(y) = 0\)</span> ба <span class="math inline">\(\frac{\partial f}{\partial x_n}(y) \ne 0\)</span> байх цэг байг. Тэгвэл <span class="math inline">\((y_1,\ldots,y_{n-1})\)</span>-ийг агуулах <span class="math inline">\(\mathbf{R}^{n-1}\)</span> дэх нээлттэй <span class="math inline">\(U\)</span> дэд олонлог, <span class="math inline">\(y\)</span>-ийг агуулах <span class="math inline">\(E\)</span> дэх нээлттэй <span class="math inline">\(V\)</span> дэд олонлог, <span class="math inline">\(g(y_1,\ldots,y_{n-1}) = y_n\)</span> байх <span class="math inline">\(g : U \to \mathbf{R}\)</span> функц оршин байх ба <span class="math display">\[
+\begin{aligned}
+&amp;\{(x_1,\ldots,x_n) \in V : f(x_1,\ldots,x_n) = 0\} \\
+&amp;\quad = \{(x_1,\ldots,x_{n-1},g(x_1,\ldots,x_{n-1})) : (x_1,\ldots,x_{n-1}) \in U\}.
+\end{aligned}
+\]</span> Өөрөөр хэлбэл, <span class="math inline">\(\{x \in V : f(x) = 0\}\)</span> олонлог нь <span class="math inline">\(U\)</span> дээрх ямар нэг функцийн график юм. Цаашилбал, <span class="math inline">\(g\)</span> нь <span class="math inline">\((y_1,\ldots,y_{n-1})\)</span> дээр ялгагдах ба бүх <span class="math inline">\(1 \le j \le n-1\)</span>-ийн хувьд <span class="math display">\[\frac{\partial g}{\partial x_j}(y_1,\ldots,y_{n-1}) = -\frac{\partial f}{\partial x_j}(y)\Big/\frac{\partial f}{\partial x_n}(y) \tag{6.1}\]</span> биелнэ.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.8.2.</strong> (6.1) тэгшитгэлийг заримдаа <strong>далд ялгах</strong> аргаар гаргадаг. Үндсэндээ гол санаа нь хэрэв <span class="math display">\[f(x_1,\ldots,x_n) = 0\]</span> гэдгийг мэддэг бол (<span class="math inline">\(\frac{\partial f}{\partial x_n} \ne 0\)</span> байгаа л юм бол) <span class="math inline">\(x_n\)</span> хувьсагч нь бусад <span class="math inline">\(n-1\)</span> хувьсагчаар “далд” тодорхойлогддог, мөн дээрх ижилтгэлийг <span class="math inline">\(x_j\)</span> чиглэлд гинжин дүрмээр ялгаж <span class="math display">\[\frac{\partial f}{\partial x_j}+\frac{\partial f}{\partial x_n}\frac{\partial x_n}{\partial x_j} = 0\]</span> гэж авч болно; энэ нь (6.1)-ийн өөр хувилбар юм (бид <span class="math inline">\(x_n\)</span>-ийг <span class="math inline">\(x_1,\ldots,x_{n-1}\)</span>-ээр тодорхойлдог далд функцийг <span class="math inline">\(g\)</span>-ээр илэрхийлж байна). Иймд далд функцийн теорем нь хамаарлыг шууд томьёогоор бус, хязгаарлалтын тусламжтайгаар далд байдлаар тодорхойлох боломж олгодог.</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Энэ теорем нэлээд аймшигтай харагдаж байгаа боловч үнэндээ урвуу функцийн теоремын нэлээд хурдан үр дагавар юм. <span class="math inline">\(F : E \to \mathbf{R}^n\)</span> нь <span class="math display">\[F(x_1,\ldots,x_n) := (x_1,\ldots,x_{n-1},f(x_1,\ldots,x_n))\]</span> функц байг. Энэ функц тасралтгүй ялгагдах. Мөн <span class="math display">\[F(y) = (y_1,\ldots,y_{n-1},0)\]</span> ба <span class="math display">\[
+DF(y) = \left(\left(\frac{\partial F}{\partial x_1}(y)\right)^T,\ldots,\left(\frac{\partial F}{\partial x_n}(y)\right)^T\right)
+= \begin{pmatrix}
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; \cdots &amp; 0 &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+0 &amp; 0 &amp; \cdots &amp; 1 &amp; 0 \\
+\frac{\partial f}{\partial x_1}(y) &amp; \frac{\partial f}{\partial x_2}(y) &amp; \cdots &amp; \frac{\partial f}{\partial x_{n-1}}(y) &amp; \frac{\partial f}{\partial x_n}(y)
+\end{pmatrix}
+\]</span> гэдгийг анхаар. <span class="math inline">\(\frac{\partial f}{\partial x_n}(y)\)</span> нь таамаглалаар тэгээс ялгаатай тул энэ матриц урвуулагдах; үүнийг тодорхойлогч тооцох, эсвэл мөрийн бууралт ашиглах, эсвэл урвууг шууд тооцох замаар харж болно. Урвуу нь <span class="math display">\[
+DF(y)^{-1} = \begin{pmatrix}
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; \cdots &amp; 0 &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+0 &amp; 0 &amp; \cdots &amp; 1 &amp; 0 \\
+-\frac{\partial f}{\partial x_1}(y)/a &amp; -\frac{\partial f}{\partial x_2}(y)/a &amp; \cdots &amp; -\frac{\partial f}{\partial x_{n-1}}(y)/a &amp; 1/a
+\end{pmatrix},
+\]</span> энд <span class="math inline">\(a = \frac{\partial f}{\partial x_n}(y)\)</span> гэж товчилсон. Иймд урвуу функцийн теорем хамаарах ба <span class="math inline">\(y\)</span>-ийг агуулах <span class="math inline">\(E\)</span> дэх нээлттэй <span class="math inline">\(V\)</span> олонлог, <span class="math inline">\(F(y) = (y_1,\ldots,y_{n-1},0)\)</span>-ийг агуулах <span class="math inline">\(\mathbf{R}^n\)</span> дэх нээлттэй <span class="math inline">\(W\)</span> олонлог оршин байх ба <span class="math inline">\(F\)</span> нь <span class="math inline">\(V\)</span>-ээс <span class="math inline">\(W\)</span> руу биекци болж, <span class="math inline">\(F^{-1}\)</span> нь <span class="math inline">\((y_1,\ldots,y_{n-1},0)\)</span> дээр ялгагдана.</p>
+<p><span class="math inline">\(F^{-1}\)</span>-ийг координатаар <span class="math display">\[F^{-1}(x) = (h_1(x),h_2(x),\ldots,h_n(x))\]</span> гэж бичье; энд <span class="math inline">\(x \in W\)</span>. <span class="math inline">\(F(F^{-1}(x)) = x\)</span> тул бүх <span class="math inline">\(1 \le j \le n-1\)</span> ба <span class="math inline">\(x \in W\)</span>-ийн хувьд <span class="math inline">\(h_j(x_1,\ldots,x_n) = x_j\)</span>, мөн <span class="math display">\[f(x_1,\ldots,x_{n-1},h_n(x_1,\ldots,x_n)) = x_n\]</span> байна. Мөн <span class="math inline">\(F^{-1}\)</span> ялгагдах тул <span class="math inline">\(h_n\)</span> нь <span class="math inline">\((y_1,\ldots,y_{n-1},0)\)</span> дээр ялгагдана.</p>
+<p>Одоо <span class="math inline">\(U := \{(x_1,\ldots,x_{n-1}) \in \mathbf{R}^{n-1} : (x_1,\ldots,x_{n-1},0) \in W\}\)</span> гэж үзье. <span class="math inline">\(U\)</span> нь нээлттэй бөгөөд <span class="math inline">\((y_1,\ldots,y_{n-1})\)</span>-ийг агуулна. Одоо <span class="math inline">\(g : U \to \mathbf{R}\)</span> функцийг <span class="math inline">\(g(x_1,\ldots,x_{n-1}) := h_n(x_1,\ldots,x_{n-1},0)\)</span> гэж тодорхойлъё. Тэгвэл <span class="math inline">\(g\)</span> нь <span class="math inline">\((y_1,\ldots,y_{n-1})\)</span> дээр ялгагдана. Одоо <span class="math display">\[
+\begin{aligned}
+&amp;\{(x_1,\ldots,x_n) \in V : f(x_1,\ldots,x_n) = 0\} \\
+&amp;\quad = \{(x_1,\ldots,x_{n-1},g(x_1,\ldots,x_{n-1})) : (x_1,\ldots,x_{n-1}) \in U\}
+\end{aligned}
+\]</span> гэдгийг баталъя.</p>
+<p>Эхлээд <span class="math inline">\((x_1,\ldots,x_n) \in V\)</span> ба <span class="math inline">\(f(x_1,\ldots,x_n) = 0\)</span> гэж үзье. Тэгвэл <span class="math inline">\(F(x_1,\ldots,x_n) = (x_1,\ldots,x_{n-1},0)\)</span> бөгөөд энэ нь <span class="math inline">\(W\)</span>-д орно. Иймд <span class="math inline">\((x_1,\ldots,x_{n-1})\)</span> нь <span class="math inline">\(U\)</span>-д орно. <span class="math inline">\(F^{-1}\)</span>-ийг хэрэглэвэл <span class="math inline">\((x_1,\ldots,x_n) = F^{-1}(x_1,\ldots,x_{n-1},0)\)</span> болно. Ялангуяа <span class="math inline">\(x_n = h_n(x_1,\ldots,x_{n-1},0)\)</span>, улмаар <span class="math inline">\(x_n = g(x_1,\ldots,x_{n-1})\)</span>. Иймд зүүн гар талын олонлогийн элемент бүр баруун гар талын олонлогт орно. Эсрэг агуулалт нь дээрх бүх алхмыг эсрэг чиглэлд хийснээр гарна; үүнийг уншигчид үлдээв.</p>
+<p>Эцэст нь <span class="math inline">\(g\)</span>-ийн хэсэгчилсэн уламжлалуудын томьёог харуулъя. Өмнөх хэлэлцүүлгээс бүх <span class="math inline">\((x_1,\ldots,x_{n-1}) \in U\)</span>-ийн хувьд <span class="math display">\[f(x_1,\ldots,x_{n-1},g(x_1,\ldots,x_{n-1})) = 0\]</span> байна. <span class="math inline">\(g\)</span> нь <span class="math inline">\((y_1,\ldots,y_{n-1})\)</span> дээр ялгагдах ба <span class="math inline">\(f\)</span> нь <span class="math inline">\((y_1,\ldots,y_{n-1},g(y_1,\ldots,y_{n-1})) = y\)</span> дээр ялгагдах тул бид гинжин дүрмээр <span class="math inline">\(x_j\)</span>-ээр ялгаж <span class="math display">\[\frac{\partial f}{\partial x_j}(y)+\frac{\partial f}{\partial x_n}(y)\frac{\partial g}{\partial x_j}(y_1,\ldots,y_{n-1}) = 0\]</span> гэж авна; мэдэгдэл энгийн алгебраар гарна. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 6.8.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(S := \{(x,y,z) \in \mathbf{R}^3 : xy+yz+zx = -1\}\)</span> гадаргууг авч үзье; үүнийг <span class="math inline">\(\{(x,y,z) \in \mathbf{R}^3 : f(x,y,z) = 0\}\)</span> гэж дахин бичье; энд <span class="math inline">\(f : \mathbf{R}^3 \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x,y,z) := xy+yz+zx+1\)</span> функц. <span class="math inline">\(f\)</span> нь тасралтгүй ялгагдах ба <span class="math inline">\(\frac{\partial f}{\partial z} = y+x\)</span> нь тодорхой. Иймд <span class="math inline">\(S\)</span> дэх <span class="math inline">\(y_0+x_0 \ne 0\)</span> байх дурын <span class="math inline">\((x_0,y_0,z_0)\)</span>-ийн хувьд энэ гадаргууг <span class="math inline">\((x_0,y_0,z_0)\)</span>-ийн ойролцоо <span class="math inline">\(\{(x,y,g(x,y)) : (x,y) \in U\}\)</span> хэлбэрийн график гэж бичиж болно; энд <span class="math inline">\(U\)</span> нь <span class="math inline">\((x_0,y_0)\)</span>-ийг агуулах нээлттэй олонлог, <span class="math inline">\(g\)</span> нь <span class="math inline">\((x_0,y_0)\)</span> дээр ялгагдах функц. Үнэндээ далд ялгах аргаар <span class="math display">\[\frac{\partial g}{\partial x}(x_0,y_0) = -\frac{y_0+z_0}{y_0+x_0}, \quad \frac{\partial g}{\partial y}(x_0,y_0) = -\frac{x_0+z_0}{y_0+x_0}\]</span> гэж гарна.</p>
+</div>
+</div>
+<p>Далд функцийн теоремд хэрэв <span class="math inline">\(\frac{\partial f}{\partial x_n}\)</span> нь зарим цэг дээр тэгтэй тэнцүү бол <span class="math inline">\(\{x \in \mathbf{R}^n : f(x) = 0\}\)</span> олонлогийг тэр цэгийн ойролцоо <span class="math inline">\(x_n\)</span> хувьсагчийг бусад <span class="math inline">\(n-1\)</span> хувьсагчаар илэрхийлсэн график хэлбэрээр бичих боломжгүй байх магадлалтай. Гэхдээ хэрэв өөр хэсэгчилсэн уламжлал <span class="math inline">\(\frac{\partial f}{\partial x_j}\)</span> тэгээс ялгаатай бол далд функцийн теоремын өөр хувилбараар <span class="math inline">\(x_j\)</span> хувьсагчийг бусад <span class="math inline">\(n-1\)</span> хувьсагчаар илэрхийлж болно. Иймд градиент <span class="math inline">\(\nabla f\)</span> бүхэлдээ тэг биш байгаа л юм бол <span class="math inline">\(\{x \in \mathbf{R}^n : f(x) = 0\}\)</span> олонлогийг <strong>зарим</strong> <span class="math inline">\(x_j\)</span> хувьсагчийн, бусад <span class="math inline">\(n-1\)</span> хувьсагчаар илэрхийлсэн график гэж бичиж болно. (Тойрог <span class="math inline">\(\{(x,y) \in \mathbf{R}^2 : x^2+y^2-1 = 0\}\)</span> үүний сайн жишээ; энэ нь <span class="math inline">\(y\)</span>-ийн <span class="math inline">\(x\)</span>-ээр, эсвэл <span class="math inline">\(x\)</span>-ийн <span class="math inline">\(y\)</span>-ээр илэрхийлсэн график биш боловч цэг бүрийн ойролцоо эдгээрийн аль нэг нь болно. Учир нь тойрог дээр <span class="math inline">\(x^2+y^2-1\)</span>-ийн градиент хэзээ ч тэг болдоггүй.) Гэхдээ хэрэв <span class="math inline">\(\nabla f\)</span> нь ямар нэг <span class="math inline">\(x_0\)</span> цэг дээр тэг болж байвал бид <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр <strong>критик цэг</strong>-тэй гэж хэлэх ба тэнд байдал хамаагүй төвөгтэй. Жишээлбэл, <span class="math inline">\(\{(x,y) \in \mathbf{R}^2 : x^2-y^2 = 0\}\)</span> олонлог <span class="math inline">\((0,0)\)</span> дээр критик цэгтэй бөгөөд тэр олонлог ямар ч график мэт харагдахгүй (энэ нь хоёр шулууны нэгдэл).</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 6.8.4.</strong> Цэг бүр дээр тасралтгүй функцүүдийн график мэт харагддаг олонлогууд нэртэй; тэдгээрийг <strong>олон талт</strong> (manifold) гэдэг. Иймд <span class="math inline">\(\{x \in \mathbf{R}^n : f(x) = 0\}\)</span> олонлог нь <span class="math inline">\(f\)</span>-ийн критик цэгүүд агуулаагүй бол олон талт болно. Олон талтын онол нь орчин үеийн геометрт (ялангуяа дифференциал геометр ба алгебрийн геометрт) маш чухал боловч энэ нь аспирантын түвшний сэдэв тул бид энд хэлэлцэхгүй.</p>
+</blockquote>
+<section id="дасгалууд-7" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-7">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 6.8.1.</strong> Теорем 6.8.1 дахь тэмдэглэгээ ба таамаглалуудыг баримталъя. <span class="math inline">\(U\)</span>, <span class="math inline">\(V\)</span> нээлттэй олонлогуудыг шаардлагатай бол багасгасны дараа <span class="math inline">\(g\)</span> функц <span class="math inline">\(U\)</span> бүхэлдээ тасралтгүй ялгагдах ба (6.1) тэгшитгэл <span class="math inline">\(U\)</span>-ийн бүх цэг дээр биелэх болно гэдгийг харуул.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./5.html" class="pagination-link" aria-label="Фурье цуваа">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./7.html" class="pagination-link" aria-label="Лебегийн хэмжээ">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

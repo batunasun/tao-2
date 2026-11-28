@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Зэрэгт цуваа – Анализ II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./5.html" rel="next">
+<link href="./3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d6bd6e489181030889a02c125f20ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./4.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Анализ II</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Оршил ба агуулга</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Метрик огторгуй</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Метрик огторгуй дээрх тасралтгүй функцүүд</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Олон хувьсагчийн дифференциал тооцоолол</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Лебегийн хэмжээ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Лебегийн интегралчлал</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Индекс</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Дэд гарчиг</h2>
+   
+  <ul>
+  <li><a href="#формаль-зэрэгт-цуваа" id="toc-формаль-зэрэгт-цуваа" class="nav-link active" data-scroll-target="#формаль-зэрэгт-цуваа"><span class="header-section-number">5.1</span> Формаль зэрэгт цуваа</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#бодит-аналитик-функцүүд" id="toc-бодит-аналитик-функцүүд" class="nav-link" data-scroll-target="#бодит-аналитик-функцүүд"><span class="header-section-number">5.2</span> Бодит аналитик функцүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#абелийн-теорем" id="toc-абелийн-теорем" class="nav-link" data-scroll-target="#абелийн-теорем"><span class="header-section-number">5.3</span> Абелийн теорем</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#дасгалууд-2">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#зэрэгт-цувааны-үржвэр" id="toc-зэрэгт-цувааны-үржвэр" class="nav-link" data-scroll-target="#зэрэгт-цувааны-үржвэр"><span class="header-section-number">5.4</span> Зэрэгт цувааны үржвэр</a></li>
+  <li><a href="#экспоненциал-ба-логарифм-функцүүд" id="toc-экспоненциал-ба-логарифм-функцүүд" class="nav-link" data-scroll-target="#экспоненциал-ба-логарифм-функцүүд"><span class="header-section-number">5.5</span> Экспоненциал ба логарифм функцүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-3" id="toc-дасгалууд-3" class="nav-link" data-scroll-target="#дасгалууд-3">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#комплекс-тооны-тухай-хазайлт" id="toc-комплекс-тооны-тухай-хазайлт" class="nav-link" data-scroll-target="#комплекс-тооны-тухай-хазайлт"><span class="header-section-number">5.6</span> Комплекс тооны тухай хазайлт</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-4" id="toc-дасгалууд-4" class="nav-link" data-scroll-target="#дасгалууд-4">Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#тригонометрийн-функцүүд" id="toc-тригонометрийн-функцүүд" class="nav-link" data-scroll-target="#тригонометрийн-функцүүд"><span class="header-section-number">5.7</span> Тригонометрийн функцүүд</a>
+  <ul class="collapse">
+  <li><a href="#дасгалууд-5" id="toc-дасгалууд-5" class="nav-link" data-scroll-target="#дасгалууд-5">Дасгалууд</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Зэрэгт цуваа</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="формаль-зэрэгт-цуваа" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="формаль-зэрэгт-цуваа"><span class="header-section-number">5.1</span> Формаль зэрэгт цуваа</h2>
+<p>Одоо бид функцүүдийн цувааны нэг чухал дэд класс болох <strong>зэрэгт цуваа</strong>-ны тухай ярина. Өмнөх бүлгүүдийн адил бид эхлээд формаль зэрэгт цувааны ойлголтыг оруулж, дараагийн хэсгүүдэд цуваа хэзээ утга учиртай функц руу нийлдэг, ийм аргаар гаргаж авсан функцийн тухай юу хэлж болох талд анхаарлаа төвлөрүүлнэ.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.1.1 (Формаль зэрэгт цуваа)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(a\)</span> нь бодит тоо байг. <span class="math inline">\(a\)</span>-д төвтэй <strong>формаль зэрэгт цуваа</strong> гэдэг нь <span class="math display">\[\sum_{n=0}^{\infty} c_n(x-a)^n\]</span> хэлбэрийн дурын цуваа бөгөөд <span class="math inline">\(c_0,c_1,\ldots\)</span> нь бодит тоонуудын дараалал (<span class="math inline">\(x\)</span>-ээс хамаарахгүй); <span class="math inline">\(c_n\)</span>-ийг энэ цувааны <strong><span class="math inline">\(n\)</span>-р коэффициент</strong> гэдэг. Энэ цувааны <span class="math inline">\(c_n(x-a)^n\)</span> гишүүн бүр нь бодит <span class="math inline">\(x\)</span> хувьсагчийн функц гэдгийг анхаар.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 4.1.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_{n=0}^\infty n!(x-2)^n\)</span> цуваа нь 2-т төвтэй формаль зэрэгт цуваа. Харин <span class="math inline">\(\sum_{n=0}^\infty 2^x(x-3)^n\)</span> цуваа нь формаль зэрэгт цуваа биш, учир нь <span class="math inline">\(2^x\)</span> коэффициентүүд <span class="math inline">\(x\)</span>-ээс хамаарна.</p>
+</div>
+</div>
+<p>Бид эдгээр зэрэгт цувааг <strong>формаль</strong> гэж нэрлэж байгаа шалтгаан нь эдгээр цуваа ямар нэг <span class="math inline">\(x\)</span>-ийн хувьд нийлнэ гэж одоохондоо үзэхгүй байгаа юм. Гэхдээ <span class="math inline">\(x = a\)</span> үед эдгээр цуваа автоматаар нийлэх нь баталгаатай (яагаад?). Ерөнхийдөө <span class="math inline">\(x\)</span> нь <span class="math inline">\(a\)</span>-д ойртох тусам энэ цуваа нийлэхэд хялбар байдаг. Үүнийг илүү нарийн болгохын тулд дараах тодорхойлолт хэрэгтэй.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.1.3 (Нийлэлтийн радиус)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> нь формаль зэрэгт цуваа байг. Энэ цувааны <strong>нийлэлтийн радиус</strong> <span class="math inline">\(R\)</span>-ийг <span class="math display">\[R := \frac{1}{\limsup_{n\to\infty}|c_n|^{1/n}}\]</span> хэмжигдэхүүнээр тодорхойлно.</p>
+</div>
+</div>
+<p>энд <span class="math inline">\(\frac{1}{0} = +\infty\)</span> ба <span class="math inline">\(\frac{1}{+\infty} = 0\)</span> гэсэн конвенц баримтална.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.1.4.</strong> <span class="math inline">\(|c_n|^{1/n}\)</span> тоо бүр сөрөг биш тул <span class="math inline">\(\limsup_{n\to\infty}|c_n|^{1/n}\)</span> хязгаар нь <span class="math inline">\(0\)</span>-ээс <span class="math inline">\(+\infty\)</span> хүртэлх дурын утгыг, төгсгөлийг оруулан авч болно. Иймд <span class="math inline">\(R\)</span> ч мөн <span class="math inline">\(0\)</span>-ээс <span class="math inline">\(+\infty\)</span> хүртэлх дурын утгыг авч болно (ялангуяа энэ нь заавал бодит тоо байх албагүй). <span class="math inline">\(|c_n|^{1/n}\)</span> дараалал нийлэхгүй байсан ч нийлэлтийн радиус үргэлж оршин байдаг гэдгийг анхаар, учир нь дурын дарааллын дээд хязгаар үргэлж оршин байдаг (энэ нь <span class="math inline">\(+\infty\)</span> эсвэл <span class="math inline">\(-\infty\)</span> байж болно).</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 4.1.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_{n=0}^\infty n(-2)^n(x-3)^n\)</span> цувааны нийлэлтийн радиус <span class="math display">\[\frac{1}{\limsup_{n\to\infty}|n(-2)^n|^{1/n}} = \frac{1}{\limsup_{n\to\infty}2n^{1/n}} = \frac{1}{2}.\]</span> <span class="math inline">\(\sum_{n=0}^\infty 2^{n^2}(x+2)^n\)</span> цувааны нийлэлтийн радиус <span class="math display">\[\frac{1}{\limsup_{n\to\infty}|2^{n^2}|^{1/n}} = \frac{1}{\limsup_{n\to\infty}2^n} = \frac{1}{+\infty} = 0.\]</span> <span class="math inline">\(\sum_{n=0}^\infty 2^{-n^2}(x+2)^n\)</span> цувааны нийлэлтийн радиус <span class="math display">\[\frac{1}{\limsup_{n\to\infty}|2^{-n^2}|^{1/n}} = \frac{1}{\limsup_{n\to\infty}2^{-n}} = \frac{1}{0} = +\infty.\]</span></p>
+</div>
+</div>
+<p>Нийлэлтийн радиусын ач холбогдол дараах байдалтай.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 4.1.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> нь формаль зэрэгт цуваа, <span class="math inline">\(R\)</span> нь түүний нийлэлтийн радиус байг.</p>
+<ul>
+<li><strong>(а)</strong> (Нийлэлтийн радиусаас гадуур сарнил) Хэрэв <span class="math inline">\(x \in \mathbf{R}\)</span> ба <span class="math inline">\(|x-a| &gt; R\)</span> бол тэр <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> цуваа сарнина.</li>
+<li><strong>(б)</strong> (Нийлэлтийн радиусаас дотор нийлэлт) Хэрэв <span class="math inline">\(x \in \mathbf{R}\)</span> ба <span class="math inline">\(|x-a| &lt; R\)</span> бол тэр <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> цуваа абсолют нийлнэ.</li>
+</ul>
+<p>(в)-(е) хэсгүүдийн хувьд <span class="math inline">\(R &gt; 0\)</span> гэж үзнэ (ө.х. цуваа <span class="math inline">\(x=a\)</span>-аас өөр ядаж нэг цэг дээр нийлнэ). <span class="math inline">\(f : (a-R,a+R) \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := \sum_{n=0}^\infty c_n(x-a)^n\)</span> функц байг; энэ функц (б)-ээр оршин байх нь баталгаатай.</p>
+<ul>
+<li><strong>(в)</strong> (Компакт олонлог дээрх жигд нийлэлт) Дурын <span class="math inline">\(0 &lt; r &lt; R\)</span>-ийн хувьд <span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> цуваа <span class="math inline">\([a-r,a+r]\)</span> компакт завсар дээр <span class="math inline">\(f\)</span> руу жигд нийлнэ. Ялангуяа <span class="math inline">\(f\)</span> нь <span class="math inline">\((a-R,a+R)\)</span> дээр тасралтгүй.</li>
+<li><strong>(г)</strong> (Зэрэгт цувааг ялгах) <span class="math inline">\(f\)</span> нь <span class="math inline">\((a-R,a+R)\)</span> дээр ялгагдах ба дурын <span class="math inline">\(0 &lt; r &lt; R\)</span>-ийн хувьд <span class="math inline">\(\sum_{n=1}^\infty nc_n(x-a)^{n-1}\)</span> цуваа <span class="math inline">\([a-r,a+r]\)</span> завсар дээр <span class="math inline">\(f'\)</span> руу жигд нийлнэ.</li>
+<li><strong>(е)</strong> (Зэрэгт цувааг интегралчлах) <span class="math inline">\((a-R,a+R)\)</span>-д агуулагдах дурын битүү <span class="math inline">\([y,z]\)</span> завсрын хувьд <span class="math display">\[\int_{[y,z]} f = \sum_{n=0}^{\infty} c_n\frac{(z-a)^{n+1}-(y-a)^{n+1}}{n+1}.\]</span></li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.1.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Теорем 4.1.6(а) ба (б) нь нийлэлтийн радиусыг олох өөр нэг аргыг өгдөг: өөрийн дуртай нийлэлтийн шалгуурыг ашиглан зэрэгт цуваа нийлэх <span class="math inline">\(x\)</span>-ийн мужийг ол.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 4.1.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_{n=0}^\infty n(x-1)^n\)</span> зэрэгт цувааг авч үзье. Харьцааны шалгуураар энэ цуваа <span class="math inline">\(|x-1| &lt; 1\)</span> үед нийлэх ба <span class="math inline">\(|x-1| &gt; 1\)</span> үед сарнихыг харуулна (яагаад?). Иймд нийлэлтийн радиусын цорын ганц боломжит утга нь <span class="math inline">\(R = 1\)</span> (<span class="math inline">\(R &lt; 1\)</span> байсан бол Теорем 4.1.6(а)-тай зөрчилдөх байсан; <span class="math inline">\(R &gt; 1\)</span> байсан бол Теорем 4.1.6(б)-тэй зөрчилдөх байсан).</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.1.8.</strong> Теорем 4.1.6 нь <span class="math inline">\(|x-a| = R\)</span> үед, ө.х. <span class="math inline">\(a-R\)</span> ба <span class="math inline">\(a+R\)</span> цэгүүд дээр юу болохыг хэлэхгүй. Үнэндээ эдгээр цэгүүд дээр цуваа нийлэх эсвэл сарних боломжтой; Дасгал 4.1.2-ыг үзнэ үү.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.1.9.</strong> Теорем 4.1.6(б) нь <span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> цуваа <span class="math inline">\((a-R,a+R)\)</span> завсар дээр цэгэн байдлаар нийлнэ гэдгийг баталгаажуулдаг боловч тэр завсар дээр жигд нийлэх албагүй (Дасгал 4.1.2(е)-ийг үзнэ үү). Нөгөө талаас, Теорем 4.1.6(в) нь цуваа аливаа бага завсар <span class="math inline">\([a-r,a+r]\)</span> дээр нийлнэ гэдгийг баталгаажуулна. Ялангуяа <span class="math inline">\((a-R,a+R)\)</span>-ийн битүү дэд завсар бүр дээр жигд нийлэх нь бүхэл <span class="math inline">\((a-R,a+R)\)</span> дээр жигд нийлэхийг баталгаажуулахад хангалтгүй.</p>
+</blockquote>
+<section id="дасгалууд" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 4.1.1.</strong> Теорем 4.1.6-г батал. (Зөвлөмж: (а) ба (б)-ийн хувьд язгуурын шалгуурыг (Теорем 7.5.1) ашигла. (в)-ийн хувьд Вейерштрассын <span class="math inline">\(M\)</span>-шалгуурыг (Теорем 3.5.7) ашигла. (г)-ийн хувьд Теорем 3.7.1-ийг ашигла. (е)-ийн хувьд Мөрдөлгөө 3.6.2-ыг ашигла.)</li>
+<li><strong>Дасгал 4.1.2.</strong> 0-д төвтэй, нийлэлтийн радиус нь 1 байх <span class="math inline">\(\sum_{n=0}^\infty c_nx^n\)</span> формаль зэрэгт цувааны дараах шинж чанартай жишээнүүдийг өг: (а) <span class="math inline">\(x=1\)</span> ба <span class="math inline">\(x=-1\)</span> хоёуланд нь сарнина; (б) <span class="math inline">\(x=1\)</span> үед сарних боловч <span class="math inline">\(x=-1\)</span> үед нийлнэ; (в) <span class="math inline">\(x=1\)</span> үед нийлэх боловч <span class="math inline">\(x=-1\)</span> үед сарнина; (г) <span class="math inline">\(x=1\)</span> ба <span class="math inline">\(x=-1\)</span> хоёуланд нь нийлнэ; (д) <span class="math inline">\((-1,1)\)</span> дээр цэгэн байдлаар нийлэх боловч <span class="math inline">\((-1,1)\)</span> дээр жигд нийлэхгүй.</li>
+</ul>
+</section>
+</section>
+<section id="бодит-аналитик-функцүүд" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="бодит-аналитик-функцүүд"><span class="header-section-number">5.2</span> Бодит аналитик функцүүд</h2>
+<p><span class="math inline">\(f(x)\)</span> функц нь зэрэгт цуваагаар дүрслэгдэх азтай бол түүнд тусгай нэр өгдөг; үүнийг <strong>бодит аналитик функц</strong> гэдэг.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.2.1 (Бодит аналитик функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь функц байг. Хэрэв <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг бол <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(a\)</span> дээр <strong>бодит аналитик</strong> гэнэ, хэрэв ямар нэг <span class="math inline">\(r &gt; 0\)</span>-ийн хувьд <span class="math inline">\((a-r,a+r) \subseteq E\)</span> байх нээлттэй завсар оршин байж, <span class="math inline">\(a\)</span>-д төвтэй, нийлэлтийн радиус нь <span class="math inline">\(r\)</span>-ээс их буюу тэнцүү, <span class="math inline">\((a-r,a+r)\)</span> дээр <span class="math inline">\(f\)</span> руу нийлэх <span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> зэрэгт цуваа оршин байвал. Хэрэв <span class="math inline">\(E\)</span> нээлттэй олонлог бөгөөд <span class="math inline">\(f\)</span> нь <span class="math inline">\(E\)</span>-ийн цэг бүр дээр бодит аналитик бол <span class="math inline">\(f\)</span>-ийг <span class="math inline">\(E\)</span> дээр <strong>бодит аналитик</strong> гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 4.2.2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R}\setminus\{1\} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := 1/(1-x)\)</span> гэж тодорхойлогдсон функц байг. Энэ функц 0 дээр бодит аналитик, учир нь 0-д төвтэй <span class="math inline">\(\sum_{n=0}^\infty x^n\)</span> зэрэгт цуваа <span class="math inline">\((-1,1)\)</span> завсар дээр <span class="math inline">\(1/(1-x) = f(x)\)</span> руу нийлнэ. Энэ функц 2 дээр ч мөн бодит аналитик, учир нь 2-т төвтэй <span class="math inline">\(\sum_{n=0}^\infty (-1)^{n+1}(x-2)^n\)</span> зэрэгт цуваа <span class="math inline">\((1,3)\)</span> завсар дээр <span class="math inline">\(\frac{-1}{1-(x-2)} = \frac{1}{1-x} = f(x)\)</span> руу нийлнэ (яагаад? Лемма 7.3.3-ыг ашигла). Үнэндээ энэ функц <span class="math inline">\(\mathbf{R}\setminus\{1\}\)</span> бүхэлдээ бодит аналитик; Дасгал 4.2.2-ыг үзнэ үү.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.2.3.</strong> Бодит аналитик байх ойлголт нь <strong>комплекс аналитик</strong> байх гэсэн өөр ойлголттой нягт холбоотой боловч энэ нь комплекс анализын сэдэв тул энд хэлэлцэхгүй.</p>
+</blockquote>
+<p>Одоо ямар функцүүд бодит аналитик болохыг хэлэлцье. Теорем 4.1.6(в) ба (г)-ээс харвал хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span> цэг дээр бодит аналитик бол ямар нэг <span class="math inline">\(r &gt; 0\)</span>-ийн хувьд <span class="math inline">\(f\)</span> нь <span class="math inline">\((a-r,a+r)\)</span> дээр тасралтгүй ба ялгагдах болно. Үнэндээ бид илүү их зүйл хэлж чадна:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.2.4 (<span class="math inline">\(k\)</span> удаа ялгагдах байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог бөгөөд түүний элемент бүр <span class="math inline">\(E\)</span>-ийн хязгаарын цэг байг. <span class="math inline">\(f : E \to \mathbf{R}\)</span> функцийг, хэрэв <span class="math inline">\(f\)</span> ялгагдах бол <span class="math inline">\(E\)</span> дээр <strong>нэг удаа ялгагдах</strong> гэнэ (ө.х. ялангуяа <span class="math inline">\(f' : E \to \mathbf{R}\)</span> ч мөн <span class="math inline">\(E\)</span> дээрх функц). Илүү ерөнхийдөө, дурын <span class="math inline">\(k \ge 2\)</span>-ийн хувьд <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь <span class="math inline">\(E\)</span> дээр <strong><span class="math inline">\(k\)</span> удаа ялгагдах</strong> (эсвэл зүгээр л <span class="math inline">\(k\)</span> удаа ялгагдах) гэнэ, хэрэв <span class="math inline">\(f\)</span> ялгагдах ба <span class="math inline">\(f'\)</span> нь <span class="math inline">\(k-1\)</span> удаа ялгагдах бол. Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(k\)</span> удаа ялгагдах бол <span class="math inline">\(f^{(1)} := f'\)</span>, бүх <span class="math inline">\(k \ge 2\)</span>-ийн хувьд <span class="math inline">\(f^{(k)} := (f^{(k-1)})'\)</span> гэсэн рекурсив дүрмээр <span class="math inline">\(k\)</span>-р уламжлал <span class="math inline">\(f^{(k)} : E \to \mathbf{R}\)</span>-ийг тодорхойлно. Мөн <span class="math inline">\(f^{(0)} := f\)</span> гэж тодорхойлно (<span class="math inline">\(f\)</span>-ийг 0 удаа ялгасан), ямар ч функцийг 0 удаа ялгагдах гэж үзнэ (<span class="math inline">\(f^{(0)}\)</span> нь <span class="math inline">\(f\)</span> бүрийн хувьд оршин байх нь тодорхой). Хэрэв <span class="math inline">\(f\)</span> нь <span class="math inline">\(k \ge 0\)</span> бүрийн хувьд <span class="math inline">\(k\)</span> удаа ялгагдах бол <span class="math inline">\(f\)</span>-ийг <strong>хязгааргүй удаа ялгагдах</strong> (эсвэл <strong>гөлгөр</strong>) гэнэ.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 4.2.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f(x) := |x|^3\)</span> функц нь <span class="math inline">\(\mathbf{R}\)</span> дээр хоёр удаа ялгагдах боловч гурав удаа ялгагдахгүй (яагаад?). Үнэндээ <span class="math inline">\(f^{(2)} = f'' = 6|x|\)</span> бөгөөд энэ нь 0 дээр ялгагдахгүй.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 4.2.6 (Бодит аналитик функцүүд <span class="math inline">\(k\)</span> удаа ялгагдана)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span> дээр бодит аналитик функц байг; ө.х. ямар нэг <span class="math inline">\(r &gt; 0\)</span>-ийн хувьд <span class="math display">\[f(x) = \sum_{n=0}^{\infty} c_n(x-a)^n\]</span> эрхтэн задрал бүх <span class="math inline">\(x \in (a-r,a+r)\)</span>-ийн хувьд биелнэ. Тэгвэл <span class="math inline">\(k \ge 0\)</span> бүрийн хувьд <span class="math inline">\(f\)</span> нь <span class="math inline">\((a-r,a+r)\)</span> дээр <span class="math inline">\(k\)</span> удаа ялгагдах ба <span class="math inline">\(k \ge 0\)</span> бүрийн хувьд <span class="math inline">\(k\)</span>-р уламжлал <span class="math display">\[f^{(k)}(x) = \sum_{n=0}^{\infty} c_{n+k}(n+1)(n+2)\cdots(n+k)(x-a)^n = \sum_{n=0}^{\infty} c_{n+k}\frac{(n+k)!}{n!}(x-a)^n\]</span> гэж өгөгдөнө (бүх <span class="math inline">\(x \in (a-r,a+r)\)</span>-ийн хувьд).</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.2.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 4.2.7 (Бодит аналитик функцүүд хязгааргүй удаа ялгагдана)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн нээлттэй дэд олонлог, <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь <span class="math inline">\(E\)</span> дээр бодит аналитик функц байг. Тэгвэл <span class="math inline">\(f\)</span> нь <span class="math inline">\(E\)</span> дээр хязгааргүй удаа ялгагдах ба <span class="math inline">\(f\)</span>-ийн бүх уламжлал ч мөн <span class="math inline">\(E\)</span> дээр бодит аналитик.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> <span class="math inline">\(E\)</span> дэх <span class="math inline">\(a\)</span> цэг ба <span class="math inline">\(k \ge 0\)</span> бүрийн хувьд Өгүүлбэр 4.2.6-аас <span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span> дээр <span class="math inline">\(k\)</span> удаа ялгагдахыг мэднэ (энд Дасгал 10.1.1-ийг <span class="math inline">\(k\)</span> удаа хэрэглэх шаардлагатай; яагаад?). Иймд <span class="math inline">\(f\)</span> нь <span class="math inline">\(E\)</span> дээр <span class="math inline">\(k \ge 0\)</span> бүрийн хувьд <span class="math inline">\(k\)</span> удаа ялгагдах тул хязгааргүй удаа ялгагдана. Мөн Өгүүлбэр 4.2.6-аас <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(f^{(k)}\)</span> уламжлал бүр <span class="math inline">\(E\)</span> дэх <span class="math inline">\(x\)</span> бүрийн хувьд нийлэгч зэрэгт цувааны задралтай тул <span class="math inline">\(f^{(k)}\)</span> нь бодит аналитик. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 4.2.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x) := |x|\)</span> гэж тодорхойлогдсон функц байг. Энэ функц <span class="math inline">\(x=0\)</span> дээр ялгагдахгүй тул <span class="math inline">\(0\)</span> дээр бодит аналитик байж чадахгүй. Гэхдээ <span class="math inline">\(\mathbf{R}\setminus\{0\}\)</span> дэх бусад <span class="math inline">\(x\)</span> цэг бүр дээр бодит аналитик (яагаад?).</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.2.9.</strong> Мөрдөлгөө 4.2.7-ийн эсрэг мэдэгдэл үнэн биш; хязгааргүй удаа ялгагдах боловч бодит аналитик биш функцүүд байдаг. Дасгал 4.5.4-ийг үзнэ үү.</p>
+</blockquote>
+<p>Өгүүлбэр 4.2.6 нь Брук Тейлор (1685–1731)-ын нэг чухал мөрдөлгөөтэй.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 4.2.10 (Тейлорын томьёо)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь <span class="math inline">\(a\)</span> дээр бодит аналитик, ямар нэг <span class="math inline">\(r &gt; 0\)</span>-ийн хувьд бүх <span class="math inline">\(x \in (a-r,a+r)\)</span>-ийн хувьд <span class="math display">\[f(x) = \sum_{n=0}^{\infty} c_n(x-a)^n\]</span> эрхтэн задралтай функц байг. Тэгвэл дурын бүхэл <span class="math inline">\(k \ge 0\)</span>-ийн хувьд <span class="math display">\[f^{(k)}(a) = k!c_k\]</span> байна; энд <span class="math inline">\(k! := 1 \times 2 \times \cdots \times k\)</span> (мөн <span class="math inline">\(0! = 1\)</span> гэсэн конвенц баримтална). Ялангуяа Тейлорын томьёо <span class="math display">\[f(x) = \sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n\]</span> бүх <span class="math inline">\(x \in (a-r,a+r)\)</span>-ийн хувьд биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.2.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p><span class="math inline">\(\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x-a)^n\)</span> зэрэгт цувааг заримдаа <span class="math inline">\(f\)</span>-ийн <span class="math inline">\(a\)</span>-гийн эргэн тойрон дахь <strong>Тейлорын цуваа</strong> гэдэг. Иймд Тейлорын томьёо нь хэрэв функц бодит аналитик бол энэ нь өөрийн Тейлорын цуваатай тэнцүү гэж батална.</p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.2.11.</strong> Тейлорын томьёо зөвхөн бодит аналитик функцүүдийн хувьд л ажилладаг; хязгааргүй удаа ялгагдах боловч Тейлорын теорем бүтэлгүйтдэг функцүүдийн жишээ байдаг (Дасгал 4.5.4-ийг үзнэ үү).</p>
+</blockquote>
+<p>Тейлорын томьёоны өөр нэг чухал мөрдөлгөө нь бодит аналитик функц нэг цэг дээр хамгийн ихдээ нэг зэрэгт цуваатай байж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Мөрдөлгөө 4.2.12 (Зэрэгт цувааны давтагдашгүй байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь <span class="math inline">\(a\)</span> дээр бодит аналитик функц байг. <span class="math inline">\(f\)</span> нь <span class="math inline">\(a\)</span>-д төвтэй, тэгээс ялгаатай нийлэлтийн радиус бүхий <span class="math display">\[f(x) = \sum_{n=0}^{\infty} c_n(x-a)^n\]</span> ба <span class="math display">\[f(x) = \sum_{n=0}^{\infty} d_n(x-a)^n\]</span> гэсэн хоёр зэрэгт цувааны задралтай байг. Тэгвэл бүх <span class="math inline">\(n \ge 0\)</span>-ийн хувьд <span class="math inline">\(c_n = d_n\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Мөрдөлгөө 4.2.10-аар бүх <span class="math inline">\(k \ge 0\)</span>-ийн хувьд <span class="math inline">\(f^{(k)}(a) = k!c_k\)</span>. Үүнтэй адил үндэслэлээр <span class="math inline">\(f^{(k)}(a) = k!d_k\)</span> байна. <span class="math inline">\(k!\)</span> хэзээ ч тэг биш тул үүнийг хурааж, бүх <span class="math inline">\(k \ge 0\)</span>-ийн хувьд <span class="math inline">\(c_k = d_k\)</span> гэдгийг авна. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.2.13.</strong> Бодит аналитик функц өгөгдсөн цэг дээрээ цорын ганц зэрэгт цуваатай байдаг боловч өөр өөр цэгүүд дээр өөр өөр зэрэгт цуваатай байж болно. Жишээлбэл, <span class="math inline">\(\mathbf{R}\setminus\{1\}\)</span> дээр тодорхойлогдсон <span class="math inline">\(f(x) := \frac{1}{1-x}\)</span> функц нь 0-ийн эргэн тойронд <span class="math inline">\((-1,1)\)</span> завсар дээр <span class="math display">\[f(x) := \sum_{n=0}^{\infty} x^n\]</span> зэрэгт цуваатай, мөн <span class="math inline">\(1/2\)</span>-ийн эргэн тойронд <span class="math inline">\((0,1)\)</span> завсар дээр <span class="math display">\[f(x) = \frac{1}{1-x} = \frac{2}{1-2(x-\frac{1}{2})} = \sum_{n=0}^{\infty}2\left(2\left(x-\frac{1}{2}\right)\right)^n = \sum_{n=0}^{\infty}2^{n+1}\left(x-\frac{1}{2}\right)^n\]</span> зэрэгт цуваатай (дээрх зэрэгт цувааны нийлэлтийн радиус нь язгуурын шалгуураар <span class="math inline">\(1/2\)</span> гэдгийг анхаар; Дасгал 4.2.8-ыг ч үзнэ үү).</p>
+</blockquote>
+<section id="дасгалууд-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-1">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 4.2.1.</strong> <span class="math inline">\(n \ge 0\)</span> нь бүхэл тоо, <span class="math inline">\(c, a\)</span> нь бодит тоо, <span class="math inline">\(f(x) := c(x-a)^n\)</span> функц байг. <span class="math inline">\(f\)</span> нь хязгааргүй удаа ялгагдах ба бүх бүхэл <span class="math inline">\(0 \le k \le n\)</span>-ийн хувьд <span class="math inline">\(f^{(k)}(x) = c\frac{n!}{(n-k)!}(x-a)^{n-k}\)</span> гэдгийг харуул. <span class="math inline">\(k &gt; n\)</span> үед юу болох вэ?</li>
+<li><strong>Дасгал 4.2.2.</strong> Жишээ 4.2.2-т тодорхойлсон <span class="math inline">\(f\)</span> функц <span class="math inline">\(\mathbf{R}\setminus\{1\}\)</span> бүхэлдээ бодит аналитик гэдгийг харуул.</li>
+<li><strong>Дасгал 4.2.3.</strong> Өгүүлбэр 4.2.6-г батал. (Зөвлөмж: <span class="math inline">\(k\)</span>-д индукц хийж, Теорем 4.1.6(г)-ийг ашигла.)</li>
+<li><strong>Дасгал 4.2.4.</strong> Өгүүлбэр 4.2.6 ба Дасгал 4.2.1-ийг ашиглан Мөрдөлгөө 4.2.10-ыг батал.</li>
+<li><strong>Дасгал 4.2.5.</strong> <span class="math inline">\(a,b\)</span> нь бодит тоо, <span class="math inline">\(n \ge 0\)</span> нь бүхэл тоо байг. Дурын бодит <span class="math inline">\(x\)</span>-ийн хувьд <span class="math display">\[(x-a)^n = \sum_{m=0}^{n}\frac{n!}{m!(n-m)!}(b-a)^{n-m}(x-b)^m\]</span> ижилтгэлийг батал. (Зөвлөмж: биномын томьёо, Дасгал 7.1.4-ийг ашигла.) Энэ ижилтгэл Тейлорын теорем ба Дасгал 4.2.1-тэй хэрхэн нийцэж байгааг тайлбарла. (Гэхдээ Тейлорын теоремыг Дасгал 4.2.6-г баталж шалгах хүртэл хатуу хэрэглэж болохгүйг анхаар.)</li>
+<li><strong>Дасгал 4.2.6.</strong> Дасгал 4.2.5-ыг ашиглан нэг хувьсагчийн олон гишүүнт <span class="math inline">\(P(x)\)</span> бүр <span class="math inline">\(\mathbf{R}\)</span> дээр бодит аналитик гэдгийг харуул.</li>
+<li><strong>Дасгал 4.2.7.</strong> <span class="math inline">\(m \ge 0\)</span> нь эерэг бүхэл тоо, <span class="math inline">\(0 &lt; x &lt; r\)</span> нь бодит тоонууд байг. Лемма 7.3.3-ыг ашиглан бүх <span class="math inline">\(x \in (-r,r)\)</span>-ийн хувьд <span class="math display">\[\frac{r}{r-x} = \sum_{n=0}^{\infty} x^n r^{-n}\]</span> ижилтгэлийг тогтоо. Өгүүлбэр 4.2.6-г ашиглан бүх бүхэл <span class="math inline">\(m \ge 0\)</span> ба <span class="math inline">\(x \in (-r,r)\)</span>-ийн хувьд <span class="math display">\[\frac{r}{(r-x)^{m+1}} = \sum_{n=m}^{\infty}\frac{n!}{m!(n-m)!}x^{n-m}r^{-n}\]</span> ижилтгэлийг гарга. Мөн баруун гар талын цуваа яагаад абсолют нийлдэг болохыг тайлбарла.</li>
+<li><strong>Дасгал 4.2.8.</strong> <span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ийн дэд олонлог, <span class="math inline">\(a\)</span> нь <span class="math inline">\(E\)</span>-ийн дотоод цэг, <span class="math inline">\(f : E \to \mathbf{R}\)</span> нь <span class="math inline">\(a\)</span> дээр бодит аналитик, <span class="math inline">\(a\)</span>-д төвтэй, <span class="math inline">\((a-r,a+r)\)</span> завсар дээр нийлэх <span class="math display">\[f(x) = \sum_{n=0}^{\infty} c_n(x-a)^n\]</span> зэрэгт цувааны задралтай функц байг. <span class="math inline">\((b-s,b+s)\)</span> нь ямар нэг <span class="math inline">\(s &gt; 0\)</span>-ийн хувьд <span class="math inline">\((a-r,a+r)\)</span>-ийн дэд завсар байг. (а) <span class="math inline">\(|a-b| \le r-s\)</span>, ялангуяа <span class="math inline">\(|a-b| &lt; r\)</span> гэдгийг батал. (б) <span class="math inline">\(0 &lt; \varepsilon &lt; r\)</span> бүрийн хувьд бүх бүхэл <span class="math inline">\(n \ge 0\)</span>-ийн хувьд <span class="math inline">\(|c_n| \le C(r-\varepsilon)^{-n}\)</span> байх <span class="math inline">\(C &gt; 0\)</span> оршин байна гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> цувааны нийлэлтийн радиусын тухай юу мэддэг вэ?) (в) <span class="math display">\[d_m := \sum_{n=m}^{\infty}\frac{n!}{m!(n-m)!}(b-a)^{n-m}c_n\]</span> томьёогоор өгөгдсөн <span class="math inline">\(d_0,d_1,\ldots\)</span> тоонууд сайн тодорхойлогдсон, ө.х. дээрх цуваа абсолют нийлдэг гэдгийг харуул. (Зөвлөмж: (б) ба харьцуулалтын шалгуур, Мөрдөлгөө 7.3.2, дараа нь Дасгал 4.2.7-г ашигла.) (г) <span class="math inline">\(0 &lt; \varepsilon &lt; s\)</span> бүрийн хувьд бүх бүхэл <span class="math inline">\(m \ge 0\)</span>-ийн хувьд <span class="math inline">\(|d_m| \le C(s-\varepsilon)^{-m}\)</span> байх <span class="math inline">\(C &gt; 0\)</span> оршин байна гэдгийг харуул. (Зөвлөмж: харьцуулалтын шалгуур ба Дасгал 4.2.7-г ашигла.) (д) <span class="math inline">\(\sum_{m=0}^\infty d_m(x-b)^m\)</span> зэрэгт цуваа <span class="math inline">\(x \in (b-s,b+s)\)</span> бүрийн хувьд абсолют нийлэх ба <span class="math inline">\(f(x)\)</span> руу нийлнэ гэдгийг харуул. (Хязгааргүй цувааны Фубинигийн теорем, Analysis I-ийн Теорем 8.2.2, мөн Дасгал 4.2.5-ыг ашиглах шаардлагатай байж магадгүй. Мөн <span class="math inline">\(c_n\)</span>-ийг <span class="math inline">\(|c_n|\)</span>-ээр сольсон <span class="math inline">\(d_m\)</span>-ийн хувилбарыг судлах шаардлагатай байж магадгүй.) (е) <span class="math inline">\(f\)</span> нь <span class="math inline">\((a-r,a+r)\)</span>-ийн цэг бүр дээр бодит аналитик гэж дүгнэ.</li>
+</ul>
+</section>
+</section>
+<section id="абелийн-теорем" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="абелийн-теорем"><span class="header-section-number">5.3</span> Абелийн теорем</h2>
+<p><span class="math inline">\(f(x) = \sum_{n=0}^\infty c_n(x-a)^n\)</span> нь <span class="math inline">\(a\)</span>-д төвтэй, нийлэлтийн радиус нь <span class="math inline">\(0 &lt; R &lt; \infty\)</span> байх зэрэгт цуваа байг. Теорем 4.1.6-аас бид <span class="math inline">\(|x-a| &lt; R\)</span> үед цуваа абсолют нийлдэг, <span class="math inline">\(|x-a| &gt; R\)</span> үед сарнидгийг мэднэ. Харин <span class="math inline">\(|x-a| = R\)</span> зааг дээр байдал илүү төвөгтэй; цуваа нийлэх эсвэл сарних боломжтой (Дасгал 4.1.2-ыг үзнэ үү). Гэхдээ хэрэв цуваа заагийн цэг дээр нийлдэг бол энэ нь нэлээд сайн авирладаг; ялангуяа тэр заагийн цэг дээр тасралтгүй байдаг.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 4.3.1 (Абелийн теорем)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f(x) = \sum_{n=0}^\infty c_n(x-a)^n\)</span> нь <span class="math inline">\(a\)</span>-д төвтэй, нийлэлтийн радиус нь <span class="math inline">\(0 &lt; R &lt; \infty\)</span> байх зэрэгт цуваа байг. Хэрэв цуваа <span class="math inline">\(a+R\)</span> дээр нийлдэг бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(a+R\)</span> дээр тасралтгүй, ө.х. <span class="math display">\[\lim_{x\to a+R; x\in(a-R,a+R)}\sum_{n=0}^{\infty} c_n(x-a)^n = \sum_{n=0}^{\infty} c_nR^n.\]</span> Үүнтэй адилаар, хэрэв цуваа <span class="math inline">\(a-R\)</span> дээр нийлдэг бол <span class="math inline">\(f\)</span> нь <span class="math inline">\(a-R\)</span> дээр тасралтгүй, ө.х. <span class="math display">\[\lim_{x\to a-R; x\in(a-R,a+R)}\sum_{n=0}^{\infty} c_n(x-a)^n = \sum_{n=0}^{\infty} c_n(-R)^n.\]</span></p>
+</div>
+</div>
+<p>Абелийн теоремыг батлахаас өмнө бидэнд дараах лемм хэрэгтэй.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.3.2 (Хэсэгчлэн нийлэх томьёо)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((a_n)_{n=0}^\infty\)</span> ба <span class="math inline">\((b_n)_{n=0}^\infty\)</span> нь бодит тоонуудын дараалал бөгөөд тус тусдаа <span class="math inline">\(A\)</span> ба <span class="math inline">\(B\)</span> хязгаар руу нийлнэ гэж үзье; ө.х. <span class="math inline">\(\lim_{n\to\infty} a_n = A\)</span>, <span class="math inline">\(\lim_{n\to\infty} b_n = B\)</span>. <span class="math inline">\(\sum_{n=0}^\infty (a_{n+1}-a_n)b_n\)</span> нийлбэр нийлдэг гэж үзье. Тэгвэл <span class="math inline">\(\sum_{n=0}^\infty a_{n+1}(b_{n+1}-b_n)\)</span> нийлбэр ч мөн нийлэх ба <span class="math display">\[\sum_{n=0}^{\infty}(a_{n+1}-a_n)b_n = AB - a_0b_0 - \sum_{n=0}^{\infty} a_{n+1}(b_{n+1}-b_n).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.3.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.3.3.</strong> Энэ томьёог илүү сайн мэддэг <strong>хэсэгчлэн интегралчлах</strong> томьёотой харьцуулах хэрэгтэй: <span class="math display">\[\int_0^\infty f'(x)g(x)\,dx = f(x)g(x)\big|_0^\infty - \int_0^\infty f(x)g'(x)\,dx,\]</span> Өгүүлбэр 11.10.1-ийг үзнэ үү.</p>
+</blockquote>
+<p><strong>Абелийн теоремын баталгаа.</strong> Зөвхөн эхний мэдэгдлийг, ө.х. <span class="math inline">\(\sum_{n=0}^\infty c_nR^n\)</span> нийлэх бүрд <span class="math display">\[\lim_{x\to a+R; x\in(a-R,a+R)}\sum_{n=0}^{\infty} c_n(x-a)^n = \sum_{n=0}^{\infty} c_nR^n\]</span> гэдгийг батлахад хангалттай; хоёр дахь мэдэгдэл нь дээрх мэдэгдэлд <span class="math inline">\(c_n\)</span>-ийг <span class="math inline">\((-1)^nc_n\)</span>-ээр сольсноор гарна (яагаад?). Хэрэв бид <span class="math inline">\(d_n := c_nR^n\)</span>, <span class="math inline">\(y := \frac{x-a}{R}\)</span> гэж орлуулбал дээрх мэдэгдлийг <span class="math display">\[\lim_{y\to 1; y\in(-1,1)}\sum_{n=0}^{\infty} d_ny^n = \sum_{n=0}^{\infty} d_n\]</span> гэж дахин бичиж болно, хэрэв <span class="math inline">\(\sum_{n=0}^\infty d_n\)</span> нийлдэг бол. (Энэ яагаад өмнөх мэдэгдэлтэй эквивалент вэ?) <span class="math inline">\(D := \sum_{n=0}^\infty d_n\)</span> гэж бичээд, <span class="math inline">\(N \ge 0\)</span> бүрийн хувьд <span class="math display">\[S_N := \left(\sum_{n=0}^{N-1} d_n\right) - D\]</span> гэж бичье; ялангуяа <span class="math inline">\(S_0 = -D\)</span>. Тэгвэл <span class="math inline">\(\lim_{N\to\infty} S_N = 0\)</span>, мөн <span class="math inline">\(d_n = S_{n+1}-S_n\)</span> гэдгийг ажигла. Иймд дурын <span class="math inline">\(y \in (-1,1)\)</span>-ийн хувьд <span class="math display">\[\sum_{n=0}^{\infty} d_ny^n = \sum_{n=0}^{\infty}(S_{n+1}-S_n)y^n.\]</span> Хэсэгчлэн нийлэх томьёог (Лемм 4.3.2) хэрэглэж, <span class="math inline">\(\lim_{n\to\infty} y^n = 0\)</span> гэдгийг анхаарвал <span class="math display">\[\sum_{n=0}^{\infty} d_ny^n = -S_0y^0 - \sum_{n=0}^{\infty} S_{n+1}(y^{n+1}-y^n)\]</span> гарна. <span class="math inline">\(-S_0y^0 = +D\)</span> гэдгийг ажигла. Иймд Абелийн теоремыг батлахын тулд <span class="math display">\[\lim_{y\to 1; y\in(-1,1)}\sum_{n=0}^{\infty} S_{n+1}(y^{n+1}-y^n) = 0\]</span> гэдгийг харуулахад хангалттай. <span class="math inline">\(y\)</span> нь <span class="math inline">\(1\)</span> руу нийлж байгаа тул бид <span class="math inline">\(y\)</span>-ийг <span class="math inline">\((-1,1)\)</span>-ийн оронд <span class="math inline">\([0,1)\)</span>-ээр хязгаарлаж болно; ялангуяа <span class="math inline">\(y\)</span> эерэг гэж үзэж болно.</p>
+<p>Цувааны гурвалжны тэнцэтгэлгүй байдлаар (Өгүүлбэр 7.2.9) <span class="math display">\[\left|\sum_{n=0}^{\infty} S_{n+1}(y^{n+1}-y^n)\right| \le \sum_{n=0}^{\infty}|S_{n+1}(y^{n+1}-y^n)| = \sum_{n=0}^{\infty}|S_{n+1}|(y^n-y^{n+1}),\]</span> тул шахалтын шалгуураар (Мөрдөлгөө 6.4.14) <span class="math display">\[\lim_{y\to 1; y\in[0,1)}\sum_{n=0}^{\infty}|S_{n+1}|(y^n-y^{n+1}) = 0\]</span> гэдгийг харуулахад хангалттай. <span class="math inline">\(\sum_{n=0}^\infty |S_{n+1}|(y^n-y^{n+1})\)</span> илэрхийлэл сөрөг биш нь тодорхой тул <span class="math display">\[\limsup_{y\to 1; y\in[0,1)}\sum_{n=0}^{\infty}|S_{n+1}|(y^n-y^{n+1}) = 0\]</span> гэдгийг харуулахад хангалттай. <span class="math inline">\(\varepsilon &gt; 0\)</span> байг. <span class="math inline">\(S_n\)</span> нь <span class="math inline">\(0\)</span> руу нийлдэг тул бүх <span class="math inline">\(n &gt; N\)</span>-ийн хувьд <span class="math inline">\(|S_n| \le \varepsilon\)</span> байх <span class="math inline">\(N\)</span> оршин байна. Иймд <span class="math display">\[\sum_{n=0}^{\infty}|S_{n+1}|(y^n-y^{n+1}) \le \sum_{n=0}^{N}|S_{n+1}|(y^n-y^{n+1}) + \sum_{n=N+1}^{\infty}\varepsilon(y^n-y^{n+1}).\]</span> Сүүлийн нийлбэр нь телескоп цуваа бөгөөд <span class="math inline">\(\varepsilon y^{N+1}\)</span>-тэй тэнцүү (Лемма 7.2.14-ийг үзнэ үү; Лемма 6.5.2-оос <span class="math inline">\(n \to \infty\)</span> үед <span class="math inline">\(y^n \to 0\)</span> гэдгийг эргэн сана), улмаар <span class="math display">\[\sum_{n=0}^{\infty}|S_{n+1}|(y^n-y^{n+1}) \le \sum_{n=0}^{N}|S_{n+1}|(y^n-y^{n+1}) + \varepsilon y^{N+1}.\]</span> Одоо <span class="math inline">\(y \to 1\)</span> үед хязгаар авъя. <span class="math inline">\(n \in 0,1,\ldots,N\)</span> бүрийн хувьд <span class="math inline">\(y \to 1\)</span> үед <span class="math inline">\(y^n-y^{n+1} \to 0\)</span> гэдгийг ажигла. Хязгаар ба төгсгөлөг нийлбэрийг сольж болох тул (Дасгал 7.1.5) <span class="math display">\[\limsup_{y\to 1; y\in[0,1)}\sum_{n=0}^{\infty}|S_{n+1}|(y^n-y^{n+1}) \le \varepsilon.\]</span> Гэхдээ <span class="math inline">\(\varepsilon &gt; 0\)</span> нь дурын байсан тул <span class="math display">\[\limsup_{y\to 1; y\in[0,1)}\sum_{n=0}^{\infty}|S_{n+1}|(y^n-y^{n+1}) = 0\]</span> байх ёстой, учир нь зүүн гар тал сөрөг биш. Мэдэгдэл биелнэ. <span class="math inline">\(\square\)</span></p>
+<section id="дасгалууд-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-2">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 4.3.1.</strong> Лемм 4.3.2-ыг батал. (Зөвлөмж: эхлээд <span class="math inline">\(\sum_{n=0}^N (a_{n+1}-a_n)b_n\)</span> ба <span class="math inline">\(\sum_{n=0}^N a_{n+1}(b_{n+1}-b_n)\)</span> хэсэгчилсэн нийлбэрүүдийн хоорондын хамаарлыг гарга.)</li>
+</ul>
+</section>
+</section>
+<section id="зэрэгт-цувааны-үржвэр" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="зэрэгт-цувааны-үржвэр"><span class="header-section-number">5.4</span> Зэрэгт цувааны үржвэр</h2>
+<p>Одоо бид хоёр бодит аналитик функцийн үржвэр дахин бодит аналитик болохыг харуулна.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 4.4.1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f : (a-r,a+r) \to \mathbf{R}\)</span> ба <span class="math inline">\(g : (a-r,a+r) \to \mathbf{R}\)</span> нь <span class="math inline">\((a-r,a+r)\)</span> дээр аналитик функцүүд бөгөөд тус тусдаа <span class="math display">\[f(x) = \sum_{n=0}^{\infty} c_n(x-a)^n\]</span> ба <span class="math display">\[g(x) = \sum_{n=0}^{\infty} d_n(x-a)^n\]</span> эрхтэн задралтай байг. Тэгвэл <span class="math inline">\(fg : (a-r,a+r) \to \mathbf{R}\)</span> ч мөн <span class="math inline">\((a-r,a+r)\)</span> дээр аналитик бөгөөд <span class="math display">\[f(x)g(x) = \sum_{n=0}^{\infty} e_n(x-a)^n\]</span> эрхтэн задралтай; энд <span class="math inline">\(e_n := \sum_{m=0}^{n} c_m d_{n-m}\)</span>.</p>
+</div>
+</div>
+<blockquote class="blockquote">
+<p><strong>Тэмдэглэл 4.4.2.</strong> <span class="math inline">\((e_n)_{n=0}^\infty\)</span> дарааллыг заримдаа <span class="math inline">\((c_n)_{n=0}^\infty\)</span> ба <span class="math inline">\((d_n)_{n=0}^\infty\)</span> дарааллуудын <strong>эвхэлт</strong> гэдэг; энэ нь 3.8.9-р тодорхойлолтод оруулсан эвхэлтийн ойлголттой нягт холбоотой (гэхдээ ижил биш).</p>
+</blockquote>
+<p><strong>Баталгаа.</strong> Бид <span class="math inline">\(\sum_{n=0}^\infty e_n(x-a)^n\)</span> цуваа бүх <span class="math inline">\(x \in (a-r,a+r)\)</span>-ийн хувьд <span class="math inline">\(f(x)g(x)\)</span> руу нийлдгийг харуулах ёстой. Одоо <span class="math inline">\(x\)</span> нь <span class="math inline">\((a-r,a+r)\)</span> дахь дурын цэг байг. Теорем 4.1.6-аар <span class="math inline">\(f\)</span> ба <span class="math inline">\(g\)</span> хоёулаа <span class="math inline">\(r\)</span>-ээс багагүй нийлэлтийн радиустай. Ялангуяа <span class="math inline">\(\sum_{n=0}^\infty c_n(x-a)^n\)</span> ба <span class="math inline">\(\sum_{n=0}^\infty d_n(x-a)^n\)</span> цуваанууд абсолют нийлнэ. Иймд <span class="math display">\[C := \sum_{n=0}^{\infty}|c_n(x-a)^n|\]</span> ба <span class="math display">\[D := \sum_{n=0}^{\infty}|d_n(x-a)^n|\]</span> гэж тодорхойлбол <span class="math inline">\(C\)</span> ба <span class="math inline">\(D\)</span> хоёулаа төгсгөлөг.</p>
+<p>Дурын <span class="math inline">\(N \ge 0\)</span>-ийн хувьд <span class="math display">\[\sum_{n=0}^{N}\sum_{m=0}^{\infty}|c_m(x-a)^m d_n(x-a)^n|\]</span> хэсэгчилсэн нийлбэрийг авч үзье. Үүнийг <span class="math display">\[\sum_{n=0}^{N}|d_n(x-a)^n|\sum_{m=0}^{\infty}|c_m(x-a)^m|\]</span> гэж дахин бичиж болох бөгөөд <span class="math inline">\(C\)</span>-ийн тодорхойлолтоор энэ нь <span class="math display">\[\sum_{n=0}^{N}|d_n(x-a)^n|C\]</span> -тэй тэнцүү; <span class="math inline">\(D\)</span>-ийн тодорхойлолтоор энэ нь <span class="math inline">\(DC\)</span>-ээс бага буюу тэнцүү. Иймд дээрх хэсэгчилсэн нийлбэрүүд <span class="math inline">\(N\)</span> бүрийн хувьд <span class="math inline">\(DC\)</span>-ээр зааглагдана. Ялангуяа <span class="math display">\[\sum_{n=0}^{\infty}\sum_{m=0}^{\infty}|c_m(x-a)^m d_n(x-a)^n|\]</span> цуваа нийлдэг; энэ нь <span class="math display">\[\sum_{n=0}^{\infty}\sum_{m=0}^{\infty} c_m(x-a)^m d_n(x-a)^n\]</span> нийлбэр абсолют нийлдэг гэсэн үг.</p>
+<p>Одоо энэ нийлбэрийг хоёр аргаар тооцъё. Эхлээд <span class="math inline">\(d_n(x-a)^n\)</span> хүчин зүйлийг <span class="math inline">\(\sum_{m=0}^\infty\)</span> нийлбэрээс гадуур гаргавал <span class="math display">\[\sum_{n=0}^{\infty} d_n(x-a)^n\sum_{m=0}^{\infty} c_m(x-a)^m\]</span> гарна. <span class="math inline">\(f(x)\)</span>-ийн томьёогоор энэ нь <span class="math display">\[\sum_{n=0}^{\infty} d_n(x-a)^n f(x)\]</span> -тэй тэнцүү; <span class="math inline">\(g(x)\)</span>-ийн томьёогоор энэ нь <span class="math inline">\(f(x)g(x)\)</span>-тэй тэнцүү. Иймд <span class="math display">\[f(x)g(x) = \sum_{n=0}^{\infty}\sum_{m=0}^{\infty} c_m(x-a)^m d_n(x-a)^n.\]</span> Одоо энэ нийлбэрийг өөр аргаар тооцъё. Үүнийг <span class="math display">\[f(x)g(x) = \sum_{n=0}^{\infty}\sum_{m=0}^{\infty} c_m d_n(x-a)^{n+m}\]</span> гэж дахин бичье. Цуваа абсолют нийлэгч байсан тул цувааны Фубинигийн теоремоор (Теорем 8.2.2) үүнийг <span class="math display">\[f(x)g(x) = \sum_{m=0}^{\infty}\sum_{n=0}^{\infty} c_m d_n(x-a)^{n+m}\]</span> гэж дахин бичиж болно. Одоо <span class="math inline">\(n' := n+m\)</span> гэж орлуулбал <span class="math display">\[f(x)g(x) = \sum_{m=0}^{\infty}\sum_{n'=m}^{\infty} c_m d_{n'-m}(x-a)^{n'}\]</span> болно. Бүх сөрөг <span class="math inline">\(j\)</span>-ийн хувьд <span class="math inline">\(d_j = 0\)</span> гэсэн конвенц баримталбал энэ нь <span class="math display">\[f(x)g(x) = \sum_{m=0}^{\infty}\sum_{n'=0}^{\infty} c_m d_{n'-m}(x-a)^{n'}\]</span> -тэй тэнцүү. Фубинигийн теоремыг дахин хэрэглэвэл <span class="math display">\[f(x)g(x) = \sum_{n'=0}^{\infty}\sum_{m=0}^{\infty} c_m d_{n'-m}(x-a)^{n'}\]</span> гарна. Үүнийг <span class="math display">\[f(x)g(x) = \sum_{n'=0}^{\infty}(x-a)^{n'}\sum_{m=0}^{\infty} c_m d_{n'-m}\]</span> гэж дахин бичиж болно. <span class="math inline">\(j\)</span> сөрөг үед <span class="math inline">\(d_j = 0\)</span> байсан тул үүнийг <span class="math display">\[f(x)g(x) = \sum_{n'=0}^{\infty}(x-a)^{n'}\sum_{m=0}^{n'} c_m d_{n'-m}\]</span> гэж бичиж болно; <span class="math inline">\(e\)</span>-ийн тодорхойлолтоор энэ нь <span class="math display">\[f(x)g(x) = \sum_{n'=0}^{\infty} e_{n'}(x-a)^{n'},\]</span> хүссэн үр дүн. <span class="math inline">\(\square\)</span></p>
+</section>
+<section id="экспоненциал-ба-логарифм-функцүүд" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="экспоненциал-ба-логарифм-функцүүд"><span class="header-section-number">5.5</span> Экспоненциал ба логарифм функцүүд</h2>
+<p>Одоо бид өмнөх хэдэн хэсэгт боловсруулсан аппаратыг ашиглан математикт хэрэглэгддэг олон стандарт функцүүдийн хатуу суурийг байгуулж болно. Бид экспоненциал функцээс эхэлнэ.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.5.1 (Экспоненциал функц)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бодит <span class="math inline">\(x\)</span> бүрийн хувьд <strong>экспоненциал функц</strong> <span class="math inline">\(\exp(x)\)</span>-ийг <span class="math display">\[\exp(x) := \sum_{n=0}^{\infty}\frac{x^n}{n!}\]</span> бодит тоогоор тодорхойлно.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 4.5.2 (Экспоненциалын үндсэн шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>(а)</strong> Бодит <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(\sum_{n=0}^\infty \frac{x^n}{n!}\)</span> цуваа абсолют нийлнэ. Ялангуяа <span class="math inline">\(\exp(x)\)</span> нь <span class="math inline">\(x \in \mathbf{R}\)</span> бүрийн хувьд оршин байх ба бодит; <span class="math inline">\(\sum_{n=0}^\infty \frac{x^n}{n!}\)</span> зэрэгт цуваа нь хязгааргүй нийлэлтийн радиустай, <span class="math inline">\(\exp\)</span> нь <span class="math inline">\((-\infty,\infty)\)</span> дээр бодит аналитик функц.</li>
+<li><strong>(б)</strong> <span class="math inline">\(\exp\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дээр ялгагдах ба бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(\exp'(x) = \exp(x)\)</span>.</li>
+<li><strong>(в)</strong> <span class="math inline">\(\exp\)</span> нь <span class="math inline">\(\mathbf{R}\)</span> дээр тасралтгүй ба дурын <span class="math inline">\([a,b]\)</span> завсрын хувьд <span class="math inline">\(\int_{[a,b]}\exp(x)\,dx = \exp(b)-\exp(a)\)</span>.</li>
+<li><strong>(г)</strong> Бүх <span class="math inline">\(x,y \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(\exp(x+y) = \exp(x)\exp(y)\)</span>.</li>
+<li><strong>(д)</strong> <span class="math inline">\(\exp(0) = 1\)</span>. Мөн бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(\exp(x)\)</span> эерэг ба <span class="math inline">\(\exp(-x) = 1/\exp(x)\)</span>.</li>
+<li><strong>(е)</strong> <span class="math inline">\(\exp\)</span> нь хатуу монотон өсөх: ө.х. <span class="math inline">\(x,y\)</span> бодит тоо бол <span class="math inline">\(y &gt; x\)</span> байх нь зөвхөн тэр үед <span class="math inline">\(\exp(y) &gt; \exp(x)\)</span> байна.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.5.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Экспоненциал функцийг илүү товч хэлбэрээр бичиж, алдартай <strong>Эйлерийн тоо</strong> <span class="math inline">\(e = 2.71828183\ldots\)</span>-ийг оруулж болно; үүнийг <strong>натурал логарифмын суурь</strong> гэж ч нэрлэдэг:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.5.3 (Эйлерийн тоо)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(e\)</span> тоог <span class="math display">\[e := \exp(1) = \sum_{n=0}^{\infty}\frac{1}{n!} = \frac{1}{0!} + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} + \cdots\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Өгүүлбэр 4.5.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Бодит <span class="math inline">\(x\)</span> бүрийн хувьд <span class="math inline">\(\exp(x) = e^x\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.5.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ өгүүлбэрийн дагуу бид <span class="math inline">\(e^x\)</span> ба <span class="math inline">\(\exp(x)\)</span>-ийг сольж ашиглаж болно, цаашид ашиглах болно. <span class="math inline">\(e &gt; 1\)</span> (яагаад?) тул <span class="math inline">\(x \to +\infty\)</span> үед <span class="math inline">\(e^x \to +\infty\)</span>, <span class="math inline">\(x \to -\infty\)</span> үед <span class="math inline">\(e^x \to 0\)</span> болно. Үүнээс ба завсрын утгын теоремоор (Теорем 9.7.1) экспоненциал функцийн утгын муж нь <span class="math inline">\((0,\infty)\)</span> гэдгийг харна. <span class="math inline">\(\exp\)</span> нь хатуу өсөх тул инъектив, улмаар <span class="math inline">\(\exp\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-ээс <span class="math inline">\((0,\infty)\)</span> руу чиглэсэн биекци бөгөөд <span class="math inline">\((0,\infty) \to \mathbf{R}\)</span> урвуу функцтэй. Энэ урвуу функц нэртэй:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.5.5 (Логарифм)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Натурал логарифм функц</strong> <span class="math inline">\(\log : (0,\infty) \to \mathbf{R}\)</span> (үүнийг <span class="math inline">\(\ln\)</span> гэж ч нэрлэдэг)-ийг экспоненциал функцийн урвуу функц гэж тодорхойлно. Иймд <span class="math inline">\(\exp(\log(x)) = x\)</span> ба <span class="math inline">\(\log(\exp(x)) = x\)</span>.</p>
+</div>
+</div>
+<p><span class="math inline">\(\exp\)</span> нь тасралтгүй ба хатуу монотон өсөх тул <span class="math inline">\(\log\)</span> ч мөн тасралтгүй ба хатуу монотон өсөх (Өгүүлбэр 9.8.3-ыг үзнэ үү). <span class="math inline">\(\exp\)</span> нь ялгагдах ба уламжлал нь хэзээ ч тэг биш тул урвуу функцийн теоремоор (Теорем 10.4.2) <span class="math inline">\(\log\)</span> ч мөн ялгагдана. Натурал логарифмын бусад шинж чанарыг доор жагсаав.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 4.5.6 (Логарифмын шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(x \in (0,\infty)\)</span> бүрийн хувьд <span class="math inline">\(\ln'(x) = \frac{1}{x}\)</span>. Ялангуяа интегралын үндсэн теоремоор <span class="math inline">\((0,\infty)\)</span> дэх дурын <span class="math inline">\([a,b]\)</span> завсрын хувьд <span class="math inline">\(\int_{[a,b]}\frac{1}{x}\,dx = \ln(b)-\ln(a)\)</span>.</li>
+<li><strong>(б)</strong> Бүх <span class="math inline">\(x,y \in (0,\infty)\)</span>-ийн хувьд <span class="math inline">\(\ln(xy) = \ln(x)+\ln(y)\)</span>.</li>
+<li><strong>(в)</strong> <span class="math inline">\(\ln(1) = 0\)</span> ба бүх <span class="math inline">\(x \in (0,\infty)\)</span>-ийн хувьд <span class="math inline">\(\ln(1/x) = -\ln(x)\)</span>.</li>
+<li><strong>(г)</strong> Дурын <span class="math inline">\(x \in (0,\infty)\)</span> ба <span class="math inline">\(y \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(\ln(x^y) = y\ln(x)\)</span>.</li>
+<li><strong>(д)</strong> Дурын <span class="math inline">\(x \in (-1,1)\)</span>-ийн хувьд <span class="math display">\[\ln(1-x) = -\sum_{n=1}^{\infty}\frac{x^n}{n}.\]</span> Ялангуяа <span class="math inline">\(\ln\)</span> нь 1 дээр аналитик бөгөөд <span class="math display">\[\ln(x) = \sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}(x-1)^n\]</span> эрхтэн задралтай, <span class="math inline">\(x \in (0,2)\)</span>, нийлэлтийн радиус нь 1.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.5.5-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Жишээ 4.5.7
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Одоо Абелийн теорем (Теорем 4.3.1)-ын даруухан хэрэглээг өгье: ээлжлэн солигдох цувааны шалгуураас <span class="math inline">\(\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}\)</span> цуваа нийлдэг гэдгийг харна. Абелийн теоремоор <span class="math display">\[\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n} = \lim_{x\to 2}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}(x-1)^n = \lim_{x\to 2}\ln(x) = \ln(2),\]</span> улмаар <span class="math display">\[\ln(2) = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \cdots\]</span> томьёо гарна.</p>
+</div>
+</div>
+<section id="дасгалууд-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-3">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 4.5.1.</strong> Теорем 4.5.2-ыг батал. (Зөвлөмж: (а)-ийн хувьд харьцааны шалгуурыг ашигла. (б), (в)-ийн хувьд Теорем 4.1.6-г ашигла. (г)-ийн хувьд Теорем 4.4.1-ийг ашигла. (д)-ийн хувьд (г)-г ашигла. (е)-ийн хувьд (г)-г ашиглаад <span class="math inline">\(x\)</span> эерэг үед <span class="math inline">\(\exp(x) &gt; 1\)</span> гэдгийг батал. Дасгал 7.1.4-ийн биномын томьёо хэрэгтэй байж магадгүй.)</li>
+<li><strong>Дасгал 4.5.2.</strong> Бүх бүхэл <span class="math inline">\(n \ge 3\)</span>-ийн хувьд <span class="math display">\[0 &lt; \frac{1}{(n+1)!} + \frac{1}{(n+2)!} + \cdots &lt; \frac{1}{n!}\]</span> гэдгийг харуул. (Зөвлөмж: эхлээд бүх <span class="math inline">\(k = 1,2,3,\ldots\)</span>-ийн хувьд <span class="math inline">\((n+k)! &gt; 2^k n!\)</span> гэдгийг харуул.) Үүнээс <span class="math inline">\(n!e\)</span> нь <span class="math inline">\(n \ge 3\)</span> бүрийн хувьд бүхэл тоо биш гэж дүгнэ. Үүнээс <span class="math inline">\(e\)</span> иррационал гэдгийг гарга. (Зөвлөмж: зөрчлөөр бат.)</li>
+<li><strong>Дасгал 4.5.3.</strong> Өгүүлбэр 4.5.4-ийг батал. (Зөвлөмж: эхлээд <span class="math inline">\(x\)</span> натурал тоо байх тохиолдлыг батал. Дараа нь <span class="math inline">\(x\)</span> бүхэл тоо байх тохиолдлыг батал. Дараа нь <span class="math inline">\(x\)</span> рационал тоо байх тохиолдлыг батал, дараа нь бодит тоо нь рационал тоонуудын хязгаар гэдгийг ашиглан бүх бодит тооны хувьд батал. Зэрэгтийн хуулиуд (Өгүүлбэр 6.7.3) хэрэгтэй байж магадгүй.)</li>
+<li><strong>Дасгал 4.5.4.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(x &gt; 0\)</span> үед <span class="math inline">\(f(x) := \exp(-1/x)\)</span>, <span class="math inline">\(x \le 0\)</span> үед <span class="math inline">\(f(x) := 0\)</span> гэж тодорхойлогдсон функц байг. <span class="math inline">\(f\)</span> нь хязгааргүй удаа ялгагдах ба бүх бүхэл <span class="math inline">\(k \ge 0\)</span>-ийн хувьд <span class="math inline">\(f^{(k)}(0) = 0\)</span> боловч <span class="math inline">\(f\)</span> нь 0 дээр бодит аналитик биш гэдгийг батал.</li>
+<li><strong>Дасгал 4.5.5.</strong> Теорем 4.5.6-г батал. (Зөвлөмж: (а)-ийн хувьд урвуу функцийн теорем (Теорем 10.4.2) эсвэл гинжин дүрмийг (Теорем 10.1.15) ашигла. (б), (в), (г)-ийн хувьд Теорем 4.5.2 ба зэрэгтийн хуулиудыг (Өгүүлбэр 6.7.3) ашигла. (д)-ийн хувьд геометр цувааны томьёоноос (Лемма 7.3.3) эхэлж, Теорем 4.1.6-аар интегралчил.)</li>
+<li><strong>Дасгал 4.5.6.</strong> Натурал логарифм функц <span class="math inline">\((0,+\infty)\)</span> дээр бодит аналитик гэдгийг батал.</li>
+<li><strong>Дасгал 4.5.7.</strong> <span class="math inline">\(f : \mathbf{R} \to (0,\infty)\)</span> нь эерэг, бодит аналитик функц бөгөөд бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(f'(x) = f(x)\)</span> байг. <span class="math inline">\(f(x) = Ce^x\)</span> байх эерэг тогтмол <span class="math inline">\(C\)</span> оршин байна гэдгийг харуул; үндэслэлээ зөвтгө. (Зөвлөмж: үндсэн гурван өөр баталгаа бий. Нэг нь логарифм функцийг, нөгөө нь <span class="math inline">\(e^{-x}\)</span> функцийг, гурав дахь нь зэрэгт цувааг ашигладаг. Мэдээж та зөвхөн нэг баталгаа өгөхөд хангалттай.)</li>
+<li><strong>Дасгал 4.5.8.</strong> <span class="math inline">\(m &gt; 0\)</span> нь бүхэл тоо байг. <span class="math display">\[\lim_{x\to+\infty}\frac{e^x}{x^m} = +\infty\]</span> гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(x \to +\infty\)</span> үед <span class="math inline">\(e^{x+1}/(x+1)^m\)</span> ба <span class="math inline">\(e^x/x^m\)</span>-ийн харьцаанд юу тохиолдох вэ?)</li>
+<li><strong>Дасгал 4.5.9.</strong> <span class="math inline">\(P(x)\)</span> нь олон гишүүнт, <span class="math inline">\(c &gt; 0\)</span> байг. Бүх <span class="math inline">\(x &gt; N\)</span>-ийн хувьд <span class="math inline">\(e^{cx} &gt; |P(x)|\)</span> байх бодит <span class="math inline">\(N &gt; 0\)</span> оршин байна гэдгийг харуул; иймд экспоненциалаар өсөх функц нь өсөлтийн хурд <span class="math inline">\(c\)</span> ямар ч бага байсан, өгөгдсөн <span class="math inline">\(P(x)\)</span> олон гишүүнт ямар ч том байсан түүнээс эцэстээ давж гарна. (Зөвлөмж: Дасгал 4.5.8-ыг ашигла.)</li>
+<li><strong>Дасгал 4.5.10.</strong> <span class="math inline">\(f : (0,+\infty) \times \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(f(x,y) := x^y\)</span> экспоненциал функц байг. <span class="math inline">\(f\)</span> тасралтгүй гэдгийг харуул. (Зөвлөмж: Өгүүлбэр 9.4.10, 9.4.11 нь <span class="math inline">\(f\)</span> хувьсагч тус бүрээрээ тасралтгүй гэдгийг л харуулдаг бөгөөд энэ нь хангалтгүй, Дасгал 2.2.11-д харуулсанчлан. Хамгийн хялбар арга нь <span class="math inline">\(f(x,y) = \exp(y\ln x)\)</span> гэж бичиж, <span class="math inline">\(\exp()\)</span> ба <span class="math inline">\(\ln()\)</span>-ийн тасралтгүй байдлыг ашиглах юм. Нэмэлт сорилт болгон логарифм функцийг ашиглахгүйгээр энэ дасгалыг батлахыг оролд.)</li>
+</ul>
+</section>
+</section>
+<section id="комплекс-тооны-тухай-хазайлт" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="комплекс-тооны-тухай-хазайлт"><span class="header-section-number">5.6</span> Комплекс тооны тухай хазайлт</h2>
+<p>Цаашид үргэлжлүүлэхийн тулд бидэнд бодит тооны систем <span class="math inline">\(\mathbf{R}\)</span>-ийн өргөтгөл болох комплекс тооны систем <span class="math inline">\(\mathbf{C}\)</span> хэрэгтэй. Энэ чухал тооны системийн (ялангуяа <strong>комплекс анализ</strong> гэгдэх математикийн салбарын) бүрэн хэлэлцүүлэг энэ номын хүрээнээс гадуур; энд бидэнд энэ систем гол төлөв нэг маш хэрэгтэй математик үйлдэл болох <strong>комплекс экспоненциал функц</strong> <span class="math inline">\(z \mapsto \exp(z)\)</span>-ийн учир хэрэгтэй байгаа бөгөөд энэ нь өмнөх хэсэгт оруулсан бодит экспоненциал функц <span class="math inline">\(x \mapsto \exp(x)\)</span>-ийг ерөнхийлдөг.</p>
+<p>Албан бус хэлбэрээр бид комплекс тоог дараах байдлаар тодорхойлж болно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.1 (Комплекс тооны албан бус тодорхойлолт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Комплекс тоо</strong> <span class="math inline">\(\mathbf{C}\)</span> нь <span class="math inline">\(a + bi\)</span> хэлбэрийн бүх тооны олонлог бөгөөд <span class="math inline">\(a, b\)</span> нь бодит тоо, <span class="math inline">\(i\)</span> нь <span class="math inline">\(-1\)</span>-ийн квадрат язгуур, ө.х. <span class="math inline">\(i^2 = -1\)</span>.</p>
+</div>
+</div>
+<p>Гэхдээ энэ тодорхойлолт нь хоёр комплекс тоог хэрхэн нэмэх, үржүүлэх, харьцуулахыг тайлбарладаггүй тул бага зэрэг хангалтгүй юм. Комплекс тоог хатуу байгуулахын тулд бид эхлээд <span class="math inline">\(a + bi\)</span> комплекс тооны <strong>формаль</strong> хувилбарыг оруулна; үүнийг түр зуур <span class="math inline">\((a,b)\)</span> гэж тэмдэглэнэ. Энэ нь 4-р бүлэгт бүхэл тоо <span class="math inline">\(\mathbf{Z}\)</span>-ийг байгуулахдаа жинхэнэ <span class="math inline">\(a-b\)</span> хасах үйлдлийг оруулахаас өмнө <span class="math inline">\(a--b\)</span> хасах үйлдлийн формаль тэмдэглэгээ хэрэгтэй байсантай, эсвэл рационал тоог байгуулахдаа жинхэнэ <span class="math inline">\(a/b\)</span> хуваах үйлдэл гарч ирэхээс өмнө <span class="math inline">\(a//b\)</span> хуваах үйлдлийн формаль тэмдэглэгээ хэрэгтэй байсантай төстэй. Мөн бодит тоог байгуулахдаа жинхэнэ <span class="math inline">\(\lim_{n\to\infty} a_n\)</span> хязгаарыг тодорхойлохын өмнө <span class="math inline">\(\operatorname{LIM}_{n\to\infty} a_n\)</span> формаль хязгаарыг тодорхойлсонтой адил.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.2 (Комплекс тооны формаль тодорхойлолт)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Комплекс тоо</strong> гэдэг нь <span class="math inline">\((a,b)\)</span> хэлбэрийн дурын хос бөгөөд <span class="math inline">\(a,b\)</span> нь бодит тоонууд; иймд жишээлбэл <span class="math inline">\((2,4)\)</span> нь комплекс тоо. Хоёр комплекс тоо <span class="math inline">\((a,b)\)</span>, <span class="math inline">\((c,d)\)</span> нь зөвхөн <span class="math inline">\(a = c\)</span> ба <span class="math inline">\(b = d\)</span> үед тэнцүү гэнэ; иймд жишээлбэл <span class="math inline">\((2+1,3+4) = (3,7)\)</span>, харин <span class="math inline">\((2,1) \ne (1,2)\)</span> ба <span class="math inline">\((2,4) \ne (2,-4)\)</span>. Бүх комплекс тооны олонлогийг <span class="math inline">\(\mathbf{C}\)</span> гэж тэмдэглэнэ.</p>
+</div>
+</div>
+<p>Энэ үе шатанд комплекс тоо <span class="math inline">\(\mathbf{C}\)</span> нь декартын үржвэр <span class="math inline">\(\mathbf{R}^2 = \mathbf{R} \times \mathbf{R}\)</span> (үүнийг <strong>декартын хавтгай</strong> гэж ч нэрлэдэг)-ээс ялгагдахгүй байна. Гэхдээ бид комплекс тоон дээр хэд хэдэн үйлдэл, ялангуяа <strong>комплекс үржүүлэх</strong> үйлдлийг оруулах бөгөөд энэ нь декартын хавтгай <span class="math inline">\(\mathbf{R}^2\)</span> дээр ихэвчлэн байрлуулдаггүй. Иймд хүн комплекс тооны систем <span class="math inline">\(\mathbf{C}\)</span>-ийг декартын хавтгай <span class="math inline">\(\mathbf{R}^2\)</span> дээр хэд хэдэн нэмэлт бүтэц нэмсэн зүйл гэж үзэж болно. Бид нэмэх ба үгүйсгэх ойлголтоос эхэлнэ. Комплекс тооны албан бус тодорхойлолтыг ашиглавал бид <span class="math display">\[(a,b) + (c,d) = (a+bi) + (c+di) = (a+c) + (b+d)i = (a+c,b+d)\]</span> гэж, мөн үүнтэй адилаар <span class="math display">\[-(a,b) = -(a+bi) = (-a) + (-b)i = (-a,-b)\]</span> гэж хүлээж байна. Эдгээр гаргалт нь комплекс тооны албан бус тодорхойлолтыг ашигласан тул эдгээр ижилтгэл хараахан хатуу батлагдаагүй. Гэхдээ бид эдгээр ижилтгэлийг комплекс тооны системдээ <strong>кодлож</strong>, нэмэх ба үгүйсгэх ойлголтыг дээрх дүрмээр тодорхойлно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.3 (Комплекс нэмэх, үгүйсгэх, тэг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z = (a,b)\)</span> ба <span class="math inline">\(w = (c,d)\)</span> нь хоёр комплекс тоо байг. Тэдгээрийн <strong>нийлбэр</strong> <span class="math inline">\(z+w\)</span>-ийг <span class="math inline">\(z+w := (a+c,b+d)\)</span> комплекс тоо гэж тодорхойлно. Иймд жишээлбэл <span class="math inline">\((2,4)+(3,-1) = (5,3)\)</span>. Мөн <span class="math inline">\(z\)</span>-ийн <strong>үгүйсгэл</strong> <span class="math inline">\(-z\)</span>-ийг <span class="math inline">\(-z := (-a,-b)\)</span> комплекс тоо гэж тодорхойлно; жишээлбэл <span class="math inline">\(-(3,-1) = (-3,1)\)</span>. Мөн <strong>комплекс тэг</strong> <span class="math inline">\(0_{\mathbf{C}}\)</span>-ийг <span class="math inline">\(0_{\mathbf{C}} = (0,0)\)</span> комплекс тоо гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Нэмэх ойлголт нь сайн тодорхойлогдсон, ө.х. <span class="math inline">\(z = z'\)</span> ба <span class="math inline">\(w = w'\)</span> бол <span class="math inline">\(z+w = z'+w'\)</span> гэдгийг харахад хялбар. Үгүйсгэхийн хувьд ч мөн адил. Комплекс нэмэх, үгүйсгэх, тэг үйлдлүүд нь арифметикийн ердийн хуулиудыг хангана:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.6.4 (Комплекс тоо нь нэмэх бүлэг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z_1,z_2,z_3\)</span> нь комплекс тоонууд байг. Тэгвэл <span class="math inline">\(z_1+z_2 = z_2+z_1\)</span> коммутатив шинж чанар, <span class="math inline">\((z_1+z_2)+z_3 = z_1+(z_2+z_3)\)</span> ассоциатив шинж чанар, <span class="math inline">\(z_1+0_{\mathbf{C}} = 0_{\mathbf{C}}+z_1 = z_1\)</span> ижилтгэлийн шинж чанар, <span class="math inline">\(z_1+(-z_1) = (-z_1)+z_1 = 0_{\mathbf{C}}\)</span> урвуу элементийн шинж чанар биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.6.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Дараа нь комплекс үржүүлэх ба эсрэг тооны ойлголтыг тодорхойлно. Комплекс үржүүлэх дүрмийн албан бус үндэслэл нь <span class="math display">\[
+\begin{aligned}
+(a,b)\cdot(c,d) &amp;= (a+bi)(c+di) \\
+&amp;= ac + adi + bic + bidi \\
+&amp;= (ac-bd) + (ad+bc)i \\
+&amp;= (ac-bd,ad+bc),
+\end{aligned}
+\]</span> учир нь <span class="math inline">\(i^2 = -1\)</span> гэж үздэг. Иймд бид дараахь зүйлийг тодорхойлно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.5 (Комплекс үржүүлэх)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z = (a,b)\)</span> ба <span class="math inline">\(w = (c,d)\)</span> нь комплекс тоонууд байг. Тэдгээрийн <strong>үржвэр</strong> <span class="math inline">\(zw\)</span>-ийг <span class="math inline">\(zw := (ac-bd,ad+bc)\)</span> комплекс тоо гэж тодорхойлно. Мөн <strong>комплекс ижилтгэл</strong> <span class="math inline">\(1_{\mathbf{C}} := (1,0)\)</span>-ийг оруулна.</p>
+</div>
+</div>
+<p>Энэ үйлдэл сайн тодорхойлогдсон ба арифметикийн ердийн хуулиудыг хангадаг нь амархан харагдана:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.6.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z_1,z_2,z_3\)</span> нь комплекс тоонууд байг. Тэгвэл <span class="math inline">\(z_1z_2 = z_2z_1\)</span> коммутатив шинж чанар, <span class="math inline">\((z_1z_2)z_3 = z_1(z_2z_3)\)</span> ассоциатив шинж чанар, <span class="math inline">\(z_1 1_{\mathbf{C}} = 1_{\mathbf{C}}z_1 = z_1\)</span> ижилтгэлийн шинж чанар, <span class="math inline">\(z_1(z_2+z_3) = z_1z_2+z_1z_3\)</span> ба <span class="math inline">\((z_2+z_3)z_1 = z_2z_1+z_3z_1\)</span> тархах шинж чанарууд биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.6.2-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Дээрх леммийг товчхон хэлбэл <span class="math inline">\(\mathbf{C}\)</span> нь коммутатив цагираг гэж хэлж болно. Ердийн адил бид <span class="math inline">\(z-w\)</span>-ийг <span class="math inline">\(z+(-w)\)</span>-ийн товчлол болгон бичнэ.</p>
+<p>Одоо бид бодит тоо <span class="math inline">\(\mathbf{R}\)</span>-ийг комплекс тоо <span class="math inline">\(\mathbf{C}\)</span>-ийн дэд олонлогтой адилтгана: дурын бодит <span class="math inline">\(x\)</span> тоог <span class="math inline">\((x,0)\)</span> комплекс тоотой адилтгана, ө.х. <span class="math inline">\(x \equiv (x,0)\)</span>. Энэ адилтгал нь тэнцэлтэй нийцэж байгааг анхаар (<span class="math inline">\(x = y \iff (x,0) = (y,0)\)</span>), нэмэхтэй (<span class="math inline">\(x_1+x_2 = x_3 \iff (x_1,0)+(x_2,0) = (x_3,0)\)</span>), үгүйсгэхтэй (<span class="math inline">\(x = -y \iff (x,0) = -(y,0)\)</span>), үржүүлэхтэй (<span class="math inline">\(x_1x_2 = x_3 \iff (x_1,0)(x_2,0) = (x_3,0)\)</span>) нийцнэ. Иймд бид “бодит нэмэх” ба “комплекс нэмэх”-ийг ялгах шаардлагагүй болно; тэнцэл, үгүйсгэх, үржүүлэхийн хувьд ч мөн адил. Жишээлбэл, бид <span class="math inline">\(3(2,4)\)</span>-ийг 3-ыг <span class="math inline">\((3,0)\)</span> комплекс тоотой адилтгаж, <span class="math inline">\((3,0)(2,4) = (3\times 2-0\times 4, 3\times 4+0\times 2) = (6,12)\)</span> гэж тооцож болно. Мөн <span class="math inline">\(0 \equiv 0_{\mathbf{C}}\)</span> ба <span class="math inline">\(1 \equiv 1_{\mathbf{C}}\)</span> тул одооноос 0 ба 1-ийн <span class="math inline">\(\mathbf{C}\)</span> доод индексийг орхиж болно.</p>
+<p>Одоо <span class="math inline">\(i\)</span>-г <span class="math inline">\(i := (0,1)\)</span> комплекс тоо гэж тодорхойлъё. Комплекс тооны албан бус тодорхойлолтыг лемм хэлбэрээр дахин байгуулж болно:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Лемм 4.6.7.</strong> Дурын комплекс <span class="math inline">\(z \in \mathbf{C}\)</span> тоог <span class="math inline">\(z = a+bi\)</span> хэлбэрээр яг нэг хос бодит <span class="math inline">\(a,b\)</span>-ээр бичиж болно. Мөн <span class="math inline">\(i^2 = -1\)</span>, <span class="math inline">\(-z = (-1)z\)</span>.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.6.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Энэ леммийн ачаар бид комплекс тоог цаашид илүү түгээмэл <span class="math inline">\(a+bi\)</span> тэмдэглэгээгээр нэрлэж, <span class="math inline">\((a,b)\)</span> формаль тэмдэглэгээг орхино.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.8 (Бодит ба төсөөлөл хэсэг)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z\)</span> нь ямар нэг бодит <span class="math inline">\(a,b\)</span>-ийн хувьд <span class="math inline">\(z = a+bi\)</span> гэсэн дүрслэлтэй комплекс тоо байг. <span class="math inline">\(a\)</span>-г <span class="math inline">\(z\)</span>-ийн <strong>бодит хэсэг</strong> гэж нэрлэж <span class="math inline">\(\Re(z) := a\)</span> гэж тэмдэглэнэ, <span class="math inline">\(b\)</span>-г <span class="math inline">\(z\)</span>-ийн <strong>төсөөлөл хэсэг</strong> гэж нэрлэж <span class="math inline">\(\Im(z) := b\)</span> гэж тэмдэглэнэ; иймд жишээлбэл <span class="math inline">\(\Re(3+4i) = 3\)</span>, <span class="math inline">\(\Im(3+4i) = 4\)</span>, ерөнхийдөө <span class="math inline">\(z = \Re(z) + i\Im(z)\)</span>. <span class="math inline">\(z\)</span> нь бодит байх нь <span class="math inline">\(\Im(z) = 0\)</span> байхтай ижил гэдгийг анхаар. Хэрэв <span class="math inline">\(\Re(z) = 0\)</span> бол <span class="math inline">\(z\)</span>-ийг <strong>төсөөлөл</strong> гэнэ; жишээлбэл <span class="math inline">\(4i\)</span> нь төсөөлөл, харин <span class="math inline">\(3+4i\)</span> нь бодит ч, төсөөлөл ч биш, 0 нь бодит ба төсөөлөл хоёулаа. <span class="math inline">\(z\)</span>-ийн <strong>комплекс коньюгат</strong> <span class="math inline">\(\overline{z}\)</span>-ийг <span class="math inline">\(\overline{z} := \Re(z) - i\Im(z)\)</span> комплекс тоо гэж тодорхойлно; жишээлбэл <span class="math inline">\(\overline{3+4i} = 3-4i\)</span>, <span class="math inline">\(\overline{i} = -i\)</span>, <span class="math inline">\(\overline{3} = 3\)</span>.</p>
+</div>
+</div>
+<p>Комплекс коньюгатлах үйлдэл хэд хэдэн сайхан шинж чанартай:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.6.9 (Комплекс коньюгат нь инволюци)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z,w\)</span> нь комплекс тоонууд байг. Тэгвэл <span class="math inline">\(\overline{z+w} = \overline{z}+\overline{w}\)</span>, <span class="math inline">\(\overline{-z} = -\overline{z}\)</span>, <span class="math inline">\(\overline{zw} = \overline{z}\,\overline{w}\)</span>. Мөн <span class="math inline">\(\overline{\overline{z}} = z\)</span>. Эцэст нь <span class="math inline">\(\overline{z} = \overline{w}\)</span> байх нь зөвхөн <span class="math inline">\(z = w\)</span> үед, <span class="math inline">\(\overline{z} = z\)</span> байх нь зөвхөн <span class="math inline">\(z\)</span> бодит үед биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.6.4-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Абсолют утга <span class="math inline">\(|x|\)</span> гэсэн ойлголтыг 4.3.1-р тодорхойлолтод рационал <span class="math inline">\(x\)</span>-ийн хувьд тодорхойлсон бөгөөд энэ тодорхойлолт бодит тоо руу тодорхой байдлаар өргөждөг. Гэхдээ бид энэ тодорхойлолтыг комплекс тоо руу шууд өргөтгөж чадахгүй, учир нь ихэнх комплекс тоо эерэг ч, сөрөг ч биш. (Жишээлбэл, бид <span class="math inline">\(i\)</span>-г эерэг эсвэл сөрөг тоо гэж ангилдаггүй; яагаад гэдгийг Дасгал 4.6.11-ээс үзнэ үү.) Гэхдээ бид абсолют утгыг 5.6.4-ийн <span class="math inline">\(|x| = \sqrt{x^2}\)</span> томьёог ерөнхийлж тодорхойлж болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.10 (Комплекс абсолют утга)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z = a+bi\)</span> нь комплекс тоо байг. <span class="math inline">\(z\)</span>-ийн <strong>абсолют утга</strong> <span class="math inline">\(|z|\)</span>-ийг <span class="math inline">\(|z| := \sqrt{a^2+b^2} = (a^2+b^2)^{1/2}\)</span> бодит тоо гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Дасгал 5.6.4-өөс харвал абсолют утгын энэ ойлголт нь бодит абсолют утгын ойлголтыг ерөнхийлж байна. Абсолют утга нь өөр хэд хэдэн сайн шинж чанартай:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.6.11 (Комплекс абсолют утгын шинж чанарууд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z,w\)</span> нь комплекс тоонууд байг. Тэгвэл <span class="math inline">\(|z|\)</span> нь сөрөг биш бодит тоо бөгөөд <span class="math inline">\(|z| = 0\)</span> байх нь зөвхөн <span class="math inline">\(z = 0\)</span> үед биелнэ. Мөн <span class="math inline">\(z\overline{z} = |z|^2\)</span> ижилтгэл, улмаар <span class="math inline">\(|z| = \sqrt{z\overline{z}}\)</span> байна. Үүний үр дагавар болгон <span class="math inline">\(|zw| = |z||w|\)</span> ба <span class="math inline">\(|\overline{z}| = |z|\)</span>. Эцэст нь <span class="math display">\[-|z| \le \Re(z) \le |z|; \quad -|z| \le \Im(z) \le |z|; \quad |z| \le |\Re(z)| + |\Im(z)|\]</span> тэнцэтгэлгүй байдал, мөн <span class="math inline">\(|z+w| \le |z|+|w|\)</span> гурвалжны тэнцэтгэлгүй байдал биелнэ.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.6.6-г үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Абсолют утгын ойлголтыг ашиглан эсрэг тооны ойлголтыг тодорхойлж болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.12 (Комплекс эсрэг тоо)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z\)</span> нь тэгээс ялгаатай комплекс тоо байг. <span class="math inline">\(z\)</span>-ийн <strong>эсрэг тоо</strong> <span class="math inline">\(z^{-1}\)</span>-ийг <span class="math inline">\(z^{-1} := |z|^{-2}\overline{z}\)</span> комплекс тоо гэж тодорхойлно (<span class="math inline">\(|z|^{-2}\)</span> нь эерэг бодит тоо болохыг анхаар, учир нь <span class="math inline">\(|z|\)</span> эерэг; Лемм 4.6.11-ийг үзнэ үү). Иймд жишээлбэл <span class="math inline">\((1+2i)^{-1} = |1+2i|^{-2}(1-2i) = (1^2+2^2)^{-1}(1-2i) = \frac{1}{5} - \frac{2}{5}i\)</span>. Хэрэв <span class="math inline">\(z\)</span> тэг бол <span class="math inline">\(z = 0\)</span> бөгөөд бид <span class="math inline">\(0^{-1}\)</span>-ийг тодорхойлоогүй орхино.</p>
+</div>
+</div>
+<p>Тодорхойлолт ба Лемм 4.6.11-ээс харвал <span class="math display">\[zz^{-1} = z^{-1}z = |z|^{-2}\overline{z}z = |z|^{-2}|z|^2 = 1,\]</span> улмаар <span class="math inline">\(z^{-1}\)</span> нь үнэхээр <span class="math inline">\(z\)</span>-ийн эсрэг тоо юм. Иймд бид <span class="math inline">\(w \ne 0\)</span> байх дурын хоёр комплекс <span class="math inline">\(z,w\)</span>-ийн хувьд <span class="math inline">\(z/w := zw^{-1}\)</span> гэсэн ердийн томьёогоор <span class="math inline">\(z/w\)</span> ногдворын ойлголтыг тодорхойлж болно.</p>
+<p>Комплекс тоонд <span class="math inline">\(d(z,w) = |z-w|\)</span> гэж тодорхойлсон зай өгч болно.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.6.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Комплекс тоо <span class="math inline">\(\mathbf{C}\)</span> нь <span class="math inline">\(d\)</span> зайтайгаар метрик огторгуй болно. Хэрэв <span class="math inline">\((z_n)_{n=1}^\infty\)</span> нь комплекс тоонуудын дараалал, <span class="math inline">\(z\)</span> нь өөр комплекс тоо бол энэ метрик огторгуйд <span class="math inline">\(\lim_{n\to\infty} z_n = z\)</span> байх нь <span class="math inline">\(\lim_{n\to\infty}\Re(z_n) = \Re(z)\)</span> ба <span class="math inline">\(\lim_{n\to\infty}\Im(z_n) = \Im(z)\)</span> байхтай зайлшгүй бөгөөд хүрэлцээтэй.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.6.9-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Бидний тодорхойлолтын сонголтоор комплекс тооны <span class="math inline">\(\mathbf{C}\)</span> огторгуй нь Евклидийн хавтгай <span class="math inline">\(\mathbf{R}^2\)</span>-тай (метрик огторгуй гэж) ижил гэдгийг анхаар; учир нь <span class="math inline">\((a,b)\)</span> ба <span class="math inline">\((a',b')\)</span> хоёр комплекс тооны хоорондын комплекс зай нь эдгээр цэгийн хоорондын <span class="math inline">\(\sqrt{(a-a')^2+(b-b')^2}\)</span> Евклидийн зайтай яг ижил. Иймд <span class="math inline">\(\mathbf{R}^2\)</span>-ийн биелүүлдэг метрик шинж чанар бүрийг <span class="math inline">\(\mathbf{C}\)</span> ч мөн биелүүлнэ; жишээлбэл <span class="math inline">\(\mathbf{C}\)</span> нь бүрэн ба холбоост, гэхдээ компакт биш.</p>
+<p>Мөн бидэнд ердийн хязгаарын хуулиуд бий:</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.6.14 (Комплекс хязгаарын хуулиуд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\((z_n)_{n=1}^\infty\)</span> ба <span class="math inline">\((w_n)_{n=1}^\infty\)</span> нь нийлэгч комплекс тоонуудын дараалал, <span class="math inline">\(c\)</span> нь комплекс тоо байг. Тэгвэл <span class="math inline">\((z_n+w_n)_{n=1}^\infty\)</span>, <span class="math inline">\((z_n-w_n)_{n=1}^\infty\)</span>, <span class="math inline">\((cz_n)_{n=1}^\infty\)</span>, <span class="math inline">\((z_nw_n)_{n=1}^\infty\)</span>, <span class="math inline">\((\overline{z_n})_{n=1}^\infty\)</span> дарааллууд ч мөн нийлэх ба <span class="math display">\[
+\begin{aligned}
+\lim_{n\to\infty} z_n + w_n &amp;= \lim_{n\to\infty} z_n + \lim_{n\to\infty} w_n, \\
+\lim_{n\to\infty} z_n - w_n &amp;= \lim_{n\to\infty} z_n - \lim_{n\to\infty} w_n, \\
+\lim_{n\to\infty} cz_n &amp;= c\lim_{n\to\infty} z_n, \\
+\lim_{n\to\infty} z_nw_n &amp;= \left(\lim_{n\to\infty} z_n\right)\left(\lim_{n\to\infty} w_n\right), \\
+\lim_{n\to\infty}\overline{z_n} &amp;= \overline{\lim_{n\to\infty} z_n}.
+\end{aligned}
+\]</span> Мөн хэрэв <span class="math inline">\(w_n\)</span> бүр тэгээс ялгаатай бөгөөд <span class="math inline">\(\lim_{n\to\infty} w_n\)</span> ч мөн тэгээс ялгаатай бол <span class="math inline">\((z_n/w_n)_{n=1}^\infty\)</span> ч мөн нийлэгч дараалал бөгөөд <span class="math display">\[\lim_{n\to\infty} z_n/w_n = \left(\lim_{n\to\infty} z_n\right)/\left(\lim_{n\to\infty} w_n\right).\]</span></p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.6.10-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Бодит ба комплекс тооны системүүд үнэндээ нэлээд төстэй болохыг анхаар; хоёулаа арифметикийн ижил төстэй хуулиудыг хангадаг ба метрик огторгуй гэж ижил төстэй бүтэцтэй. Үнэндээ энэ номд бодит утгатай функцүүдийн хувьд батлагдсан олон үр дүн комплекс утгатай функцүүдийн хувьд ч хүчинтэй; баталгаанд “бодит” гэсэн үгийг “комплекс” гэж сольчихоод бусад дэлгэрэнгүйг хэвээр үлдээхэд л болно. Эсвэл хүн комплекс утгатай <span class="math inline">\(f\)</span> функцийг <span class="math inline">\(\Re(f)\)</span>, <span class="math inline">\(\Im(f)\)</span> бодит ба төсөөлөл хэсгүүдэд хувааж, <span class="math inline">\(f = \Re(f) + i\Im(f)\)</span> гэж бичээд, комплекс утгатай <span class="math inline">\(f\)</span>-ийн үр дүнг <span class="math inline">\(\Re(f)\)</span>, <span class="math inline">\(\Im(f)\)</span> бодит утгатай функцүүдийн харгалзах үр дүнгээс гаргаж болно. Жишээлбэл, 3-р бүлгийн цэгэн ба жигд нийлэлтийн онол, эсвэл энэ бүлгийн зэрэгт цувааны онол нь комплекс утгатай функцүүд рүү ямар ч хүндрэлгүйгээр өргөжинө. Ялангуяа комплекс экспоненциал функцийг бодит тоонуудын хувьд хийсэнтэй яг ижил аргаар тодорхойлж болно:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.6.15 (Комплекс экспоненциал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z\)</span> нь комплекс тоо байг. <span class="math inline">\(\exp(z)\)</span> функцийг <span class="math display">\[\exp(z) := \sum_{n=0}^{\infty}\frac{z^n}{n!}\]</span> томьёогоор тодорхойлно.</p>
+</div>
+</div>
+<p>Өгүүлбэр 4.5.4-өөс санаа авч, бид <span class="math inline">\(\exp(z)\)</span> ба <span class="math inline">\(e^z\)</span>-ийг сольж ашиглана. Комплекс <span class="math inline">\(z\)</span> ба бодит <span class="math inline">\(a &gt; 0\)</span>-ийн хувьд <span class="math inline">\(a^z\)</span>-ийг ч мөн тодорхойлж болох боловч энэ номд бидэнд хэрэггүй.</p>
+<p>Комплекс цувааны харьцааны шалгуурыг томьёолж, баталж, <span class="math inline">\(\exp(z)\)</span> нь <span class="math inline">\(z\)</span> бүрийн хувьд нийлдэг гэдгийг харуулахад ашиглаж болно. Теорем 4.5.2-ын олон шинж чанар хэвээр байх нь харагдаж байна: жишээлбэл <span class="math inline">\(\exp(z+w) = \exp(z)\exp(w)\)</span>; Дасгал 4.6.12-ыг үзнэ үү. (Бусад шинж чанарууд нь комплекс ялгах ба комплекс интегралчлал шаарддаг боловч эдгээр сэдэв энэ номын хүрээнээс гадуур.) Өөр нэг сонирхолтой ажиглалт нь <span class="math inline">\(\exp(\overline{z}) = \overline{\exp(z)}\)</span>; үүнийг <span class="math inline">\(\sum_{n=0}^N \frac{z^n}{n!}\)</span> хэсэгчилсэн нийлбэрийг коньюгатлаж, <span class="math inline">\(N \to \infty\)</span> үед хязгаар авах замаар харж болно.</p>
+<p>Комплекс логарифм нь нэлээд нарийн байдаг, гол төлөв <span class="math inline">\(\exp\)</span> нь урвуулагдахгүй болсон, мөн логарифмын янз бүрийн зэрэгт цуваа нь зөвхөн төгсгөлөг нийлэлтийн радиустай (хязгааргүй радиустай <span class="math inline">\(\exp\)</span>-ээс ялгаатай). Энэ нэлээд нарийн асуудал энэ номын хүрээнээс гадуур тул энд хэлэлцэхгүй.</p>
+<section id="дасгалууд-4" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-4">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 4.6.1.</strong> Лемм 4.6.4-ийг батал.</li>
+<li><strong>Дасгал 4.6.2.</strong> Лемм 4.6.6-г батал.</li>
+<li><strong>Дасгал 4.6.3.</strong> Лемм 4.6.7-г батал.</li>
+<li><strong>Дасгал 4.6.4.</strong> Лемм 4.6.9-ийг батал.</li>
+<li><strong>Дасгал 4.6.5.</strong> <span class="math inline">\(z\)</span> нь комплекс тоо бол <span class="math inline">\(\Re(z) = \frac{z+\overline{z}}{2}\)</span> ба <span class="math inline">\(\Im(z) = \frac{z-\overline{z}}{2i}\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 4.6.6.</strong> Лемм 4.6.11-ийг батал. (Зөвлөмж: гурвалжны тэнцэтгэлгүй байдлыг батлахын тулд эхлээд <span class="math inline">\(\Re(z\overline{w}) \le |z||w|\)</span>, улмаар (Дасгал 4.6.5-аас) <span class="math inline">\(z\overline{w} + \overline{z}w \le 2|z||w|\)</span> гэдгийг батал. Дараа нь энэ тэнцэтгэлгүй байдлын хоёр талд <span class="math inline">\(|z|^2+|w|^2\)</span>-ийг нэм.)</li>
+<li><strong>Дасгал 4.6.7.</strong> <span class="math inline">\(z,w\)</span> нь <span class="math inline">\(w \ne 0\)</span> байх комплекс тоонууд бол <span class="math inline">\(|z/w| = |z|/|w|\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 4.6.8.</strong> <span class="math inline">\(z,w\)</span> нь тэгээс ялгаатай комплекс тоонууд байг. <span class="math inline">\(|z+w| = |z|+|w|\)</span> байх нь <span class="math inline">\(z = cw\)</span> байх эерэг бодит <span class="math inline">\(c &gt; 0\)</span> оршин байхтай зайлшгүй бөгөөд хүрэлцээтэй гэдгийг харуул.</li>
+<li><strong>Дасгал 4.6.9.</strong> Лемм 4.6.13-ыг батал.</li>
+<li><strong>Дасгал 4.6.10.</strong> Лемм 4.6.14-ийг батал. (Зөвлөмж: <span class="math inline">\(z_n\)</span> ба <span class="math inline">\(w_n\)</span>-ийг бодит ба төсөөлөл хэсгүүдэд хувааж, ердийн хязгаарын хуулиуд, Лемма 6.1.19, Лемма 4.6.13-тай хослуул.)</li>
+<li><strong>Дасгал 4.6.11.</strong> Энэ дасгалын зорилго нь комплекс тоог эерэг ба сөрөг хэсгүүдэд хуваахыг яагаад оролддоггүйг тайлбарлах юм. “Эерэг комплекс тоо” ба “сөрөг комплекс тоо” гэсэн ойлголт дараах боломжийн аксиомуудыг хангадаг байсан гэж үзье (Өгүүлбэр 4.2.9-тэй харьцуул):
+<ul>
+<li>(Трихотоми) Комплекс <span class="math inline">\(z\)</span> бүрийн хувьд дараах өгүүлбэрүүдийн яг нэг нь үнэн: <span class="math inline">\(z\)</span> эерэг, <span class="math inline">\(z\)</span> сөрөг, <span class="math inline">\(z\)</span> тэг.</li>
+<li>(Үгүйсгэл) Хэрэв <span class="math inline">\(z\)</span> эерэг комплекс тоо бол <span class="math inline">\(-z\)</span> сөрөг; хэрэв <span class="math inline">\(z\)</span> сөрөг комплекс тоо бол <span class="math inline">\(-z\)</span> эерэг.</li>
+<li>(Нэмэх) Хэрэв <span class="math inline">\(z\)</span> ба <span class="math inline">\(w\)</span> эерэг комплекс тоонууд бол <span class="math inline">\(z+w\)</span> ч мөн эерэг.</li>
+<li>(Үржүүлэх) Хэрэв <span class="math inline">\(z\)</span> ба <span class="math inline">\(w\)</span> эерэг комплекс тоонууд бол <span class="math inline">\(zw\)</span> ч мөн эерэг. Эдгээр дөрвөн аксиом нийцэхгүй, ө.х. эдгээр аксиомыг ашиглан зөрчил гаргаж болохыг харуул. (Зөвлөмж: эхлээд аксиомуудаар 1 эерэг гэж гарга, дараа нь <span class="math inline">\(-1\)</span> сөрөг гэж дүгнэ. Дараа нь трихотомийн аксиомыг <span class="math inline">\(z = i\)</span> үед хэрэглэж, гурван тохиолдлын аль нэгэнд зөрчил гарга.)</li>
+</ul></li>
+<li><strong>Дасгал 4.6.12.</strong> Комплекс цувааны харьцааны шалгуурыг баталж, комплекс экспоненциалыг тодорхойлоход ашигласан цуваа абсолют нийлдэг гэдгийг харуул. Дараа нь бүх комплекс <span class="math inline">\(z,w\)</span>-ийн хувьд <span class="math inline">\(\exp(z+w) = \exp(z)\exp(w)\)</span> гэдгийг батал.</li>
+</ul>
+</section>
+</section>
+<section id="тригонометрийн-функцүүд" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="тригонометрийн-функцүүд"><span class="header-section-number">5.7</span> Тригонометрийн функцүүд</h2>
+<p>Одоо бид экспоненциал ба логарифм функцүүдийн дараа хамгийн чухал тусгай функцүүдийн класс болох <strong>тригонометрийн функцүүд</strong>-ийн тухай ярина. (Математикт өөр олон хэрэгтэй тусгай функцүүд байдаг, жишээлбэл гипербол тригонометрийн функцүүд, гипергеометр функцүүд, гамма ба зета функцүүд, эллиптик функцүүд, гэхдээ тэдгээр нь хамаагүй ховор тохиолддог тул энд хэлэлцэхгүй.)</p>
+<p>Тригонометрийн функцүүдийг ихэвчлэн геометрийн ойлголтууд, ялангуяа тойрог, гурвалжин, өнцгүүдийг ашиглан тодорхойлдог. Гэхдээ тэдгээрийг илүү аналитик ойлголтууд, ялангуяа (комплекс) экспоненциал функцийг ашиглан ч тодорхойлж болно.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.7.1 (Тригонометрийн функцүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(z\)</span> нь комплекс тоо байг. Тэгвэл бид <span class="math display">\[\cos(z) := \frac{e^{iz}+e^{-iz}}{2}\]</span> ба <span class="math display">\[\sin(z) := \frac{e^{iz}-e^{-iz}}{2i}\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Бид <span class="math inline">\(\cos\)</span> ба <span class="math inline">\(\sin\)</span>-ийг тус тусдаа <strong>косинус</strong> ба <strong>синус</strong> функц гэж нэрлэдэг.</p>
+<p>Эдгээр томьёог Леонард Эйлер (1707–1783) 1748 онд нээж, комплекс экспоненциал ба тригонометрийн функцүүдийн хоорондын холбоог таньсан. Бид синус ба косинусыг комплекс <span class="math inline">\(z\)</span>-ийн хувьд тодорхойлсон тул бодит <span class="math inline">\(x\)</span>-ийн хувьд ч автоматаар тодорхойлсон гэдгийг анхаар. Үнэндээ ихэнх хэрэглээнд хүн тригонометрийн функцүүдийг зөвхөн бодит тоон дээр хэрэглэх үед л сонирхдог.</p>
+<p><span class="math inline">\(\exp\)</span>-ийн зэрэгт цувааны тодорхойлолтоос <span class="math display">\[e^{iz} = 1 + iz - \frac{z^2}{2!} - \frac{iz^3}{3!} + \frac{z^4}{4!} + \cdots\]</span> ба <span class="math display">\[e^{-iz} = 1 - iz - \frac{z^2}{2!} + \frac{iz^3}{3!} + \frac{z^4}{4!} - \cdots\]</span> байх тул дээрх томьёонуудаас <span class="math display">\[\cos(z) = 1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \cdots = \sum_{n=0}^{\infty}\frac{(-1)^nz^{2n}}{(2n)!}\]</span> ба <span class="math display">\[\sin(z) = z - \frac{z^3}{3!} + \frac{z^5}{5!} - \cdots = \sum_{n=0}^{\infty}\frac{(-1)^nz^{2n+1}}{(2n+1)!}\]</span> гарна.</p>
+<p>Ялангуяа <span class="math inline">\(x\)</span> бодит үед <span class="math inline">\(\cos(x)\)</span> ба <span class="math inline">\(\sin(x)\)</span> үргэлж бодит байна. Харьцааны шалгуураас <span class="math inline">\(\sum_{n=0}^\infty \frac{(-1)^nz^{2n}}{(2n)!}\)</span>, <span class="math inline">\(\sum_{n=0}^\infty \frac{(-1)^nz^{2n+1}}{(2n+1)!}\)</span> хоёр цуваа <span class="math inline">\(z\)</span> бүрийн хувьд абсолют нийлдэг, улмаар <span class="math inline">\(\sin\)</span> ба <span class="math inline">\(\cos\)</span> нь 0 дээр, хязгааргүй нийлэлтийн радиустай бодит аналитик функцүүд болохыг харна. Дасгал 4.2.8-аас <span class="math inline">\(\sin\)</span> ба <span class="math inline">\(\cos\)</span> функцүүд <span class="math inline">\(\mathbf{R}\)</span> бүхэлдээ бодит аналитик гэдгийг харна. (Тэдгээр нь <span class="math inline">\(\mathbf{C}\)</span> бүхэлдээ комплекс аналитик ч мөн, гэхдээ бид үүнийг энэ номд авч үзэхгүй.) Ялангуяа <span class="math inline">\(\sin\)</span> ба <span class="math inline">\(\cos\)</span> функцүүд тасралтгүй ба ялгагдана.</p>
+<p>Синус ба косинусын зарим үндсэн шинж чанарыг доор жагсаав.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 4.7.2 (Тригонометрийн ижилтгэлүүд)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x,y\)</span> нь бодит тоонууд байг.</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(\sin(x)^2+\cos(x)^2 = 1\)</span>. Ялангуяа бүх <span class="math inline">\(x \in \mathbf{R}\)</span>-ийн хувьд <span class="math inline">\(\sin(x) \in [-1,1]\)</span> ба <span class="math inline">\(\cos(x) \in [-1,1]\)</span>.</li>
+<li><strong>(б)</strong> <span class="math inline">\(\sin'(x) = \cos(x)\)</span> ба <span class="math inline">\(\cos'(x) = -\sin(x)\)</span>.</li>
+<li><strong>(в)</strong> <span class="math inline">\(\sin(-x) = -\sin(x)\)</span> ба <span class="math inline">\(\cos(-x) = \cos(x)\)</span>.</li>
+<li><strong>(г)</strong> <span class="math inline">\(\cos(x+y) = \cos(x)\cos(y)-\sin(x)\sin(y)\)</span> ба <span class="math inline">\(\sin(x+y) = \sin(x)\cos(y)+\cos(x)\sin(y)\)</span>.</li>
+<li><strong>(д)</strong> <span class="math inline">\(\sin(0) = 0\)</span> ба <span class="math inline">\(\cos(0) = 1\)</span>.</li>
+<li><strong>(е)</strong> <span class="math inline">\(e^{ix} = \cos(x)+i\sin(x)\)</span> ба <span class="math inline">\(e^{-ix} = \cos(x)-i\sin(x)\)</span>. Ялангуяа <span class="math inline">\(\cos(x) = \Re(e^{ix})\)</span> ба <span class="math inline">\(\sin(x) = \Im(e^{ix})\)</span>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.7.1-ийг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Одоо бид <span class="math inline">\(\sin\)</span> ба <span class="math inline">\(\cos\)</span>-ийн өөр хэд хэдэн шинж чанарыг тайлбарлана.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Лемм 4.7.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sin(x) = 0\)</span> байх эерэг <span class="math inline">\(x\)</span> тоо оршин байна.</p>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Зөрчилд хүргэхийн тулд бүх <span class="math inline">\(x \in (0,\infty)\)</span>-ийн хувьд <span class="math inline">\(\sin(x) \ne 0\)</span> гэж үзье. Энэ нь бүх <span class="math inline">\(x \in (0,\infty)\)</span>-ийн хувьд <span class="math inline">\(\cos(x) \ne 0\)</span> гэдгийг ч илэрхийлнэ гэдгийг ажигла; учир нь <span class="math inline">\(\cos(x) = 0\)</span> бол Теорем 4.7.2(г)-ээр <span class="math inline">\(\sin(2x) = 0\)</span> болно (яагаад?). <span class="math inline">\(\cos(0) = 1\)</span> тул завсрын утгын теоремоор (Теорем 9.7.1) бүх <span class="math inline">\(x &gt; 0\)</span>-ийн хувьд <span class="math inline">\(\cos(x) &gt; 0\)</span> гэж гарна (яагаад?). Мөн <span class="math inline">\(\sin(0) = 0\)</span>, <span class="math inline">\(\sin'(0) = 1 &gt; 0\)</span> тул <span class="math inline">\(\sin\)</span> нь 0-ийн ойролцоо өсөж байгаа, улмаар 0-ийн баруун талд эерэг байна. Завсрын утгын теоремоор дахин бүх <span class="math inline">\(x &gt; 0\)</span>-ийн хувьд <span class="math inline">\(\sin(x) &gt; 0\)</span> гэж дүгнэнэ (эсрэг тохиолдолд <span class="math inline">\(\sin\)</span> нь <span class="math inline">\((0,\infty)\)</span> дээр тэгтэй байх байсан).</p>
+<p>Ялангуяа хэрэв бид котангенс функцийг <span class="math inline">\(\cot(x) := \cos(x)/\sin(x)\)</span> гэж тодорхойлбол <span class="math inline">\(\cot(x)\)</span> нь <span class="math inline">\((0,\infty)\)</span> бүхэлдээ эерэг ба ялгагдана. Харьцааны дүрэм (Теорем 10.1.13(h)) ба Теорем 4.7.2-оос <span class="math inline">\(\cot(x)\)</span>-ийн уламжлал нь <span class="math inline">\(-1/\sin(x)^2\)</span> болохыг харна (яагаад?). Ялангуяа бүх <span class="math inline">\(x &gt; 0\)</span>-ийн хувьд <span class="math inline">\(\cot'(x) \le -1\)</span>. Интегралын үндсэн теоремоор (Теорем 11.9.1) энэ нь бүх <span class="math inline">\(x &gt; 0\)</span> ба <span class="math inline">\(s &gt; 0\)</span>-ийн хувьд <span class="math inline">\(\cot(x+s) \le \cot(x)-s\)</span> гэдгийг илэрхийлнэ. Гэхдээ <span class="math inline">\(s \to \infty\)</span> үед энэ нь <span class="math inline">\(\cot\)</span> нь <span class="math inline">\((0,\infty)\)</span> дээр эерэг гэсэн бидний мэдэгдэлтэй зөрчилдөнө (яагаад?).</p>
+<p><span class="math inline">\(E\)</span> нь <span class="math inline">\(E := \{x \in (0,+\infty) : \sin(x) = 0\}\)</span> олонлог байг; ө.х. <span class="math inline">\(E\)</span> нь <span class="math inline">\(\sin\)</span>-ийг <span class="math inline">\((0,+\infty)\)</span> дээр тэг болгодог язгууруудын олонлог. Лемм 4.7.3-аар <span class="math inline">\(E\)</span> хоосон биш. <span class="math inline">\(\sin'(0) &gt; 0\)</span> тул <span class="math inline">\(E \subseteq [c,+\infty)\)</span> байх <span class="math inline">\(c &gt; 0\)</span> оршин байна (Дасгал 4.7.2-ыг үзнэ үү). Мөн <span class="math inline">\(\sin\)</span> нь <span class="math inline">\([c,+\infty)\)</span> дээр тасралтгүй тул <span class="math inline">\(E\)</span> нь <span class="math inline">\([c,+\infty)\)</span> дотор битүү (яагаад? Теорем 2.1.5(г)-ийг ашигла). <span class="math inline">\([c,+\infty)\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-д битүү тул <span class="math inline">\(E\)</span> нь <span class="math inline">\(\mathbf{R}\)</span>-д битүү гэж дүгнэнэ. Иймд <span class="math inline">\(E\)</span> өөрийн бүх наалдамхай цэгийг агуулах ба улмаар <span class="math inline">\(\inf(E)\)</span>-ийг агуулна. Иймд хэрэв бид дараах тодорхойлолтыг хийвэл:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Тодорхойлолт 4.7.4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\pi\)</span> тоог <span class="math display">\[\pi := \inf\{x \in (0,\infty) : \sin(x) = 0\}\]</span> гэж тодорхойлно.</p>
+</div>
+</div>
+<p>Тэгвэл <span class="math inline">\(\pi \in E \subseteq [c,+\infty)\)</span> (улмаар ялангуяа <span class="math inline">\(\pi &gt; 0\)</span>) ба <span class="math inline">\(\sin(\pi) = 0\)</span>. <span class="math inline">\(\pi\)</span>-ийн тодорхойлолтоор <span class="math inline">\(\sin\)</span> нь <span class="math inline">\((0,\pi)\)</span> дээр язгуургүй байх ёстой, улмаар ялангуяа <span class="math inline">\((0,\pi)\)</span> дээр эерэг байна (Лемм 4.7.3-ын завсрын утгын теоремыг ашигласан үндэслэлтэй харьцуул). <span class="math inline">\(\cos'(x) = -\sin(x)\)</span> тул <span class="math inline">\(\cos\)</span> нь <span class="math inline">\((0,\pi)\)</span> дээр хатуу буурна. <span class="math inline">\(\cos(0) = 1\)</span> тул ялангуяа <span class="math inline">\(\cos(\pi) &lt; 1\)</span>; <span class="math inline">\(\sin^2(\pi)+\cos^2(\pi) = 1\)</span> ба <span class="math inline">\(\sin(\pi) = 0\)</span> тул <span class="math inline">\(\cos(\pi) = -1\)</span> гэж дүгнэнэ.</p>
+<p>Ялангуяа бид Эйлерийн алдартай томьёотой болно: <span class="math display">\[e^{\pi i} = \cos(\pi)+i\sin(\pi) = -1.\]</span></p>
+<p>Одоо бид синус ба косинусын өөр хэд хэдэн шинж чанараар төгсгөе.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Теорем 4.7.5 (Тригонометрийн функцүүдийн үелэх байдал)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x\)</span> нь бодит тоо байг.</p>
+<ul>
+<li><strong>(а)</strong> <span class="math inline">\(\cos(x+\pi) = -\cos(x)\)</span> ба <span class="math inline">\(\sin(x+\pi) = -\sin(x)\)</span>. Ялангуяа <span class="math inline">\(\cos(x+2\pi) = \cos(x)\)</span> ба <span class="math inline">\(\sin(x+2\pi) = \sin(x)\)</span>, ө.х. <span class="math inline">\(\sin\)</span> ба <span class="math inline">\(\cos\)</span> нь <span class="math inline">\(2\pi\)</span> үетэй үелэх функцүүд.</li>
+<li><strong>(б)</strong> <span class="math inline">\(\sin(x) = 0\)</span> байх нь <span class="math inline">\(x/\pi\)</span> нь бүхэл тоо байхтай зайлшгүй бөгөөд хүрэлцээтэй.</li>
+<li><strong>(в)</strong> <span class="math inline">\(\cos(x) = 0\)</span> байх нь <span class="math inline">\(x/\pi\)</span> нь бүхэл тоо дээр <span class="math inline">\(1/2\)</span>-ыг нэмсэн тоо байхтай зайлшгүй бөгөөд хүрэлцээтэй.</li>
+</ul>
+</div>
+</div>
+<p><strong>Баталгаа.</strong> Дасгал 4.7.3-ыг үзнэ үү. <span class="math inline">\(\square\)</span></p>
+<p>Мэдээж бид бусад бүх тригонометрийн функцүүдийг тодорхойлж болно: тангенс, котангенс, секанс, косеканс, мөн тригонометрийн бүх танил ижилтгэлүүдийг гаргаж болно; үүний зарим жишээг дасгалууд дээр өгсөн.</p>
+<section id="дасгалууд-5" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="дасгалууд-5">Дасгалууд</h3>
+<ul>
+<li><strong>Дасгал 4.7.1.</strong> Теорем 4.7.2-ыг батал. (Зөвлөмж: боломжтой бол бүх зүйлийг экспоненциалаар бич.)</li>
+<li><strong>Дасгал 4.7.2.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math inline">\(x_0\)</span> дээр ялгагдах, <span class="math inline">\(f(x_0) = 0\)</span>, <span class="math inline">\(f'(x_0) \ne 0\)</span> байх функц байг. <span class="math inline">\(0 &lt; |x_0-y| &lt; c\)</span> байх бүх <span class="math inline">\(y\)</span>-ийн хувьд <span class="math inline">\(f(y)\)</span> тэгээс ялгаатай байх <span class="math inline">\(c &gt; 0\)</span> оршин байна гэдгийг харуул. Ялангуяа <span class="math inline">\(0 &lt; x &lt; c\)</span> байх бүх <span class="math inline">\(x\)</span>-ийн хувьд <span class="math inline">\(\sin(x) \ne 0\)</span> байх <span class="math inline">\(c &gt; 0\)</span> оршин байна гэж дүгнэ.</li>
+<li><strong>Дасгал 4.7.3.</strong> Теорем 4.7.5-ыг батал. (Зөвлөмж: (в)-ийн хувьд эхлээд <span class="math inline">\(\sin(\pi/2)\)</span> ба <span class="math inline">\(\cos(\pi/2)\)</span>-ийг тооцож, дараа нь <span class="math inline">\(\cos(x)\)</span>-ийг <span class="math inline">\(\sin(x+\pi/2)\)</span>-той холбо.)</li>
+<li><strong>Дасгал 4.7.4.</strong> <span class="math inline">\(x,y\)</span> нь <span class="math inline">\(x^2+y^2 = 1\)</span> байх бодит тоонууд байг. <span class="math inline">\(x = \sin(\theta)\)</span> ба <span class="math inline">\(y = \cos(\theta)\)</span> байх яг нэг бодит <span class="math inline">\(\theta \in (-\pi,\pi]\)</span> оршин байна гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(x,y\)</span> эерэг, сөрөг эсвэл тэг байхаас хамаарч тохиолдлуудад хуваах шаардлагатай байж магадгүй.)</li>
+<li><strong>Дасгал 4.7.5.</strong> <span class="math inline">\(r,s &gt; 0\)</span> нь эерэг бодит тоонууд, <span class="math inline">\(\theta,\alpha\)</span> нь бодит тоонууд бөгөөд <span class="math inline">\(re^{i\theta} = se^{i\alpha}\)</span> байг. Тэгвэл <span class="math inline">\(r = s\)</span> ба ямар нэг бүхэл <span class="math inline">\(k\)</span>-ийн хувьд <span class="math inline">\(\theta = \alpha+2\pi k\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 4.7.6.</strong> <span class="math inline">\(z\)</span> нь тэгээс ялгаатай комплекс тоо байг. Дасгал 4.7.4-ийг ашиглан <span class="math inline">\(r &gt; 0\)</span>, <span class="math inline">\(\theta \in (-\pi,\pi]\)</span>, <span class="math inline">\(z = re^{i\theta}\)</span> байх яг нэг хос бодит <span class="math inline">\(r,\theta\)</span> оршин байна гэдгийг харуул. (Үүнийг заримдаа <span class="math inline">\(z\)</span>-ийн <strong>стандарт туйлын дүрслэл</strong> гэдэг.)</li>
+<li><strong>Дасгал 4.7.7.</strong> Дурын бодит <span class="math inline">\(\theta\)</span> ба бүхэл <span class="math inline">\(n\)</span>-ийн хувьд <strong>де Муаврын ижилтгэлүүд</strong>-ийг батал: <span class="math display">\[\cos(n\theta) = \Re((\cos\theta+i\sin\theta)^n); \quad \sin(n\theta) = \Im((\cos\theta+i\sin\theta)^n).\]</span></li>
+<li><strong>Дасгал 4.7.8.</strong> <span class="math inline">\(\tan : (-\pi/2,\pi/2) \to \mathbf{R}\)</span> нь <span class="math inline">\(\tan(x) := \sin(x)/\cos(x)\)</span> тангенс функц байг. <span class="math inline">\(\tan\)</span> нь ялгагдах ба монотон өсөх, <span class="math inline">\(\frac{d}{dx}\tan(x) = 1+\tan(x)^2\)</span>, мөн <span class="math inline">\(\lim_{x\to\pi/2}\tan(x) = +\infty\)</span>, <span class="math inline">\(\lim_{x\to-\pi/2}\tan(x) = -\infty\)</span> гэдгийг харуул. <span class="math inline">\(\tan\)</span> нь үнэндээ <span class="math inline">\((-\pi/2,\pi/2) \to \mathbf{R}\)</span> биекци бөгөөд урвуу функц <span class="math inline">\(\tan^{-1} : \mathbf{R} \to (-\pi/2,\pi/2)\)</span>-тэй (үүнийг <strong>арктангенс функц</strong> гэдэг) гэж дүгнэ. <span class="math inline">\(\tan^{-1}\)</span> нь ялгагдах ба <span class="math inline">\(\frac{d}{dx}\tan^{-1}(x) = \frac{1}{1+x^2}\)</span> гэдгийг харуул.</li>
+<li><strong>Дасгал 4.7.9.</strong> Дасгал 4.7.8-ын арктангенс <span class="math inline">\(\tan^{-1}\)</span> функцийг эргэн сана. Теорем 4.5.6(д)-ийн баталгааг өөрчилж, <span class="math display">\[\tan^{-1}(x) = \sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{2n+1}\]</span> ижилтгэлийг бүх <span class="math inline">\(x \in (-1,1)\)</span>-ийн хувьд тогтоо. Абелийн теоремыг (Теорем 4.3.1) ашиглан энэ ижилтгэлийг <span class="math inline">\(x = 1\)</span> тохиолдол руу өргөтгөж, ялангуяа <span class="math display">\[\pi = 4 - \frac{4}{3} + \frac{4}{5} - \frac{4}{7} + \cdots = 4\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}\]</span> ижилтгэлийг гарга. (Цуваа ээлжлэн солигдох цувааны шалгуураар, Өгүүлбэр 7.2.11-ээр нийлдэг.) Ялангуяа <span class="math inline">\(4-\frac{4}{3} &lt; \pi &lt; 4\)</span> гэж дүгнэ. (<span class="math inline">\(\pi = 3.1415926\ldots\)</span>-ийг хамаагүй өндөр нарийвчлалтай тооцож болно, гэхдээ үүнийг хийхийг хүсвэл дээрхээс өөр, хамаагүй хурдан нийлдэг томьёо ашиглах нь зүйтэй.)</li>
+<li><strong>Дасгал 4.7.10.</strong> <span class="math inline">\(f : \mathbf{R} \to \mathbf{R}\)</span> нь <span class="math display">\[f(x) := \sum_{n=1}^{\infty}4^{-n}\cos(32^n\pi x)\]</span> функц байг. (а) Энэ цуваа жигд нийлдэг ба <span class="math inline">\(f\)</span> тасралтгүй гэдгийг харуул. (б) Бүх бүхэл <span class="math inline">\(j\)</span> ба бүх бүхэл <span class="math inline">\(m \ge 1\)</span>-ийн хувьд <span class="math display">\[\left|f\left(\frac{j+1}{32^m}\right) - f\left(\frac{j}{32^m}\right)\right| \ge 4^{-m}\]</span> гэдгийг харуул. (Зөвлөмж: <span class="math display">\[\sum_{n=1}^{\infty} a_n = \left(\sum_{n=1}^{m-1} a_n\right) + a_m + \sum_{n=m+1}^{\infty} a_n\]</span> ижилтгэлийг тодорхой <span class="math inline">\(a_n\)</span> дарааллуудад ашигла. Мөн косинус функц <span class="math inline">\(2\pi\)</span> үетэй, геометр цувааны томьёо <span class="math inline">\(\sum_{n=0}^\infty r^n = \frac{1}{1-r}\)</span> нь <span class="math inline">\(|r| &lt; 1\)</span> үед биелнэ гэдгийг ашигла. Эцэст нь дурын бодит <span class="math inline">\(x,y\)</span>-ийн хувьд <span class="math inline">\(|\cos(x)-\cos(y)| \le |x-y|\)</span> тэнцэтгэлгүй байдал хэрэгтэй; үүнийг дундаж утгын теорем (Мөрдөлгөө 10.2.9) эсвэл интегралын үндсэн теорем (Теорем 11.9.4)-ээр баталж болно.) (в) (б)-г ашиглан дурын бодит <span class="math inline">\(x_0\)</span>-ийн хувьд <span class="math inline">\(f\)</span> нь <span class="math inline">\(x_0\)</span> дээр ялгагдахгүй гэдгийг харуул. (Зөвлөмж: <span class="math inline">\(x_0\)</span> бүр ба <span class="math inline">\(m \ge 1\)</span> бүрийн хувьд <span class="math inline">\(j \le 32^mx_0 \le j+1\)</span> байх бүхэл <span class="math inline">\(j\)</span> оршин байна; Дасгал 5.4.3-ыг ашигла.) (г) (в)-ийн үр дүн Мөрдөлгөө 3.7.3-тай яагаад зөрчилдөхгүй байгааг товч тайлбарла.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./3.html" class="pagination-link" aria-label="Жигд нийлэлт">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Жигд нийлэлт</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./5.html" class="pagination-link" aria-label="Фурье цуваа">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Фурье цуваа</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
