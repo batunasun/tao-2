@@ -622,271 +622,271 @@
   {
     "objectID": "ref.html",
     "href": "ref.html",
-    "title": "9  Индекс",
+    "title": "Индекс",
     "section": "",
-    "text": "9.1 А",
+    "text": "А",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#а",
     "href": "ref.html#а",
-    "title": "9  Индекс",
+    "title": "Индекс",
     "section": "",
     "text": "Абелийн теорем (Abel’s theorem) — 72.\nАбсолют интегралчлагдах (absolutely integrable) — 179.\nАбсолют утга (absolute value) — комплекс тоонуудын хувьд 84.\nАбстракци (abstraction) — 1.\nАгуулах орчин (ambient space) — 13.\nАдилтгалын ойролцоолол (approximation to the identity) — 59, 61, 103.\nАрктангенс (arctangent) — тригонометрийн функцуудыг үз.\nАссоциатив чанар (associativity) — \\(\\mathbf{C}\\) дахь нэмэхийн 82; скаляраар үржүүлэхийн 117; векторын нэмэхийн 114.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#б",
     "href": "ref.html#б",
-    "title": "9  Индекс",
-    "section": "9.2 Б",
-    "text": "9.2 Б\n\nБаганын вектор (column vector) — 114.\nБанаха–Тарскийн парадокс (Banach–Tarski paradox) — 146, 157.\nБитүү (closed) — хайрцаг 150; олонлог 11, 34.\nБитүүрэл (closure) — 10, 34.\nБодит тоонууд (real numbers \\(\\mathbf{R}\\)) — 2; тооллогдохгүй байдал, үз.\nБодит хэсэг (real part) — 84.\nБорель–Кантеллийн лемм (Borel–Cantelli lemma) — 177.\nБорелийн шинж чанар (Borel property) — 147, 162.\nБосоо шулууны шалгуур (vertical line test) — 59.\nБөгж (ring) — 82.\nБөмбөлөг (ball) — 9.\nБулийн алгебр (Boolean algebra) — 147, 159.\nБутархай хэсэг (fractional part) — 95.\nБүрэн байдал (completeness) — метрик огторгуйн 16; тасралтгүй функцүүдийн огторгуйн 50.\nБүрхүүл (cover) — 149; мөн нээлттэй бүрхүүл 151.\nБүхэл хэсэг (integer part) — 95.",
+    "title": "Индекс",
+    "section": "Б",
+    "text": "Б\n\nБаганын вектор (column vector) — 114.\nБанаха–Тарскийн парадокс (Banach–Tarski paradox) — 146, 157.\nБитүү (closed) — хайрцаг 150; олонлог 11, 34.\nБитүүрэл (closure) — 10, 34.\nБодит тоонууд (real numbers \\(\\mathbf{R}\\)) — 2; тооллогдохгүй байдал, үз.\nБодит хэсэг (real part) — 84.\nБорель–Кантеллийн лемм (Borel–Cantelli lemma) — 177.\nБорелийн шинж чанар (Borel property) — 147, 162.\nБосоо шулууны шалгуур (vertical line test) — 59.\nБөгж (ring) — 82.\nБөмбөлөг (ball) — 9.\nБулийн алгебр (Boolean algebra) — 147, 159.\nБутархай хэсэг (fractional part) — 95.\nБүрэн байдал (completeness) — метрик огторгуйн 16; тасралтгүй функцүүдийн огторгуйн 50.\nБүрхүүл (cover) — 149; мөн нээлттэй бүрхүүл 151.\nБүхэл хэсэг (integer part) — 95.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#в",
     "href": "ref.html#в",
-    "title": "9  Индекс",
-    "section": "9.3 В",
-    "text": "9.3 В\n\nВейерштрассын ойролцооллын теорем (Weierstrass approximation theorem) — 58, 61–62, 101.\nВейерштрассын жишээ (Weierstrass example) — хаана ч ялгагдахгүй функцийг үз.\nВейерштрассын M-шалгуур (Weierstrass M-test) — 52.\nВектор огторгуй (vector space) — 114.",
+    "title": "Индекс",
+    "section": "В",
+    "text": "В\n\nВейерштрассын ойролцооллын теорем (Weierstrass approximation theorem) — 58, 61–62, 101.\nВейерштрассын жишээ (Weierstrass example) — хаана ч ялгагдахгүй функцийг үз.\nВейерштрассын M-шалгуур (Weierstrass M-test) — 52.\nВектор огторгуй (vector space) — 114.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#г",
     "href": "ref.html#г",
-    "title": "9  Индекс",
-    "section": "9.4 Г",
-    "text": "9.4 Г\n\nГадаад хэмжээ (outer measure) — 149; нэмэгдэхгүй байдал 156.\nГадаад цэг (exterior point) — 10, 34.\nГейне–Борелийн теорем (Heine–Borel theorem) — 18.\nГеодезийн (geodesic) — 4.\nГеометр цувааны томьёо (geometric series formula) — 54.\nГинжин дүрэм (chain rule) — олон хэмжээст 128, 130.\nГипергадаргуу (hypersurface) — 141.\nГрадиент (gradient) — 127.\nГрафик (graph) — 141.\nГурвалжны тэнцэтгэлгүй байдал (triangle inequality) — интегралуудын 180; \\(\\mathbf{C}\\) дахь 85; Евклидийн огторгуйд 8; дотоод үржвэрийн огторгуйд 97; метрик огторгуйд 2.",
+    "title": "Индекс",
+    "section": "Г",
+    "text": "Г\n\nГадаад хэмжээ (outer measure) — 149; нэмэгдэхгүй байдал 156.\nГадаад цэг (exterior point) — 10, 34.\nГейне–Борелийн теорем (Heine–Borel theorem) — 18.\nГеодезийн (geodesic) — 4.\nГеометр цувааны томьёо (geometric series formula) — 54.\nГинжин дүрэм (chain rule) — олон хэмжээст 128, 130.\nГипергадаргуу (hypersurface) — 141.\nГрадиент (gradient) — 127.\nГрафик (graph) — 141.\nГурвалжны тэнцэтгэлгүй байдал (triangle inequality) — интегралуудын 180; \\(\\mathbf{C}\\) дахь 85; Евклидийн огторгуйд 8; дотоод үржвэрийн огторгуйд 97; метрик огторгуйд 2.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#д",
     "href": "ref.html#д",
-    "title": "9  Индекс",
-    "section": "9.5 Д",
-    "text": "9.5 Д\n\nДавтамж (frequency) — 99.\nДалд ялгах (implicit differentiation) — 141.\nДалд функцийн теорем (implicit function theorem) — 141.\nДарааллын хязгаарын цэг (limit point of sequences) — 15.\nДиофант (Diophantine) — 178.\nДиракын дельта функц (Dirac delta function) — 59.\nДискрет метрик (discrete metric) — 4.\nДифференциал матриц (differential matrix) — уламжлалын матрицыг үз.\nДотоод (цэг) (interior point) — 10, 34.\nДөрвөлжин долгион (square wave) — 94, 99.\nДэд дараалал (subsequence) — 15.\nДэд нэмэгдэх хэмжээ (sub-additive measure) — 147, 150.\nДэмжлэг (support) — 58.\nДээд ба доод Лебегийн интеграл (upper and lower Lebesgue integral) — 181.",
+    "title": "Индекс",
+    "section": "Д",
+    "text": "Д\n\nДавтамж (frequency) — 99.\nДалд ялгах (implicit differentiation) — 141.\nДалд функцийн теорем (implicit function theorem) — 141.\nДарааллын хязгаарын цэг (limit point of sequences) — 15.\nДиофант (Diophantine) — 178.\nДиракын дельта функц (Dirac delta function) — 59.\nДискрет метрик (discrete metric) — 4.\nДифференциал матриц (differential matrix) — уламжлалын матрицыг үз.\nДотоод (цэг) (interior point) — 10, 34.\nДөрвөлжин долгион (square wave) — 94, 99.\nДэд дараалал (subsequence) — 15.\nДэд нэмэгдэх хэмжээ (sub-additive measure) — 147, 150.\nДэмжлэг (support) — 58.\nДээд ба доод Лебегийн интеграл (upper and lower Lebesgue integral) — 181.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#е",
     "href": "ref.html#е",
-    "title": "9  Индекс",
-    "section": "9.6 Е",
-    "text": "9.6 Е\n\nЕвклидийн метрик (Euclidean metric) — 2.\nЕвклидийн огторгуй (Euclidean space) — 2.\nЕгоровын теорем (Egoroff’s theorem) — 179.",
+    "title": "Индекс",
+    "section": "Е",
+    "text": "Е\n\nЕвклидийн метрик (Euclidean metric) — 2.\nЕвклидийн огторгуй (Euclidean space) — 2.\nЕгоровын теорем (Egoroff’s theorem) — 179.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#ж",
     "href": "ref.html#ж",
-    "title": "9  Индекс",
-    "section": "9.7 Ж",
-    "text": "9.7 Ж\n\nЖигд нийлэлт (uniform convergence) — 44; антидеривативтай 55; уламжлалтай 47; интегралтай 54; хязгаартай 46.\nЖигд тасралтгүй байдал (uniform continuity) — 29.\nЖигд хязгаар (uniform limit) — Риман интегралчлалтай 53; зааглагдсан функцүүдийн 47; тасралтгүй функцүүдийн 46.",
+    "title": "Индекс",
+    "section": "Ж",
+    "text": "Ж\n\nЖигд нийлэлт (uniform convergence) — 44; антидеривативтай 55; уламжлалтай 47; интегралтай 54; хязгаартай 46.\nЖигд тасралтгүй байдал (uniform continuity) — 29.\nЖигд хязгаар (uniform limit) — Риман интегралчлалтай 53; зааглагдсан функцүүдийн 47; тасралтгүй функцүүдийн 46.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#з",
     "href": "ref.html#з",
-    "title": "9  Индекс",
-    "section": "9.8 З",
-    "text": "9.8 З\n\nЗааг (цэг) (boundary point) — 10, 34.\nЗааглагдсан (bounded) — функц 47; олонлог 18.\nЗавсрын утгын теорем (intermediate value theorem) — 32.\nЗай (distance) — \\(\\mathbf{C}\\) дахь 85; \\(\\mathbf{R}\\) дахь 2.\nЗам-холбоост (path-connected) — 32.\nЗөрчилтэй (inconsistent) — 87.\nЗэрэг (degree) — 58.\nЗэрэглэлийн хуулиуд (laws of exponentiation) — 78.\nЗэрэгт цуваа (power series) — 65; формаль 65; үржвэр 75; давтагдашгүй байдал 70.",
+    "title": "Индекс",
+    "section": "З",
+    "text": "З\n\nЗааг (цэг) (boundary point) — 10, 34.\nЗааглагдсан (bounded) — функц 47; олонлог 18.\nЗавсрын утгын теорем (intermediate value theorem) — 32.\nЗай (distance) — \\(\\mathbf{C}\\) дахь 85; \\(\\mathbf{R}\\) дахь 2.\nЗам-холбоост (path-connected) — 32.\nЗөрчилтэй (inconsistent) — 87.\nЗэрэг (degree) — 58.\nЗэрэглэлийн хуулиуд (laws of exponentiation) — 78.\nЗэрэгт цуваа (power series) — 65; формаль 65; үржвэр 75; давтагдашгүй байдал 70.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#и",
     "href": "ref.html#и",
-    "title": "9  Индекс",
-    "section": "9.9 И",
-    "text": "9.9 И\n\nИжилтгэл буулгалт (оператор) (identity map or operator) — 115.\nИзометр (isometry) — 13.\nИнволюци (involution) — 84.\nИндикатор функц (indicator function) — шинж чанарын функцийг үз.\nИндукцлагдсан метрик (induced metric) — 2, 13.\nИндукцлагдсан топологи (induced topology) — 13, 35.",
+    "title": "Индекс",
+    "section": "И",
+    "text": "И\n\nИжилтгэл буулгалт (оператор) (identity map or operator) — 115.\nИзометр (isometry) — 13.\nИнволюци (involution) — 84.\nИндикатор функц (indicator function) — шинж чанарын функцийг үз.\nИндукцлагдсан метрик (induced metric) — 2, 13.\nИндукцлагдсан топологи (induced topology) — 13, 35.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#к",
     "href": "ref.html#к",
-    "title": "9  Индекс",
-    "section": "9.10 К",
-    "text": "9.10 К\n\nКлерогийн теорем (Clairaut’s theorem) — үз: уламжлалыг уламжлалаар солих.\nКоммутатив чанар (commutativity) — \\(\\mathbf{C}\\) дахь нэмэхийн 82; вектор огторгуй дахь нэмэхийн 114; эвхэлтийн 60, 102.\nКомпакт байдал (compactness) — 18, 35; компакт дэмжлэг 58.\nКомплекс тоонууд (complex numbers) — 82; комплекс хосмог 84.\nКосет (coset) — 156.\nКосинус (cosine) — тригонометрийн функцуудыг үз.\nКотангенс (cotangent) — тригонометрийн функцуудыг үз.\nКофинит топологи (cofinite topology) — 36.\nКоши дараалал (Cauchy sequence) — 15.\nКоши–Шварцын тэнцэтгэлгүй байдал (Cauchy–Schwarz inequality) — 8, 97.\nКоэффициент (coefficient) — 65.\nКритик цэг (critical point) — 144.\n\\(C\\), \\(C^0\\), \\(C^1\\), \\(C^2\\), \\(C^k\\) — 131.",
+    "title": "Индекс",
+    "section": "К",
+    "text": "К\n\nКлерогийн теорем (Clairaut’s theorem) — үз: уламжлалыг уламжлалаар солих.\nКоммутатив чанар (commutativity) — \\(\\mathbf{C}\\) дахь нэмэхийн 82; вектор огторгуй дахь нэмэхийн 114; эвхэлтийн 60, 102.\nКомпакт байдал (compactness) — 18, 35; компакт дэмжлэг 58.\nКомплекс тоонууд (complex numbers) — 82; комплекс хосмог 84.\nКосет (coset) — 156.\nКосинус (cosine) — тригонометрийн функцуудыг үз.\nКотангенс (cotangent) — тригонометрийн функцуудыг үз.\nКофинит топологи (cofinite topology) — 36.\nКоши дараалал (Cauchy sequence) — 15.\nКоши–Шварцын тэнцэтгэлгүй байдал (Cauchy–Schwarz inequality) — 8, 97.\nКоэффициент (coefficient) — 65.\nКритик цэг (critical point) — 144.\n\\(C\\), \\(C^0\\), \\(C^1\\), \\(C^2\\), \\(C^k\\) — 131.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#л",
     "href": "ref.html#л",
-    "title": "9  Индекс",
-    "section": "9.11 Л",
-    "text": "9.11 Л\n\nЛебегийн давамгайлсан нийлэлтийн теорем (Lebesgue dominated convergence theorem) — 180.\nЛебегийн интеграл (Lebesgue integral) — абсолют интегралчлагдах функцүүдийн 179; энгийн функцүүдийн 168; сөрөг бус функцүүдийн 172; дээд ба доод 181; Риманы интегралтай харьцуулбал 184.\nЛебегийн монотон нийлэлтийн теорем (Lebesgue monotone convergence theorem) — 173.\nЛебегийн хэмжигдэх (Lebesgue measurable) — 158.\nЛебегийн хэмжээ (Lebesgue measure) — 148; урамшуулал 146–148.\nЛейбницийн дүрэм (Leibniz rule) — 130.\nЛогарифм (натурал) (natural logarithm) — 79; зэрэгт цуваа 54, 80.\n\\(l^1\\), \\(l^2\\), \\(l^\\infty\\), \\(L^1\\), \\(L^2\\), \\(L^\\infty\\) — 2–4, 97, 179; төгсгөлөг хэмжээст эквивалент 6.",
+    "title": "Индекс",
+    "section": "Л",
+    "text": "Л\n\nЛебегийн давамгайлсан нийлэлтийн теорем (Lebesgue dominated convergence theorem) — 180.\nЛебегийн интеграл (Lebesgue integral) — абсолют интегралчлагдах функцүүдийн 179; энгийн функцүүдийн 168; сөрөг бус функцүүдийн 172; дээд ба доод 181; Риманы интегралтай харьцуулбал 184.\nЛебегийн монотон нийлэлтийн теорем (Lebesgue monotone convergence theorem) — 173.\nЛебегийн хэмжигдэх (Lebesgue measurable) — 158.\nЛебегийн хэмжээ (Lebesgue measure) — 148; урамшуулал 146–148.\nЛейбницийн дүрэм (Leibniz rule) — 130.\nЛогарифм (натурал) (natural logarithm) — 79; зэрэгт цуваа 54, 80.\n\\(l^1\\), \\(l^2\\), \\(l^\\infty\\), \\(L^1\\), \\(L^2\\), \\(L^\\infty\\) — 2–4, 97, 179; төгсгөлөг хэмжээст эквивалент 6.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#м",
     "href": "ref.html#м",
-    "title": "9  Индекс",
-    "section": "9.12 М",
-    "text": "9.12 М\n\nМажоризаци (majorize) — 172.\nМатриц (matrix) — 115; шугаман хувиргалттай адилтгал 116–119.\nМетрик (metric) — 2; бөмбөлөг, үз; \\(\\mathbf{C}\\) дээр 85; \\(\\mathbf{R}\\) дээр 2; огторгуй 2.\nМетрик огторгуйн гүйцээлт (completion of a metric space) — 17.\nМономиал (monomial) — 99.\nМонотон нийлэлт (monotone convergence) — Лебегийн монотон нийлэлтийн теоремыг үз; хэмжээ 147, 150.\nМуухай бус (non-degenerate) — 97.",
+    "title": "Индекс",
+    "section": "М",
+    "text": "М\n\nМажоризаци (majorize) — 172.\nМатриц (matrix) — 115; шугаман хувиргалттай адилтгал 116–119.\nМетрик (metric) — 2; бөмбөлөг, үз; \\(\\mathbf{C}\\) дээр 85; \\(\\mathbf{R}\\) дээр 2; огторгуй 2.\nМетрик огторгуйн гүйцээлт (completion of a metric space) — 17.\nМономиал (monomial) — 99.\nМонотон нийлэлт (monotone convergence) — Лебегийн монотон нийлэлтийн теоремыг үз; хэмжээ 147, 150.\nМуухай бус (non-degenerate) — 97.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#н",
     "href": "ref.html#н",
-    "title": "9  Индекс",
-    "section": "9.13 Н",
-    "text": "9.13 Н\n\nНаалдсан цэг (adherent point) — 34.\nНогдврын дүрэм (quotient rule) — 131.\nНьютоны ойролцоолол (Newton’s approximation) — 121.\nНэмэгдэх хэмжээ (additive measure) — (тооллогдох) 147, 159.\nНэмэх (addition) — комплекс тоонуудын 82.\nНээлттэй (open) — хайрцаг 148; бүрхүүл 19; олонлог 11.\nНягт (dense) — 58.",
+    "title": "Индекс",
+    "section": "Н",
+    "text": "Н\n\nНаалдсан цэг (adherent point) — 34.\nНогдврын дүрэм (quotient rule) — 131.\nНьютоны ойролцоолол (Newton’s approximation) — 121.\nНэмэгдэх хэмжээ (additive measure) — (тооллогдох) 147, 159.\nНэмэх (addition) — комплекс тоонуудын 82.\nНээлттэй (open) — хайрцаг 148; бүрхүүл 19; олонлог 11.\nНягт (dense) — 58.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#о",
     "href": "ref.html#о",
-    "title": "9  Индекс",
-    "section": "9.14 О",
-    "text": "9.14 О\n\nОгторгуй (space) — 2.\nОлон гишүүнт (polynomial) — 58; ба эвхэлт 60; олон гишүүнтээр ойролцоолол 58, 61.\nОлон талт (manifold) — 144.\nОлонлогийн наалдсан цэг (adherent point of sets) — 34.\nОртогональ байдал (orthogonality) — 98.\nОртонормаль (orthonormal) — 100.\nОрчин (neighbourhood) — 34.",
+    "title": "Индекс",
+    "section": "О",
+    "text": "О\n\nОгторгуй (space) — 2.\nОлон гишүүнт (polynomial) — 58; ба эвхэлт 60; олон гишүүнтээр ойролцоолол 58, 61.\nОлон талт (manifold) — 144.\nОлонлогийн наалдсан цэг (adherent point of sets) — 34.\nОртогональ байдал (orthogonality) — 98.\nОртонормаль (orthonormal) — 100.\nОрчин (neighbourhood) — 34.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#ө",
     "href": "ref.html#ө",
-    "title": "9  Индекс",
-    "section": "9.15 Ө",
-    "text": "9.15 Ө\n\nӨргөтгөл (periodic extension) — 95.",
+    "title": "Индекс",
+    "section": "Ө",
+    "text": "Ө\n\nӨргөтгөл (periodic extension) — 95.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#п",
     "href": "ref.html#п",
-    "title": "9  Индекс",
-    "section": "9.16 П",
-    "text": "9.16 П\n\nПарсевалын ижилтгэл (Parseval identity) — 101, 110.\nПифагорын теорем (Pythagoras’ theorem) — 98.\nПланшерелийн томьёо (теорем) (Plancherel formula or theorem) — 101, 107.\nПроекц (projection) — 115.\n\\(\\pi\\) — 90, 91.",
+    "title": "Индекс",
+    "section": "П",
+    "text": "П\n\nПарсевалын ижилтгэл (Parseval identity) — 101, 110.\nПифагорын теорем (Pythagoras’ theorem) — 98.\nПланшерелийн томьёо (теорем) (Plancherel formula or theorem) — 101, 107.\nПроекц (projection) — 115.\n\\(\\pi\\) — 90, 91.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#р",
     "href": "ref.html#р",
-    "title": "9  Индекс",
-    "section": "9.17 Р",
-    "text": "9.17 Р\n\nРиманы интеграл (Riemann integral) — Лебегийн интегралтай харьцуулалт 184.",
+    "title": "Индекс",
+    "section": "Р",
+    "text": "Р\n\nРиманы интеграл (Riemann integral) — Лебегийн интегралтай харьцуулалт 184.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#с",
     "href": "ref.html#с",
-    "title": "9  Индекс",
-    "section": "9.18 С",
-    "text": "9.18 С\n\nСинус (sine) — тригонометрийн функцуудыг үз.\nСкаляраар үржүүлэх (scalar multiplication) — 113.\nСөрөг (negation) — комплекс тоонуудын 83.\nСтоун–Вейерштрассын теорем (Stone–Weierstrass theorem) — 63, 102.\nСупремум (ба инфимум) (supremum and infimum) — метрик 4; норма 4, 52.\nСуурь (basis) — мөрийн векторуудын стандарт суурь 114.\n\\(\\sigma\\)-алгебр (\\(\\sigma\\)-algebra) — 147, 161.",
+    "title": "Индекс",
+    "section": "С",
+    "text": "С\n\nСинус (sine) — тригонометрийн функцуудыг үз.\nСкаляраар үржүүлэх (scalar multiplication) — 113.\nСөрөг (negation) — комплекс тоонуудын 83.\nСтоун–Вейерштрассын теорем (Stone–Weierstrass theorem) — 63, 102.\nСупремум (ба инфимум) (supremum and infimum) — метрик 4; норма 4, 52.\nСуурь (basis) — мөрийн векторуудын стандарт суурь 114.\n\\(\\sigma\\)-алгебр (\\(\\sigma\\)-algebra) — 147, 161.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#т",
     "href": "ref.html#т",
-    "title": "9  Индекс",
-    "section": "9.19 Т",
-    "text": "9.19 Т\n\nТакси метрик (taxi-cab metric) — 3.\nТасралтгүй байдал (continuity) — 23, 35; ба компакт байдал 28; ба холбоост байдал 32; ба нийлэлт 23.\nТейлорын цуваа (Taylor series) — 69; Тейлорын томьёо, үз.\nТогтмол цэгийн теорем (fixed point theorem) — 134.\nТооллогдох нэмэгдэх хэмжээ (countably additive measure) — 147, 159.\nТооллогдох топологи (countable topology) — 36.\nТопологийн огторгуй (topological space) — 33.\nТөгсгөлөг огтлолцлын шинж чанар (finite intersection property) — 22.\nТранспоз (transpose) — 114.\nТривиаль топологи (trivial topology) — 35.\nТригонометрийн функцууд (trigonometric functions) — 88, 92; Фурье цуваатай 109; зэрэгт цуваа 88, 91; тригонометрийн олон гишүүнт 99.\nТуйлын дүрслэл (polar representation) — 91.\nТусгаарлагдсан цэг (isolated point) — 41.\nТэлэлт (dilation) — 115.",
+    "title": "Индекс",
+    "section": "Т",
+    "text": "Т\n\nТакси метрик (taxi-cab metric) — 3.\nТасралтгүй байдал (continuity) — 23, 35; ба компакт байдал 28; ба холбоост байдал 32; ба нийлэлт 23.\nТейлорын цуваа (Taylor series) — 69; Тейлорын томьёо, үз.\nТогтмол цэгийн теорем (fixed point theorem) — 134.\nТооллогдох нэмэгдэх хэмжээ (countably additive measure) — 147, 159.\nТооллогдох топологи (countable topology) — 36.\nТопологийн огторгуй (topological space) — 33.\nТөгсгөлөг огтлолцлын шинж чанар (finite intersection property) — 22.\nТранспоз (transpose) — 114.\nТривиаль топологи (trivial topology) — 35.\nТригонометрийн функцууд (trigonometric functions) — 88, 92; Фурье цуваатай 109; зэрэгт цуваа 88, 91; тригонометрийн олон гишүүнт 99.\nТуйлын дүрслэл (polar representation) — 91.\nТусгаарлагдсан цэг (isolated point) — 41.\nТэлэлт (dilation) — 115.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#у",
     "href": "ref.html#у",
-    "title": "9  Индекс",
-    "section": "9.20 У",
-    "text": "9.20 У\n\nУламжлал (derivative) — чиглэлийн 122; олон хэмжээст 120, 123, 127, 130; матриц 127; хэсэгчилсэн 123; бүрэн 122, 130; давтагдашгүй байдал 121.\nУрвуу функцийн теорем (inverse function theorem) — 137.\nУрвуулагдах функц (invertible function) — биекцийг үз; локал 136.",
+    "title": "Индекс",
+    "section": "У",
+    "text": "У\n\nУламжлал (derivative) — чиглэлийн 122; олон хэмжээст 120, 123, 127, 130; матриц 127; хэсэгчилсэн 123; бүрэн 122, 130; давтагдашгүй байдал 121.\nУрвуу функцийн теорем (inverse function theorem) — 137.\nУрвуулагдах функц (invertible function) — биекцийг үз; локал 136.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#ү",
     "href": "ref.html#ү",
-    "title": "9  Индекс",
-    "section": "9.21 Ү",
-    "text": "9.21 Ү\n\nҮелэх (periodic) — 94; өргөтгөл 95.\nҮржүүлэх (multiplication) — комплекс тоонуудын 83; матрицын 115, 118.\nҮсэрхийлсэн бөмбөгний теорем (hairy ball theorem) — 134.",
+    "title": "Индекс",
+    "section": "Ү",
+    "text": "Ү\n\nҮелэх (periodic) — 94; өргөтгөл 95.\nҮржүүлэх (multiplication) — комплекс тоонуудын 83; матрицын 115, 118.\nҮсэрхийлсэн бөмбөгний теорем (hairy ball theorem) — 134.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#ф",
     "href": "ref.html#ф",
-    "title": "9  Индекс",
-    "section": "9.22 Ф",
-    "text": "9.22 Ф\n\nФатугийн лемм (Fatou’s lemma) — 176.\nФейерийн цөм (Fejér kernel) — 103.\nФубинигийн теорем (Fubini’s theorem) — 185.\nФункцийн цуваа (series of functions) — 54.\nФурье (Fourier) — коэффициент 100; урвуу томьёо 101; цуваа 101; дурын үеийн цуваа 110; теорем 106; хувиргалт 100.",
+    "title": "Индекс",
+    "section": "Ф",
+    "text": "Ф\n\nФатугийн лемм (Fatou’s lemma) — 176.\nФейерийн цөм (Fejér kernel) — 103.\nФубинигийн теорем (Fubini’s theorem) — 185.\nФункцийн цуваа (series of functions) — 54.\nФурье (Fourier) — коэффициент 100; урвуу томьёо 101; цуваа 101; дурын үеийн цуваа 110; теорем 106; хувиргалт 100.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#х",
     "href": "ref.html#х",
-    "title": "9  Индекс",
-    "section": "9.23 Х",
-    "text": "9.23 Х\n\nХаана ч ялгагдахгүй функц (nowhere differentiable function) — 57, 91.\nХагас огторгуй (half-space) — 158.\nХамгийн их зарчим (maximum principle) — 29.\nХаусдорфын огторгуй (Hausdorff space) — 36.\nХийсвэр хэсэг (imaginary part) — 84.\nХолбоост байдал (connectedness) — 30; холбоост компонент 33.\nХоосон олонлог (empty set) — 147, 149.\nХөдөлж буй бөмбөг жишээ (moving bump example) — 44, 176.\nХэмжээ (measure) — 147, 150.\nХэмжигдэх байдал (measurability) — функцүүдийн 163, 164; олонлогуудын 158; урамшуулал 146; мөн Лебегийн хэмжээ, гадаад хэмжээ 148.\nХэсэгчилсэн интегралчлал (integration by parts) — 73.\nХэсэгчилсэн нийлбэр (summation by parts) — 73.\nХязгаар (limit) — формаль (LIM) 17; хуулиуд 85; функцүүдийн хязгаар утга 40; цэгэн 42; жигд, үз; давтагдашгүй байдал 6, 41.",
+    "title": "Индекс",
+    "section": "Х",
+    "text": "Х\n\nХаана ч ялгагдахгүй функц (nowhere differentiable function) — 57, 91.\nХагас огторгуй (half-space) — 158.\nХамгийн их зарчим (maximum principle) — 29.\nХаусдорфын огторгуй (Hausdorff space) — 36.\nХийсвэр хэсэг (imaginary part) — 84.\nХолбоост байдал (connectedness) — 30; холбоост компонент 33.\nХоосон олонлог (empty set) — 147, 149.\nХөдөлж буй бөмбөг жишээ (moving bump example) — 44, 176.\nХэмжээ (measure) — 147, 150.\nХэмжигдэх байдал (measurability) — функцүүдийн 163, 164; олонлогуудын 158; урамшуулал 146; мөн Лебегийн хэмжээ, гадаад хэмжээ 148.\nХэсэгчилсэн интегралчлал (integration by parts) — 73.\nХэсэгчилсэн нийлбэр (summation by parts) — 73.\nХязгаар (limit) — формаль (LIM) 17; хуулиуд 85; функцүүдийн хязгаар утга 40; цэгэн 42; жигд, үз; давтагдашгүй байдал 6, 41.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#ц",
     "href": "ref.html#ц",
-    "title": "9  Индекс",
-    "section": "9.24 Ц",
-    "text": "9.24 Ц\n\nЦэгэн нийлэлт (pointwise convergence) — 42; цувааны 51; цэгэн нийлэлтийн топологи 50.",
+    "title": "Индекс",
+    "section": "Ц",
+    "text": "Ц\n\nЦэгэн нийлэлт (pointwise convergence) — 42; цувааны 51; цэгэн нийлэлтийн топологи 50.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#ш",
     "href": "ref.html#ш",
-    "title": "9  Индекс",
-    "section": "9.25 Ш",
-    "text": "9.25 Ш\n\nШилжүүлэлтийн инвариант байдал (translation invariance) — 147, 150, 159.\nШинж (character) — 99.\nШинж чанарын функц (characteristic function) — 167.\nШугаман байдал (linearity) — ойролцоо 119; эвхэлтийн 62, 102; дотоод үржвэрийн 97; интегралчлалын 170, 175; хувиргалтын 115.\nШугаман хослол (linear combination) — 114.",
+    "title": "Индекс",
+    "section": "Ш",
+    "text": "Ш\n\nШилжүүлэлтийн инвариант байдал (translation invariance) — 147, 150, 159.\nШинж (character) — 99.\nШинж чанарын функц (characteristic function) — 167.\nШугаман байдал (linearity) — ойролцоо 119; эвхэлтийн 62, 102; дотоод үржвэрийн 97; интегралчлалын 170, 175; хувиргалтын 115.\nШугаман хослол (linear combination) — 114.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   },
   {
     "objectID": "ref.html#э",
     "href": "ref.html#э",
-    "title": "9  Индекс",
-    "section": "9.26 Э",
-    "text": "9.26 Э\n\nЭвхэлт (convolution) — 59, 76, 102.\nЭерэг (positive) — комплекс тоо 83, 87; дотоод үржвэр 97; хэмжээ 147, 149.\nЭзлэхүүн (volume) — 148.\nЭйлерийн томьёо (Euler’s formula) — 88, 90.\nЭйлерийн тоо (Euler’s number) — \\(e\\)-г үз.\nЭкспоненциал функц (exponential function) — 78, 86.\nЭнгийн функц (simple function) — 167.\nЭрмитийн хэлбэр (Hermitian form) — 97.\nЭрэмбийн топологи (order topology) — 36.",
+    "title": "Индекс",
+    "section": "Э",
+    "text": "Э\n\nЭвхэлт (convolution) — 59, 76, 102.\nЭерэг (positive) — комплекс тоо 83, 87; дотоод үржвэр 97; хэмжээ 147, 149.\nЭзлэхүүн (volume) — 148.\nЭйлерийн томьёо (Euler’s formula) — 88, 90.\nЭйлерийн тоо (Euler’s number) — \\(e\\)-г үз.\nЭкспоненциал функц (exponential function) — 78, 86.\nЭнгийн функц (simple function) — 167.\nЭрмитийн хэлбэр (Hermitian form) — 97.\nЭрэмбийн топологи (order topology) — 36.",
     "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Индекс</span>"
+      "Индекс"
     ]
   }
 ]
